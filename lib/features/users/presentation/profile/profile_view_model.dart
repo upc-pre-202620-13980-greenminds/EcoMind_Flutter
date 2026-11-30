@@ -1,4 +1,6 @@
 import 'package:ecomind_parents/features/iam/application/sign_out_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/get_equipped_cosmetics_use_case.dart';
+import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 import 'package:ecomind_parents/features/users/application/get_commitment_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_current_profile_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_my_achievements_use_case.dart';
@@ -13,12 +15,14 @@ class ProfileViewModel extends ChangeNotifier {
   final SignOutUseCase signOutUseCase;
   final GetCommitmentUseCase getCommitment;
   final GetMyAchievementsUseCase getMyAchievements;
+  final GetEquippedCosmeticsUseCase getEquippedCosmetics;
 
   new({
     required this.getCurrentProfile,
     required this.signOutUseCase,
     required this.getCommitment,
     required this.getMyAchievements,
+    required this.getEquippedCosmetics,
   });
 
   ProfileState _state = ProfileState();
@@ -53,8 +57,19 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
 
     if (_state.profile != null) {
+      await _loadEquippedCosmetics();
       await _loadAchievements();
     }
+  }
+
+  Future<void> _loadEquippedCosmetics() async {
+    try {
+      final equipped = await getEquippedCosmetics.execute();
+      _state = _state.copyWith(equippedCosmetics: equipped);
+    } catch (_) {
+      _state = _state.copyWith(equippedCosmetics: const EquippedCosmetics());
+    }
+    notifyListeners();
   }
 
   // A failure only hides the list of medals, the rest of the profile stays
