@@ -1,4 +1,5 @@
 import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
 import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
@@ -133,7 +134,11 @@ class ProfilePage extends StatelessWidget {
                 equippedCosmetics: state.equippedCosmetics,
                 onEdit: () => openEditProfile(context, profile),
                 onShare: () => openComingSoon(context),
-                onFavorites: () => openComingSoon(context),
+                onFavorites: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LearningPage(favoritesOnly: true),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               _ProfileTabs(

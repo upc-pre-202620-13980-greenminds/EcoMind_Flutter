@@ -1,4 +1,7 @@
 import 'package:ecomind_parents/core/app_database.dart';
+import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/learning_repository_impl.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/remote/learning_api.dart';
 import 'package:ecomind_parents/features/iam/application/check_session_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/confirm_password_recovery_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/request_password_recovery_use_case.dart';
@@ -89,6 +92,14 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
+  );
+
+  getIt.registerLazySingleton<LearningApi>(() => LearningApi());
+  getIt.registerLazySingleton<LearningRepository>(
+    () => LearningRepositoryImpl(
+      api: getIt<LearningApi>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
   );
 
   getIt.registerLazySingleton<IamApi>(() => IamApi());
