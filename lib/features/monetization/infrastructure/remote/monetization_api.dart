@@ -7,6 +7,50 @@ import 'package:ecomind_parents/features/monetization/infrastructure/remote/mone
 import 'package:http/http.dart' as http;
 
 class MonetizationApi {
+  Future<Map<String, dynamic>> startGemCheckout(
+    String token,
+    String packageId,
+    String method,
+    String requestId,
+  ) async {
+    final response = await http
+        .post(
+          ApiConfig.uri('/api/v1/monetization/me/gem-purchases'),
+          headers: _headers(token, json: true),
+          body: jsonEncode({
+            'packageId': packageId,
+            'paymentMethod': method,
+            'requestId': requestId,
+          }),
+        )
+        .timeout(ApiConfig.timeout);
+    if (response.statusCode != HttpStatus.created) {
+      throw ApiException.fromResponse(response);
+    }
+    return _object(response);
+  }
+
+  Future<Map<String, dynamic>> payGemCheckout(
+    String token,
+    String purchaseId,
+    String sourceToken,
+    String email,
+  ) async {
+    final response = await http
+        .post(
+          ApiConfig.uri(
+            '/api/v1/monetization/me/gem-purchases/$purchaseId/payment',
+          ),
+          headers: _headers(token, json: true),
+          body: jsonEncode({'sourceToken': sourceToken, 'email': email}),
+        )
+        .timeout(ApiConfig.timeout);
+    if (response.statusCode != HttpStatus.ok) {
+      throw ApiException.fromResponse(response);
+    }
+    return _object(response);
+  }
+
   Map<String, String> _headers(String token, {bool json = false}) => {
     'Authorization': 'Bearer $token',
     if (json) 'Content-Type': 'application/json',
@@ -71,11 +115,11 @@ class MonetizationApi {
 
   Future<void> setCosmeticEquipped(
     String token,
-    String ownedCosmeticId,
+    String cosmeticId,
     bool equipped,
   ) async {
     final uri = ApiConfig.uri(
-      '/api/v1/monetization/me/cosmetics/$ownedCosmeticId/equipped',
+      '/api/v1/monetization/me/cosmetics/$cosmeticId/equipped',
     );
     final response = equipped
         ? await http

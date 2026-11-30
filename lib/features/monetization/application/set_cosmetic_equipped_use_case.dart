@@ -4,6 +4,6 @@ class SetCosmeticEquippedUseCase {
   final MonetizationRepository repository;
   const SetCosmeticEquippedUseCase({required this.repository});
 
-  Future<void> execute(String ownedCosmeticId, bool equipped) =>
-      repository.setCosmeticEquipped(ownedCosmeticId, equipped);
+  Future<void> execute(String cosmeticId, bool equipped) =>
+      repository.setCosmeticEquipped(cosmeticId, equipped);
 }

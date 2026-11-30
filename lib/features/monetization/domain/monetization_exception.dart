@@ -4,6 +4,7 @@ enum MonetizationError {
   alreadyOwned,
   notFound,
   connection,
+  paymentRejected,
   unknown,
 }
 

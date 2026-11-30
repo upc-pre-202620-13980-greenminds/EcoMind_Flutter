@@ -22,6 +22,7 @@ import 'package:ecomind_parents/features/monetization/application/buy_store_item
 import 'package:ecomind_parents/features/monetization/application/get_gem_balance_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_inventory_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_store_catalog_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/purchase_gem_package_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/set_cosmetic_equipped_use_case.dart';
 import 'package:ecomind_parents/features/monetization/domain/monetization_repository.dart';
 import 'package:ecomind_parents/features/monetization/infrastructure/monetization_repository_impl.dart';
@@ -401,6 +402,10 @@ void setupDependencies() {
     () =>
         SetCosmeticEquippedUseCase(repository: getIt<MonetizationRepository>()),
   );
+  getIt.registerLazySingleton<PurchaseGemPackageUseCase>(
+    () =>
+        PurchaseGemPackageUseCase(repository: getIt<MonetizationRepository>()),
+  );
   getIt.registerLazySingleton<StoreViewModel>(
     () => StoreViewModel(
       getCatalog: getIt<GetStoreCatalogUseCase>(),
@@ -408,6 +413,7 @@ void setupDependencies() {
       getGemBalance: getIt<GetGemBalanceUseCase>(),
       buyItem: getIt<BuyStoreItemUseCase>(),
       setCosmeticEquipped: getIt<SetCosmeticEquippedUseCase>(),
+      purchaseGemPackage: getIt<PurchaseGemPackageUseCase>(),
     ),
   );
 }
