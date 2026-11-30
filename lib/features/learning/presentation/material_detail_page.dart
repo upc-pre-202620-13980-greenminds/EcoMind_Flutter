@@ -1,6 +1,7 @@
 import 'package:ecomind_parents/features/learning/domain/educational_material.dart';
 import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
+import 'package:ecomind_parents/features/learning/presentation/cached_learning_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -154,20 +155,10 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
               children: [
                 SizedBox(
                   height: 230,
-                  child: current.imageUrl?.isNotEmpty == true
-                      ? ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: Image.network(
-                            current.imageUrl!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => Icon(
-                              Icons.menu_book,
-                              size: 80,
-                              color: scheme.primary,
-                            ),
-                          ),
-                        )
-                      : Icon(Icons.menu_book, size: 80, color: scheme.primary),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: CachedLearningImage(material: current, iconSize: 80),
+                  ),
                 ),
                 const SizedBox(height: 18),
                 Row(

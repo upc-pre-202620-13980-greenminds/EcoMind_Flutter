@@ -11,8 +11,8 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      // Version 2: quests and learning preferences of the students and the personal commitment
-      version: 2,
+      // Version 3 adds per-account offline Learning materials and pending favorites.
+      version: 3,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -34,6 +34,7 @@ class AppDatabase {
           'learning_reminders integer not null default 1)',
         );
         await _createCommitmentTable(db);
+        await _createLearningTables(db);
       },
       // A phone that already had version 1 keeps its session and preferences
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -48,6 +49,9 @@ class AppDatabase {
           );
           await _createCommitmentTable(db);
         }
+        if (oldVersion < 3) {
+          await _createLearningTables(db);
+        }
       },
     );
   }
@@ -59,6 +63,20 @@ class AppDatabase {
       'create table personal_commitment ('
       'id integer primary key, '
       'text text not null)',
+    );
+  }
+
+  Future<void> _createLearningTables(Database db) async {
+    await db.execute(
+      'create table learning_material ('
+      'account_id integer not null, material_id integer not null, '
+      'data text not null, favorite integer not null, viewed_at integer, '
+      'image_data blob, primary key (account_id, material_id))',
+    );
+    await db.execute(
+      'create table learning_pending_favorite ('
+      'account_id integer not null, material_id integer not null, '
+      'desired integer not null, primary key (account_id, material_id))',
     );
   }
 }

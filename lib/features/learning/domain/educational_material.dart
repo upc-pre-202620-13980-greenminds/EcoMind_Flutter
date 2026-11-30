@@ -50,6 +50,25 @@ class EducationalMaterial {
         recommendedAge: json['recommendedAge'] as String?,
       );
 
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'description': description,
+    'content': content,
+    'materialType': materialType,
+    'category': category,
+    'imageUrl': imageUrl,
+    'videoUrl': videoUrl,
+    'durationMinutes': durationMinutes,
+    'downloadable': downloadable,
+    'favorite': favorite,
+    'sourceName': sourceName,
+    'sourceUrl': sourceUrl,
+    'author': author,
+    'license': license,
+    'recommendedAge': recommendedAge,
+  };
+
   EducationalMaterial withFavorite(bool value) => EducationalMaterial(
     id: id,
     title: title,

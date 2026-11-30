@@ -16,13 +16,14 @@ class LearningApi {
     String path, {
     Map<String, String>? query,
     bool post = false,
+    Duration? timeout,
   }) async {
     final uri = ApiConfig.uri('/api/v1/$path', query);
     final response =
         await (post
                 ? http.post(uri, headers: _headers(token))
                 : http.get(uri, headers: _headers(token)))
-            .timeout(ApiConfig.timeout);
+            .timeout(timeout ?? ApiConfig.timeout);
     if (response.statusCode != HttpStatus.ok)
       throw ApiException.fromResponse(response);
     return jsonDecode(utf8.decode(response.bodyBytes));
@@ -30,8 +31,9 @@ class LearningApi {
 
   Future<List<EducationalMaterial>> getMaterials(
     String token,
-    LearningFilter filter,
-  ) async {
+    LearningFilter filter, {
+    Duration? timeout,
+  }) async {
     final path = filter.recentOnly
         ? 'educational-materials/recent'
         : filter.favoritesOnly
@@ -43,6 +45,7 @@ class LearningApi {
       query: filter.recentOnly || filter.favoritesOnly
           ? null
           : filter.queryParameters,
+      timeout: timeout,
     );
     return (data as List)
         .map(
@@ -53,8 +56,11 @@ class LearningApi {
 
   Future<EducationalMaterial> getMaterial(String token, int id) async =>
       EducationalMaterial.fromJson(
-        await _request(token, 'educational-materials/$id')
-            as Map<String, dynamic>,
+        await _request(
+          token,
+          'educational-materials/$id',
+          timeout: const Duration(seconds: 15),
+        ) as Map<String, dynamic>,
       );
 
   Future<bool> toggleFavorite(String token, int id) async =>

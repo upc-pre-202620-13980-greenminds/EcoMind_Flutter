@@ -6,6 +6,7 @@ import 'package:ecomind_parents/features/learning/domain/educational_material.da
 import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
 import 'package:ecomind_parents/features/learning/presentation/material_detail_page.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_filters_page.dart';
+import 'package:ecomind_parents/features/learning/presentation/cached_learning_image.dart';
 import 'package:flutter/material.dart';
 
 String learningError(Object error) =>
@@ -265,17 +266,10 @@ class MaterialCard extends StatelessWidget {
             SizedBox(
               height: 110,
               width: double.infinity,
-              child: material.imageUrl?.isNotEmpty == true
-                  ? Image.network(
-                      material.imageUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Icon(
-                        Icons.menu_book,
-                        size: 48,
-                        color: scheme.primary,
-                      ),
-                    )
-                  : Icon(Icons.menu_book, size: 48, color: scheme.primary),
+              child: CachedLearningImage(
+                key: ValueKey(material.id),
+                material: material,
+              ),
             ),
             Expanded(
               child: Padding(
