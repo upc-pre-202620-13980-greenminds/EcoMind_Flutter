@@ -1,4 +1,8 @@
 import 'package:ecomind_parents/core/app_database.dart';
+import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/learning_repository_impl.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/local/learning_cache_dao.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/remote/learning_api.dart';
 import 'package:ecomind_parents/features/iam/application/check_session_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/confirm_password_recovery_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/request_password_recovery_use_case.dart';
@@ -22,6 +26,8 @@ import 'package:ecomind_parents/features/monetization/application/buy_store_item
 import 'package:ecomind_parents/features/monetization/application/get_gem_balance_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_inventory_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_store_catalog_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/get_equipped_cosmetics_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/purchase_gem_package_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/set_cosmetic_equipped_use_case.dart';
 import 'package:ecomind_parents/features/monetization/domain/monetization_repository.dart';
 import 'package:ecomind_parents/features/monetization/infrastructure/monetization_repository_impl.dart';
@@ -87,6 +93,18 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
+  );
+
+  getIt.registerLazySingleton<LearningApi>(() => LearningApi());
+  getIt.registerLazySingleton<LearningCacheDao>(
+    () => LearningCacheDao(database: getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<LearningRepository>(
+    () => LearningRepositoryImpl(
+      api: getIt<LearningApi>(),
+      cache: getIt<LearningCacheDao>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
   );
 
   getIt.registerLazySingleton<IamApi>(() => IamApi());
@@ -190,6 +208,7 @@ void setupDependencies() {
       signOutUseCase: getIt<SignOutUseCase>(),
       getCommitment: getIt<GetCommitmentUseCase>(),
       getMyAchievements: getIt<GetMyAchievementsUseCase>(),
+      getEquippedCosmetics: getIt<GetEquippedCosmeticsUseCase>(),
     ),
   );
 
@@ -388,6 +407,11 @@ void setupDependencies() {
   getIt.registerLazySingleton<GetStoreCatalogUseCase>(
     () => GetStoreCatalogUseCase(repository: getIt<MonetizationRepository>()),
   );
+  getIt.registerLazySingleton<GetEquippedCosmeticsUseCase>(
+    () => GetEquippedCosmeticsUseCase(
+      repository: getIt<MonetizationRepository>(),
+    ),
+  );
   getIt.registerLazySingleton<GetInventoryUseCase>(
     () => GetInventoryUseCase(repository: getIt<MonetizationRepository>()),
   );
@@ -401,6 +425,10 @@ void setupDependencies() {
     () =>
         SetCosmeticEquippedUseCase(repository: getIt<MonetizationRepository>()),
   );
+  getIt.registerLazySingleton<PurchaseGemPackageUseCase>(
+    () =>
+        PurchaseGemPackageUseCase(repository: getIt<MonetizationRepository>()),
+  );
   getIt.registerLazySingleton<StoreViewModel>(
     () => StoreViewModel(
       getCatalog: getIt<GetStoreCatalogUseCase>(),
@@ -408,6 +436,7 @@ void setupDependencies() {
       getGemBalance: getIt<GetGemBalanceUseCase>(),
       buyItem: getIt<BuyStoreItemUseCase>(),
       setCosmeticEquipped: getIt<SetCosmeticEquippedUseCase>(),
+      purchaseGemPackage: getIt<PurchaseGemPackageUseCase>(),
     ),
   );
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ecomind_parents/core/widgets/primary_button.dart';
+import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
@@ -103,6 +104,20 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 26),
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.menu_book),
+                title: const Text('Aprendizaje'),
+                subtitle: const Text('Explora materiales sobre sostenibilidad'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const LearningPage()),
+                ),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListenableBuilder(

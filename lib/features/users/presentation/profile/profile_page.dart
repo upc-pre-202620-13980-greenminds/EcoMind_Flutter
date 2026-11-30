@@ -1,7 +1,9 @@
 import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
-import 'package:ecomind_parents/core/widgets/user_avatar.dart';
+import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
+import 'package:ecomind_parents/features/monetization/presentation/equipped_avatar.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/iam/domain/social_role.dart';
@@ -129,9 +131,14 @@ class ProfilePage extends StatelessWidget {
             children: [
               _ProfileHeader(
                 profile: profile,
+                equippedCosmetics: state.equippedCosmetics,
                 onEdit: () => openEditProfile(context, profile),
                 onShare: () => openComingSoon(context),
-                onFavorites: () => openComingSoon(context),
+                onFavorites: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LearningPage(favoritesOnly: true),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               _ProfileTabs(
@@ -197,11 +204,13 @@ class ProfilePage extends StatelessWidget {
 class _ProfileHeader extends StatelessWidget {
   const new({
     required this.profile,
+    required this.equippedCosmetics,
     required this.onEdit,
     required this.onShare,
     required this.onFavorites,
   });
   final UserProfile profile;
+  final EquippedCosmetics equippedCosmetics;
   final VoidCallback onEdit;
   final VoidCallback onShare;
   final VoidCallback onFavorites;
@@ -245,10 +254,10 @@ class _ProfileHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        UserAvatar(
+        EquippedAvatar(
           name: profile.name,
-          imageReference: profile.avatarImageReference,
-          size: 76,
+          avatarImageReference: profile.avatarImageReference,
+          equipped: equippedCosmetics,
         ),
         const SizedBox(height: 8),
         Text(

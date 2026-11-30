@@ -1,8 +1,11 @@
 import 'package:ecomind_parents/features/monetization/application/buy_store_item_use_case.dart';
 import 'package:ecomind_parents/features/monetization/domain/monetization_exception.dart';
+import 'package:ecomind_parents/features/monetization/domain/inventory.dart';
 import 'package:ecomind_parents/features/monetization/domain/store_catalog.dart';
+import 'package:ecomind_parents/features/monetization/infrastructure/payment_public_config.dart';
 import 'package:ecomind_parents/features/monetization/presentation/store/store_state.dart';
 import 'package:ecomind_parents/features/monetization/presentation/store/store_view_model.dart';
+import 'package:ecomind_parents/features/monetization/presentation/store/payment_checkout_page.dart';
 import 'package:flutter/material.dart';
 
 class StorePage extends StatefulWidget {
@@ -56,6 +59,7 @@ class _StorePageState extends State<StorePage> {
     MonetizationError.sessionExpired =>
       'Tu sesión venció. Inicia sesión nuevamente.',
     MonetizationError.notFound => 'El producto ya no está disponible.',
+    MonetizationError.paymentRejected => 'El proveedor rechazó el pago.',
     MonetizationError.unknown => 'No pudimos completar la operación.',
   };
 
@@ -91,7 +95,9 @@ class _StorePageState extends State<StorePage> {
 
   Widget _content(StoreState state) {
     if (state.showInventory) {
-      return _InventoryGrid(state: state, viewModel: widget.viewModel);
+      return state.category == StoreCategory.multipliers
+          ? _BoostInventoryList(inventory: state.inventory)
+          : _InventoryGrid(state: state, viewModel: widget.viewModel);
     }
     return switch (state.category) {
       StoreCategory.cosmetics => _CosmeticsGrid(
@@ -104,6 +110,7 @@ class _StorePageState extends State<StorePage> {
       ),
       StoreCategory.gems => _GemPackagesGrid(
         packages: state.catalog.gemPackages,
+        viewModel: widget.viewModel,
       ),
     };
   }
@@ -171,7 +178,7 @@ class _StoreHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          if (state.category == StoreCategory.cosmetics) ...[
+          if (state.category != StoreCategory.gems) ...[
             Row(
               children: [
                 Expanded(
@@ -306,7 +313,7 @@ class _CosmeticsGrid extends StatelessWidget {
       return _ProductCard(
         title: item.name,
         subtitle: _cosmeticTypeName(item.type),
-        price: item.priceInGems,
+        price: owned == null ? item.priceInGems : null,
         icon: _cosmeticIcon(item.type),
         imageReference: item.imageReference,
         busy: state.busyItemId == item.id,
@@ -314,10 +321,12 @@ class _CosmeticsGrid extends StatelessWidget {
             ? null
             : (owned.equipped ? 'Equipado' : 'En inventario'),
         isOwned: owned != null,
-        actionLabel: owned == null ? 'Comprar' : null,
+        actionLabel: owned == null
+            ? 'Comprar'
+            : (owned.equipped ? 'Desequipar' : 'Equipar'),
         onAction: owned == null
             ? () => viewModel.purchase(StoreItemKind.cosmetic, item.id)
-            : null,
+            : () => viewModel.changeEquipment(item.id, !owned.equipped),
       );
     },
   );
@@ -330,8 +339,15 @@ class _BoostersList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <Widget>[
-      ...state.catalog.multipliers.map(
-        (item) => _WideProductCard(
+      ...state.catalog.multipliers.map((item) {
+        final active = state.inventory.multipliers
+            .where(
+              (owned) =>
+                  owned.multiplierId == item.id &&
+                  owned.isActive(DateTime.now()),
+            )
+            .toList();
+        return _WideProductCard(
           title: 'Multiplicador x${_formatFactor(item.factor)}',
           description:
               'Recibe ${_formatFactor(item.factor)}x más EcoPoints durante '
@@ -339,19 +355,26 @@ class _BoostersList extends StatelessWidget {
           price: item.priceInGems,
           icon: Icons.auto_graph,
           busy: state.busyItemId == item.id,
+          statusLabel: active.isEmpty
+              ? null
+              : 'Activo: ${active.length} ${active.length == 1 ? 'compra' : 'compras'}',
           onBuy: () => viewModel.purchase(StoreItemKind.multiplier, item.id),
-        ),
-      ),
-      ...state.catalog.streakProtectors.map(
-        (item) => _WideProductCard(
+        );
+      }),
+      ...state.catalog.streakProtectors.map((item) {
+        final quantity = state.inventory.protectors
+            .where((owned) => owned.protectorId == item.id)
+            .fold<int>(0, (total, owned) => total + owned.quantity);
+        return _WideProductCard(
           title: 'Protector de racha',
           description: 'Evita perder tu racha durante un día.',
           price: item.priceInGems,
           icon: Icons.shield_outlined,
           busy: state.busyItemId == item.id,
+          statusLabel: quantity > 0 ? 'En inventario: $quantity' : null,
           onBuy: () => viewModel.purchase(StoreItemKind.protector, item.id),
-        ),
-      ),
+        );
+      }),
     ];
     return SliverList.separated(
       itemCount: items.length,
@@ -361,9 +384,68 @@ class _BoostersList extends StatelessWidget {
   }
 }
 
+class _BoostInventoryList extends StatelessWidget {
+  final Inventory inventory;
+  const _BoostInventoryList({required this.inventory});
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final active = inventory.multipliers
+        .where((item) => item.isActive(now))
+        .toList();
+    final protectors = inventory.protectors
+        .where((item) => item.quantity > 0)
+        .toList();
+    if (active.isEmpty && protectors.isEmpty) {
+      return const SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: Text('No tienes multiplicadores activos ni protectores.'),
+        ),
+      );
+    }
+    final colors = Theme.of(context).colorScheme;
+    final rows = <Widget>[
+      for (final item in active)
+        ListTile(
+          leading: const Icon(Icons.auto_graph),
+          title: Text('Multiplicador x${_formatFactor(item.factor)}'),
+          subtitle: Text(
+            'Activo hasta ${_timeLabel(item.expiresAt.toLocal())}',
+          ),
+          trailing: Text('Activo', style: TextStyle(color: colors.primary)),
+        ),
+      for (final item in protectors)
+        ListTile(
+          leading: const Icon(Icons.shield_outlined),
+          title: const Text('Protector de racha'),
+          subtitle: const Text(
+            'Se usa automáticamente cuando protege tu racha.',
+          ),
+          trailing: Text(
+            'x${item.quantity}',
+            style: TextStyle(color: colors.primary),
+          ),
+        ),
+    ];
+    return SliverList.separated(
+      itemCount: rows.length,
+      itemBuilder: (_, index) =>
+          Card(color: colors.surfaceContainer, child: rows[index]),
+      separatorBuilder: (_, _) => const SizedBox(height: 8),
+    );
+  }
+}
+
+String _timeLabel(DateTime value) =>
+    '${value.day}/${value.month} ${value.hour.toString().padLeft(2, '0')}:'
+    '${value.minute.toString().padLeft(2, '0')}';
+
 class _GemPackagesGrid extends StatelessWidget {
   final List<GemPackage> packages;
-  const _GemPackagesGrid({required this.packages});
+  final StoreViewModel viewModel;
+  const _GemPackagesGrid({required this.packages, required this.viewModel});
   @override
   Widget build(BuildContext context) => SliverGrid.builder(
     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -381,10 +463,334 @@ class _GemPackagesGrid extends StatelessWidget {
         cashPrice: '${item.currency} ${item.price.toStringAsFixed(2)}',
         icon: Icons.diamond_outlined,
         imageReference: 'gem_pack_${index.clamp(0, 4)}',
-        ownedLabel: 'Próximamente',
+        actionLabel: 'Comprar',
+        busy: viewModel.state.busyItemId == item.id,
+        onAction: () => showDialog<void>(
+          context: context,
+          builder: (_) => _GemPaymentDialog(item: item, viewModel: viewModel),
+        ),
       );
     },
   );
+}
+
+class _GemPaymentDialog extends StatefulWidget {
+  final GemPackage item;
+  final StoreViewModel viewModel;
+  const _GemPaymentDialog({required this.item, required this.viewModel});
+
+  @override
+  State<_GemPaymentDialog> createState() => _GemPaymentDialogState();
+}
+
+class _GemPaymentDialogState extends State<_GemPaymentDialog> {
+  String? _provider;
+  bool _processing = false;
+  String? _error;
+
+  void _selectProvider(String provider) {
+    const culqiKey = PaymentPublicConfig.culqiPublicKey;
+    const paypalId = PaymentPublicConfig.paypalClientId;
+    if ((provider == 'CULQI' && culqiKey.isEmpty) ||
+        (provider == 'PAYPAL' && paypalId.isEmpty)) {
+      setState(
+        () => _error = 'Falta configurar la clave pública del proveedor.',
+      );
+      return;
+    }
+    if (provider == 'PAYPAL' &&
+        !{'PEN', 'USD'}.contains(widget.item.currency.toUpperCase())) {
+      setState(() => _error = 'PayPal admite paquetes en PEN o USD.');
+      return;
+    }
+    setState(() {
+      _provider = provider;
+      _error = null;
+    });
+  }
+
+  Future<void> _pay(PaymentToken result) async {
+    if (_processing) return;
+    setState(() => _processing = true);
+    final ok = await widget.viewModel.payForGems(
+      widget.item.id,
+      result.method,
+      result.token,
+      result.email.isNotEmpty ? result.email : 'buyer@ecomind.com',
+    );
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() {
+        _processing = false;
+        _provider = null;
+        _error = 'No se pudo completar el pago. Inténtalo de nuevo.';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+      backgroundColor: colors.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Image.asset('assets/images/ic_gem.png', width: 32, height: 32),
+                const SizedBox(width: 7),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.item.name,
+                        style: TextStyle(
+                          color: colors.onSurface,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        '${widget.item.gemAmount} gemas',
+                        style: TextStyle(
+                          color: colors.onSurfaceVariant,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  '${widget.item.currency == 'PEN' ? 'S/' : widget.item.currency} '
+                  '${widget.item.price.toStringAsFixed(2)}',
+                  style: TextStyle(
+                    color: colors.tertiary,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: _processing ? null : () => Navigator.pop(context),
+                  icon: Icon(
+                    Icons.close,
+                    color: colors.onSurfaceVariant,
+                    size: 18,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (_processing) ...[
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 36),
+                  child: CircularProgressIndicator(color: colors.primary),
+                ),
+              ),
+              Center(
+                child: Text(
+                  'Procesando pago…',
+                  style: TextStyle(color: colors.onSurface),
+                ),
+              ),
+            ] else if (_provider == null) ...[
+              Text(
+                'Elige un método de pago de prueba',
+                style: TextStyle(
+                  color: colors.onSurfaceVariant,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: _PaymentMethodCard(
+                      title: 'Tarjeta / Yape',
+                      subtitle: 'Procesado por Culqi',
+                      provider: 'CULQI',
+                      onTap: () => _selectProvider('CULQI'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _PaymentMethodCard(
+                      title: 'PayPal',
+                      subtitle: 'Cuenta de PayPal',
+                      provider: 'PAYPAL',
+                      onTap: () => _selectProvider('PAYPAL'),
+                    ),
+                  ),
+                ],
+              ),
+            ] else ...[
+              TextButton.icon(
+                onPressed: () => setState(() => _provider = null),
+                icon: const Icon(Icons.chevron_left, size: 18),
+                label: const Text('Volver'),
+              ),
+              SizedBox(
+                height: 400,
+                child: PaymentCheckoutView(
+                  key: ValueKey(_provider),
+                  package: widget.item,
+                  provider: _provider!,
+                  onToken: _pay,
+                  onError: () => setState(() {
+                    _provider = null;
+                    _error = 'El proveedor no pudo completar el pago.';
+                  }),
+                ),
+              ),
+            ],
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  _error!,
+                  style: TextStyle(
+                    color: colors.onErrorContainer,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PaymentMethodCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final String provider;
+  final VoidCallback onTap;
+  const _PaymentMethodCard({
+    required this.title,
+    required this.subtitle,
+    required this.provider,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerHighest,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.outline, width: 1.5),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+          child: Column(
+            children: [
+              Container(
+                width: 60,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: provider == 'CULQI'
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 33,
+                            height: 15,
+                            child: Stack(
+                              children: [
+                                Positioned(
+                                  left: 2,
+                                  child: Container(
+                                    width: 15,
+                                    height: 15,
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFEB001B),
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  left: 15,
+                                  child: Container(
+                                    width: 15,
+                                    height: 15,
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFF79E1B),
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            'yape',
+                            style: const TextStyle(
+                              color: Color(0xFFD7A7E7),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              height: 1,
+                            ),
+                          ),
+                        ],
+                      )
+                    : const Text(
+                        'PayPal',
+                        style: TextStyle(
+                          color: Color(0xFF85C8F5),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: colors.onSurface,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: colors.onSurfaceVariant, fontSize: 9),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _InventoryGrid extends StatelessWidget {
@@ -419,14 +825,12 @@ class _InventoryGrid extends StatelessWidget {
           subtitle: _cosmeticTypeName(item.type),
           icon: _cosmeticIcon(item.type),
           imageReference: item.imageReference,
-          busy: state.busyItemId == inventoryItem.id,
+          busy: state.busyItemId == item.id,
           ownedLabel: inventoryItem.equipped ? 'Equipado' : 'En inventario',
           isOwned: true,
-          actionLabel: inventoryItem.equipped ? 'Quitar' : 'Equipar',
-          onAction: () => viewModel.changeEquipment(
-            inventoryItem.id,
-            !inventoryItem.equipped,
-          ),
+          actionLabel: inventoryItem.equipped ? 'Desequipar' : 'Equipar',
+          onAction: () =>
+              viewModel.changeEquipment(item.id, !inventoryItem.equipped),
         );
       },
     );
@@ -595,6 +999,7 @@ class _WideProductCard extends StatelessWidget {
   final int price;
   final IconData icon;
   final bool busy;
+  final String? statusLabel;
   final VoidCallback onBuy;
   const _WideProductCard({
     required this.title,
@@ -602,6 +1007,7 @@ class _WideProductCard extends StatelessWidget {
     required this.price,
     required this.icon,
     required this.busy,
+    this.statusLabel,
     required this.onBuy,
   });
   @override
@@ -622,6 +1028,15 @@ class _WideProductCard extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 Text(description, style: const TextStyle(fontSize: 10)),
+                if (statusLabel != null)
+                  Text(
+                    statusLabel!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 Row(
                   children: [
                     Image.asset('assets/images/ic_gem.png', width: 20),

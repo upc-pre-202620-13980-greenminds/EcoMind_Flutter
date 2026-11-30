@@ -1,4 +1,5 @@
 import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/learning/presentation/tutorial_overlay.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_page.dart';
@@ -140,61 +141,66 @@ class _MainPageState extends State<MainPage> {
     final l10n = AppLocalizations.of(context);
     final tabs = pages;
 
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            const MainTopBar(),
-            Expanded(
-              child: IndexedStack(
-                index: selectedIndex,
-                children: [
-                  for (var index = 0; index < tabs.length; index++)
-                    TickerMode(
-                      enabled: index == selectedIndex,
-                      child: visitedTabs.contains(index)
-                          ? tabs[index]
-                          : const SizedBox.shrink(),
-                    ),
+    return Stack(
+      children: [
+        Scaffold(
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                const MainTopBar(),
+                Expanded(
+                  child: IndexedStack(
+                    index: selectedIndex,
+                    children: [
+                      for (var index = 0; index < tabs.length; index++)
+                        TickerMode(
+                          enabled: index == selectedIndex,
+                          child: visitedTabs.contains(index)
+                              ? tabs[index]
+                              : const SizedBox.shrink(),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Divider(
+                height: 1,
+                thickness: 1,
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
+              NavigationBar(
+                selectedIndex: selectedIndex,
+                onDestinationSelected: (value) {
+                  setState(() {
+                    visitedTabs.add(value);
+                    selectedIndex = value;
+                  });
+                },
+                height: 62,
+                // The design only shows the icons; the label is still read by the screen reader
+                labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+                indicatorColor: Colors.transparent,
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                destinations: [
+                  navDestination('store', l10n.navStore, 41, 42),
+                  navDestination('ranking', l10n.navRanking, 37, 36),
+                  navDestination('main_menu', l10n.navMainMenu, 50, 50),
+                  navDestination('progress', l10n.navProgress, 37, 36),
+                  navDestination('community', l10n.navCommunity, 41, 40),
+                  navDestination('profile', l10n.navProfile, 37, 38),
                 ],
               ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: Theme.of(context).colorScheme.outlineVariant,
-          ),
-          NavigationBar(
-            selectedIndex: selectedIndex,
-            onDestinationSelected: (value) {
-              setState(() {
-                visitedTabs.add(value);
-                selectedIndex = value;
-              });
-            },
-            height: 62,
-            // The design only shows the icons; the label is still read by the screen reader
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-            indicatorColor: Colors.transparent,
-            backgroundColor: Theme.of(context).colorScheme.surface,
-            destinations: [
-              navDestination('store', l10n.navStore, 41, 42),
-              navDestination('ranking', l10n.navRanking, 37, 36),
-              navDestination('main_menu', l10n.navMainMenu, 50, 50),
-              navDestination('progress', l10n.navProgress, 37, 36),
-              navDestination('community', l10n.navCommunity, 41, 40),
-              navDestination('profile', l10n.navProfile, 37, 38),
             ],
           ),
-        ],
-      ),
+        ),
+        const TutorialOverlay(),
+      ],
     );
   }
 
