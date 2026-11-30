@@ -462,7 +462,7 @@ class _GemPackagesGrid extends StatelessWidget {
         subtitle: '${item.gemAmount} gemas',
         cashPrice: '${item.currency} ${item.price.toStringAsFixed(2)}',
         icon: Icons.diamond_outlined,
-        imageReference: 'gem_pack_${index.clamp(0, 4)}',
+        imageReference: item.price == 3.99 ? 'gem_pack_0' : 'gem_pack_1',
         actionLabel: 'Comprar',
         busy: viewModel.state.busyItemId == item.id,
         onAction: () => showDialog<void>(

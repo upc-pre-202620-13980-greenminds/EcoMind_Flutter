@@ -150,7 +150,7 @@ class _TutorialOverlayState extends State<TutorialOverlay> {
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
-                                  '\${value.currentStep} / \${value.totalSteps}',
+                                  '${value.currentStep} / ${value.totalSteps}',
                                   style: theme.textTheme.labelMedium?.copyWith(
                                     color: scheme.primary,
                                     fontWeight: FontWeight.w700,
