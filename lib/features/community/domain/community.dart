@@ -5,6 +5,10 @@ class Community {
     required this.description,
     required this.locality,
     this.iconUrl,
+    this.type = 'LOCAL',
+    this.topic,
+    this.memberLimit,
+    this.createdBy,
   });
 
   final int id;
@@ -12,6 +16,12 @@ class Community {
   final String description;
   final String locality;
   final String? iconUrl;
+  final String type;
+  final String? topic;
+  final int? memberLimit;
+  final int? createdBy;
+
+  bool get isTopic => type.toUpperCase() == 'TOPIC';
 }
 
 class CommunityEvent {

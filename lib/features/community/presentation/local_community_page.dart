@@ -10,11 +10,15 @@ class LocalCommunityPage extends StatefulWidget {
     required this.community,
     required this.repository,
     required this.onBack,
+    this.onLocal,
+    this.onMore,
   });
 
   final Community community;
   final CommunityRepository repository;
   final VoidCallback onBack;
+  final VoidCallback? onLocal;
+  final VoidCallback? onMore;
 
   @override
   State<LocalCommunityPage> createState() => _LocalCommunityPageState();
@@ -72,7 +76,11 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
         children: [
-          CommunitySelector(onLocal: widget.onBack),
+          CommunitySelector(
+            onLocal: widget.onLocal ?? widget.onBack,
+            onMore: widget.onMore,
+            isMore: widget.community.isTopic,
+          ),
           const SizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +98,9 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
                       ),
                     ),
                     Text(
-                      widget.community.locality,
+                      widget.community.isTopic
+                          ? widget.community.topic ?? ''
+                          : widget.community.locality,
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -99,10 +109,14 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
               PopupMenuButton<String>(
                 tooltip: 'Opciones de comunidad',
                 onSelected: (_) => widget.onBack(),
-                itemBuilder: (_) => const [
+                itemBuilder: (_) => [
                   PopupMenuItem(
                     value: 'directory',
-                    child: Text('Ver comunidades locales'),
+                    child: Text(
+                      widget.community.isTopic
+                          ? 'Ver comunidades temáticas'
+                          : 'Ver comunidades locales',
+                    ),
                   ),
                 ],
               ),

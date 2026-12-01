@@ -17,12 +17,20 @@ void communityComingSoon(BuildContext context) {
 }
 
 String communityError(Object? error) {
+  if (error is FormatException) return error.message;
   if (error is ApiException) {
     if (error.statusCode == 401) {
       return 'Tu sesión venció. Vuelve a iniciar sesión.';
     }
     if (error.statusCode == 403) {
+      if (error.code == 'COMMUNITY_CREATOR_NOT_PARENT') {
+        return 'Solo los usuarios con rol padre pueden crear comunidades.';
+      }
       return 'No tienes permiso para realizar esta acción.';
+    }
+    if (error.message.trim().isNotEmpty &&
+        error.code != ApiException.unknownCode) {
+      return error.message;
     }
     if (error.statusCode == 409) {
       return 'No se pudo completar la operación. '
@@ -53,9 +61,18 @@ class CommunityCard extends StatelessWidget {
 }
 
 class CommunitySelector extends StatelessWidget {
-  const CommunitySelector({super.key, required this.onLocal});
+  const CommunitySelector({
+    super.key,
+    required this.onLocal,
+    this.onMore,
+    this.isMore = false,
+    this.moreEnabled = true,
+  });
 
   final VoidCallback onLocal;
+  final VoidCallback? onMore;
+  final bool isMore;
+  final bool moreEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +82,14 @@ class CommunitySelector extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: FilledButton(
+              child: TextButton(
+                style: isMore
+                    ? null
+                    : TextButton.styleFrom(
+                        backgroundColor: Theme.of(context)
+                            .colorScheme
+                            .primaryContainer,
+                      ),
                 onPressed: onLocal,
                 child: const Text(
                   'Comunidad local',
@@ -75,7 +99,16 @@ class CommunitySelector extends StatelessWidget {
             ),
             Expanded(
               child: TextButton(
-                onPressed: () => communityComingSoon(context),
+                style: !isMore
+                    ? null
+                    : TextButton.styleFrom(
+                        backgroundColor: Theme.of(context)
+                            .colorScheme
+                            .primaryContainer,
+                      ),
+                onPressed: moreEnabled
+                    ? onMore ?? () => communityComingSoon(context)
+                    : null,
                 child: const Text(
                   'Más comunidades',
                   textAlign: TextAlign.center,

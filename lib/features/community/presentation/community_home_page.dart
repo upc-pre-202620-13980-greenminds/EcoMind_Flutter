@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../application/can_create_topic_community_use_case.dart';
+import '../application/create_topic_community_use_case.dart';
+import '../application/upload_community_icon_use_case.dart';
 import '../domain/community.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
 import 'local_community_page.dart';
+import 'create_community/create_community_page.dart';
+import 'create_community/create_community_view_model.dart';
 
 class CommunityHomePage extends StatefulWidget {
   const CommunityHomePage({super.key, required this.repository});
@@ -19,7 +24,10 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   String _locality = 'Lima';
   String _query = '';
   bool _joining = false;
+  bool _more = false;
+  bool _membersOnly = true;
   Community? _selected;
+  late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
 
   late Future<CommunityDirectory> _directory = widget.repository.getDirectory(
     _locality,
@@ -32,14 +40,62 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _reload() async {
-    final request = widget.repository.getDirectory(_locality);
-    setState(() => _directory = request);
+    final request = _more
+        ? widget.repository.getTopicDirectory()
+        : widget.repository.getDirectory(_locality);
+    setState(() {
+      _directory = request;
+    });
 
     try {
       await request;
     } catch (_) {
       // FutureBuilder muestra el error y permite reintentar.
     }
+  }
+
+  void _showDirectory(bool more) {
+    if (_joining) return;
+    setState(() {
+      _more = more;
+      _selected = null;
+      _query = '';
+      _search.clear();
+      if (more) _permission = widget.repository.canCreateTopicCommunity();
+    });
+    _reload();
+  }
+
+  Future<void> _createCommunity() async {
+    final viewModel = CreateCommunityViewModel(
+      checkPermission: CanCreateTopicCommunityUseCase(
+        repository: widget.repository,
+      ),
+      createCommunity: CreateTopicCommunityUseCase(
+        repository: widget.repository,
+      ),
+      uploadIcon: UploadCommunityIconUseCase(repository: widget.repository),
+    );
+    final community = await Navigator.push<Community>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CreateCommunityPage(viewModel: viewModel),
+      ),
+    );
+    viewModel.dispose();
+    if (!mounted || community == null) return;
+    setState(() {
+      _more = true;
+      _membersOnly = true;
+      _query = '';
+      _search.clear();
+      _selected = community;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Comunidad creada. Ya eres su administrador.'),
+      ),
+    );
   }
 
   Future<void> _changeLocality() async {
@@ -104,8 +160,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
         content: SingleChildScrollView(
           child: Text(
             '${community.description}\n\n'
-            'Localidad: ${community.locality}\n\n'
-            'Solo puedes pertenecer a una comunidad local.',
+            '${community.isTopic ? 'Tópico: ${community.topic ?? ''}' : 'Localidad: ${community.locality}'}\n\n'
+            '${community.isTopic ? 'Límite de miembros: ${community.memberLimit ?? 'Sin límite'}' : 'Solo puedes pertenecer a una comunidad local.'}',
           ),
         ),
         actions: [
@@ -163,6 +219,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
               community: selected,
               repository: widget.repository,
               onBack: _backToDirectory,
+              onLocal: () => _showDirectory(false),
+              onMore: () => _showDirectory(true),
             )
           : _buildDirectory(),
     );
@@ -182,7 +240,15 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
               child: const Text('Mis eventos'),
             ),
           ),
-          CommunitySelector(onLocal: () {}),
+          FutureBuilder<CommunityDirectory>(
+            future: _directory,
+            builder: (context, snapshot) => CommunitySelector(
+              onLocal: () => _showDirectory(false),
+              onMore: () => _showDirectory(true),
+              isMore: _more,
+              moreEnabled: snapshot.data?.membershipIds.isNotEmpty ?? false,
+            ),
+          ),
           const SizedBox(height: 16),
           CommunitySearch(
             controller: _search,
@@ -192,19 +258,60 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             },
           ),
           const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text('Localidad: $_locality'),
-                TextButton(
-                  onPressed: _joining ? null : _changeLocality,
-                  child: const Text('Cambiar'),
-                ),
+          if (_more) ...[
+            const SizedBox(height: 12),
+            SegmentedButton<bool>(
+              segments: const [
+                ButtonSegment(value: false, label: Text('Descubrir')),
+                ButtonSegment(value: true, label: Text('Mis comunidades')),
               ],
+              selected: {_membersOnly},
+              onSelectionChanged: (value) =>
+                  setState(() => _membersOnly = value.single),
             ),
-          ),
+            FutureBuilder<bool>(
+              future: _permission,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return const LinearProgressIndicator();
+                }
+                if (snapshot.hasError) {
+                  return CommunityFailure(
+                    error: snapshot.error,
+                    onRetry: () {
+                      setState(() {
+                        _permission = widget.repository
+                            .canCreateTopicCommunity();
+                      });
+                    },
+                  );
+                }
+                if (snapshot.data != true) return const SizedBox.shrink();
+                return Align(
+                  alignment: Alignment.centerRight,
+                  child: FilledButton.icon(
+                    onPressed: _joining ? null : _createCommunity,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Crear comunidad'),
+                  ),
+                );
+              },
+            ),
+          ],
+          if (!_more)
+            Align(
+              alignment: Alignment.centerRight,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text('Localidad: $_locality'),
+                  TextButton(
+                    onPressed: _joining ? null : _changeLocality,
+                    child: const Text('Cambiar'),
+                  ),
+                ],
+              ),
+            ),
           if (_joining) const LinearProgressIndicator(),
           const SizedBox(height: 12),
           FutureBuilder<CommunityDirectory>(
@@ -226,15 +333,27 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
               final directory = snapshot.data!;
               final communities = directory.communities
-                  .where((item) => item.name.toLowerCase().contains(_query))
+                  .where(
+                    (item) =>
+                        (item.name.toLowerCase().contains(_query) ||
+                            (_more &&
+                                (item.topic ?? '').toLowerCase().contains(
+                                  _query,
+                                ))) &&
+                        (!_more ||
+                            directory.membershipIds.contains(item.id) ==
+                                _membersOnly),
+                  )
                   .toList();
 
               if (communities.isEmpty) {
-                return const Padding(
-                  padding: EdgeInsets.all(24),
+                return Padding(
+                  padding: const EdgeInsets.all(24),
                   child: Text(
-                    'No se encontraron comunidades. '
-                    'Prueba otra búsqueda o cambia la localidad.',
+                    _more
+                        ? 'No se encontraron comunidades para esta vista.'
+                        : 'No se encontraron comunidades. '
+                              'Prueba otra búsqueda o cambia la localidad.',
                     textAlign: TextAlign.center,
                   ),
                 );
