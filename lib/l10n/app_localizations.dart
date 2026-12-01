@@ -1812,6 +1812,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than 60 min'**
   String get questsFilterOver60;
+
+  /// No description provided for @partyInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest invitations'**
+  String get partyInvitations;
+
+  /// No description provided for @partyEmptyInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending invitations.'**
+  String get partyEmptyInvitations;
+
+  /// No description provided for @partyParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get partyParticipants;
+
+  /// No description provided for @partyInviteFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get partyInviteFriends;
+
+  /// No description provided for @partyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get partyAccept;
+
+  /// No description provided for @partyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get partyDecline;
+
+  /// No description provided for @partyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get partyInvite;
+
+  /// No description provided for @partyInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get partyInvited;
+
+  /// No description provided for @partyJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get partyJoined;
+
+  /// No description provided for @partyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get partyUnavailable;
+
+  /// No description provided for @partyNoFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no friends available to invite.'**
+  String get partyNoFriends;
+
+  /// No description provided for @partySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search friends'**
+  String get partySearch;
+
+  /// No description provided for @partyNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends found.'**
+  String get partyNoMatches;
+
+  /// No description provided for @partyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quest'**
+  String get partyStart;
+
+  /// No description provided for @partyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave session'**
+  String get partyLeave;
+
+  /// No description provided for @partyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get partyRemove;
+
+  /// No description provided for @partyCancelSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel session'**
+  String get partyCancelSession;
+
+  /// No description provided for @partyOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get partyOwner;
+
+  /// No description provided for @partyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get partyPending;
+
+  /// No description provided for @partyAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get partyAccepted;
+
+  /// No description provided for @partyUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User {id}'**
+  String partyUser(int id);
+
+  /// No description provided for @partyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the session. Try again.'**
+  String get partyError;
+
+  /// No description provided for @partyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer must start the session.'**
+  String get partyWaiting;
+
+  /// No description provided for @partyAcceptBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an active session or quest. You cannot accept another invitation for this quest.'**
+  String get partyAcceptBlocked;
+
+  /// No description provided for @partyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to continue?'**
+  String get partyConfirmTitle;
+
+  /// No description provided for @partyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get partyConfirm;
+
+  /// No description provided for @partyDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get partyDismiss;
+
+  /// No description provided for @partyLeaveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You will leave the collaborative session.'**
+  String get partyLeaveWarning;
+
+  /// No description provided for @partyRemoveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This participant will be removed from the session.'**
+  String get partyRemoveWarning;
+
+  /// No description provided for @partyCancelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The session will be canceled for all participants.'**
+  String get partyCancelWarning;
+
+  /// No description provided for @partyStartWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting will close pending invitations.'**
+  String get partyStartWarning;
+
+  /// No description provided for @partyReceivedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pending invitations for this quest will become unavailable.'**
+  String get partyReceivedWarning;
+
+  /// No description provided for @questsSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get questsSessionExpired;
 }
 
 class _AppLocalizationsDelegate

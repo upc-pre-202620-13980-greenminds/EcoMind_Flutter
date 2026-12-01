@@ -1009,6 +1009,114 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'Más de 60 min';
+
+  @override
+  String get partyInvitations => 'Invitaciones a misiones';
+
+  @override
+  String get partyEmptyInvitations => 'No tienes invitaciones pendientes.';
+
+  @override
+  String get partyParticipants => 'Participantes';
+
+  @override
+  String get partyInviteFriends => 'Invitar amigos';
+
+  @override
+  String get partyAccept => 'Aceptar';
+
+  @override
+  String get partyDecline => 'Rechazar';
+
+  @override
+  String get partyInvite => 'Invitar';
+
+  @override
+  String get partyInvited => 'Invitado';
+
+  @override
+  String get partyJoined => 'Participando';
+
+  @override
+  String get partyUnavailable => 'No disponible';
+
+  @override
+  String get partyNoFriends => 'No tienes amigos disponibles para invitar.';
+
+  @override
+  String get partySearch => 'Buscar amigos';
+
+  @override
+  String get partyNoMatches => 'No se encontraron amigos.';
+
+  @override
+  String get partyStart => 'Iniciar misión';
+
+  @override
+  String get partyLeave => 'Abandonar sesión';
+
+  @override
+  String get partyRemove => 'Retirar';
+
+  @override
+  String get partyCancelSession => 'Cancelar sesión';
+
+  @override
+  String get partyOwner => 'Organizador';
+
+  @override
+  String get partyPending => 'Pendiente';
+
+  @override
+  String get partyAccepted => 'Aceptado';
+
+  @override
+  String partyUser(int id) {
+    return 'Usuario $id';
+  }
+
+  @override
+  String get partyError =>
+      'No se pudo actualizar la sesión. Vuelve a intentarlo.';
+
+  @override
+  String get partyWaiting => 'El organizador debe iniciar la sesión.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'Ya tienes una sesión o misión activa. No puedes aceptar otra invitación para esta misión.';
+
+  @override
+  String get partyConfirmTitle => '¿Deseas continuar?';
+
+  @override
+  String get partyConfirm => 'Continuar';
+
+  @override
+  String get partyDismiss => 'Volver';
+
+  @override
+  String get partyLeaveWarning => 'Abandonarás la sesión colaborativa.';
+
+  @override
+  String get partyRemoveWarning =>
+      'Se retirará a este participante de la sesión.';
+
+  @override
+  String get partyCancelWarning =>
+      'Se cancelará la sesión para todos los participantes.';
+
+  @override
+  String get partyStartWarning =>
+      'Al iniciar, las invitaciones pendientes dejarán de estar disponibles.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Tus invitaciones pendientes para esta misión dejarán de estar disponibles.';
+
+  @override
+  String get questsSessionExpired =>
+      'Tu sesión venció. Vuelve a iniciar sesión.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -1020,4 +1128,112 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get notificationsLabelLearning => 'APRENDIZAJE';
+
+  @override
+  String get partyInvitations => 'Invitaciones a misiones';
+
+  @override
+  String get partyEmptyInvitations => 'No tienes invitaciones pendientes.';
+
+  @override
+  String get partyParticipants => 'Participantes';
+
+  @override
+  String get partyInviteFriends => 'Invitar amigos';
+
+  @override
+  String get partyAccept => 'Aceptar';
+
+  @override
+  String get partyDecline => 'Rechazar';
+
+  @override
+  String get partyInvite => 'Invitar';
+
+  @override
+  String get partyInvited => 'Invitado';
+
+  @override
+  String get partyJoined => 'Participando';
+
+  @override
+  String get partyUnavailable => 'No disponible';
+
+  @override
+  String get partyNoFriends => 'No tienes amigos disponibles para invitar.';
+
+  @override
+  String get partySearch => 'Buscar amigos';
+
+  @override
+  String get partyNoMatches => 'No se encontraron amigos.';
+
+  @override
+  String get partyStart => 'Iniciar misión';
+
+  @override
+  String get partyLeave => 'Abandonar sesión';
+
+  @override
+  String get partyRemove => 'Retirar';
+
+  @override
+  String get partyCancelSession => 'Cancelar sesión';
+
+  @override
+  String get partyOwner => 'Organizador';
+
+  @override
+  String get partyPending => 'Pendiente';
+
+  @override
+  String get partyAccepted => 'Aceptado';
+
+  @override
+  String partyUser(int id) {
+    return 'Usuario $id';
+  }
+
+  @override
+  String get partyError =>
+      'No se pudo actualizar la sesión. Vuelve a intentarlo.';
+
+  @override
+  String get partyWaiting => 'El organizador debe iniciar la sesión.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'Ya tienes una sesión o misión activa. No puedes aceptar otra invitación para esta misión.';
+
+  @override
+  String get partyConfirmTitle => '¿Deseas continuar?';
+
+  @override
+  String get partyConfirm => 'Continuar';
+
+  @override
+  String get partyDismiss => 'Volver';
+
+  @override
+  String get partyLeaveWarning => 'Abandonarás la sesión colaborativa.';
+
+  @override
+  String get partyRemoveWarning =>
+      'Se retirará a este participante de la sesión.';
+
+  @override
+  String get partyCancelWarning =>
+      'Se cancelará la sesión para todos los participantes.';
+
+  @override
+  String get partyStartWarning =>
+      'Al iniciar, las invitaciones pendientes dejarán de estar disponibles.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Tus invitaciones pendientes para esta misión dejarán de estar disponibles.';
+
+  @override
+  String get questsSessionExpired =>
+      'Tu sesión venció. Vuelve a iniciar sesión.';
 }

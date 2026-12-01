@@ -6,6 +6,7 @@ import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/collaborative_quest_repository.dart';
 import 'package:http/http.dart' as http;
 
 class QuestRepository {
@@ -13,6 +14,9 @@ class QuestRepository {
     : _sessions = sessionRepository;
 
   final SessionRepository _sessions;
+  late final collaborative = CollaborativeQuestRepository(
+    sessionRepository: _sessions,
+  );
   static const _searchCacheDuration = Duration(minutes: 2);
   ({String title, DateTime expires, Future<List<Quest>> data})? _titleSearch;
 
@@ -20,6 +24,9 @@ class QuestRepository {
     final data = await _request('/quests') as List<dynamic>;
     return data.cast<Map<String, dynamic>>().map(_quest).toList();
   }
+
+  Future<Quest> getQuest(int questId) async =>
+      _quest(await _request('/quests/$questId'));
 
   Future<List<Quest>> search(
     String title, {

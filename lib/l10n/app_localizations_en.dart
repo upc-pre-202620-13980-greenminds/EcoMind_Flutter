@@ -998,4 +998,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'More than 60 min';
+
+  @override
+  String get partyInvitations => 'Quest invitations';
+
+  @override
+  String get partyEmptyInvitations => 'You have no pending invitations.';
+
+  @override
+  String get partyParticipants => 'Participants';
+
+  @override
+  String get partyInviteFriends => 'Invite friends';
+
+  @override
+  String get partyAccept => 'Accept';
+
+  @override
+  String get partyDecline => 'Decline';
+
+  @override
+  String get partyInvite => 'Invite';
+
+  @override
+  String get partyInvited => 'Invited';
+
+  @override
+  String get partyJoined => 'Joined';
+
+  @override
+  String get partyUnavailable => 'Unavailable';
+
+  @override
+  String get partyNoFriends => 'You have no friends available to invite.';
+
+  @override
+  String get partySearch => 'Search friends';
+
+  @override
+  String get partyNoMatches => 'No friends found.';
+
+  @override
+  String get partyStart => 'Start quest';
+
+  @override
+  String get partyLeave => 'Leave session';
+
+  @override
+  String get partyRemove => 'Remove';
+
+  @override
+  String get partyCancelSession => 'Cancel session';
+
+  @override
+  String get partyOwner => 'Organizer';
+
+  @override
+  String get partyPending => 'Pending';
+
+  @override
+  String get partyAccepted => 'Accepted';
+
+  @override
+  String partyUser(int id) {
+    return 'User $id';
+  }
+
+  @override
+  String get partyError => 'Could not update the session. Try again.';
+
+  @override
+  String get partyWaiting => 'The organizer must start the session.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'You already have an active session or quest. You cannot accept another invitation for this quest.';
+
+  @override
+  String get partyConfirmTitle => 'Do you want to continue?';
+
+  @override
+  String get partyConfirm => 'Continue';
+
+  @override
+  String get partyDismiss => 'Go back';
+
+  @override
+  String get partyLeaveWarning => 'You will leave the collaborative session.';
+
+  @override
+  String get partyRemoveWarning =>
+      'This participant will be removed from the session.';
+
+  @override
+  String get partyCancelWarning =>
+      'The session will be canceled for all participants.';
+
+  @override
+  String get partyStartWarning => 'Starting will close pending invitations.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Your pending invitations for this quest will become unavailable.';
+
+  @override
+  String get questsSessionExpired => 'Your session has expired. Sign in again.';
 }

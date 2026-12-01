@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_party_panel.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_failure.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -31,7 +33,10 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
       : _QuestStage.activities;
   QuestDetails? _details;
   bool _busy = false;
+  bool _partyBusy = false;
+  int _partyRefreshVersion = 0;
   bool _error = false;
+  Object? _failure;
   bool _finishAttempted = false;
   ({int activityId, bool checked})? _pendingCheck;
   final _drafts = <int, String>{};
@@ -40,7 +45,9 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.assignmentId != null) _run(_load);
+    if (widget.assignmentId != null || widget.quest.type == 'COLLABORATIVE') {
+      _run(_load);
+    }
   }
 
   @override
@@ -55,7 +62,16 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
       assignmentId: _assignmentId,
       knownAssignment: knownAssignment,
     );
-    if (mounted) setState(() => _details = details);
+    if (mounted) {
+      setState(() {
+        _details = details;
+        if (widget.quest.type == 'COLLABORATIVE' &&
+            details.assignment?.isPending != true) {
+          _assignmentId = null;
+          _stage = _QuestStage.detail;
+        }
+      });
+    }
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -63,11 +79,13 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     setState(() {
       _busy = true;
       _error = false;
+      _failure = null;
     });
     try {
       await action();
-    } catch (_) {
-      if (mounted) setState(() => _error = true);
+    } catch (error) {
+      reportQuestFailure('load or execute quest ${widget.quest.id}', error);
+      if (mounted) setState(() { _error = true; _failure = error; });
     } finally {
       if (mounted) {
         setState(() => _busy = false);
@@ -197,7 +215,8 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     }
     final showActivities = _stage == _QuestStage.activities;
     final loadingActivities = showActivities && _details == null;
-    final canGoBack = !_busy || !showActivities || loadingActivities;
+    final canGoBack =
+        !_partyBusy && (!_busy || !showActivities || loadingActivities);
     return PopScope(
       canPop: canGoBack && (!showActivities || widget.assignmentId != null),
       onPopInvokedWithResult: (didPop, _) {
@@ -229,47 +248,94 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                     children: [
                       Expanded(
                         child: Text(
-                          l10n.errorUnknown,
+                            questFailureText(_failure!, l10n),
                           style: TextStyle(color: colors.error),
                         ),
                       ),
-                      TextButton(
-                        onPressed: !showActivities && _details == null
-                            ? _start
-                            : _retry,
-                        child: Text(l10n.questsRetry),
-                      ),
+                      if (widget.quest.type != 'COLLABORATIVE')
+                        TextButton(
+                          onPressed: !showActivities && _details == null
+                              ? _start
+                              : _retry,
+                          child: Text(l10n.questsRetry),
+                        ),
                     ],
                   ),
                 Expanded(
-                  child: RefreshIndicator(
-                    notificationPredicate: (notification) =>
-                        (showActivities || _details != null) &&
-                        defaultScrollNotificationPredicate(notification),
-                    onRefresh: () => _run(_load),
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        _QuestHeading(quest: widget.quest),
-                        if (showActivities) ...[
-                          if (loadingActivities && _busy)
-                            Center(
-                              child: CircularProgressIndicator(
-                                semanticsLabel: l10n.loading,
+                  child: widget.quest.type == 'COLLABORATIVE'
+                      ? QuestPartyPanel(
+                          layoutBuilder: (content, actions) => Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: _scrollContent(
+                                  context,
+                                  partyContent: content,
+                                ),
                               ),
-                            ),
-                          ..._activityContent(context),
-                        ] else
-                          ..._detailContent(context),
-                      ],
-                    ),
-                  ),
+                              actions,
+                            ],
+                          ),
+                          key: const ValueKey('quest-party'),
+                          questId: widget.quest.id,
+                          repository: widget.repository.collaborative,
+                          details: _details,
+                          onReload: () async {
+                            _assignmentId = null;
+                            await _load();
+                            _assignmentId = _details?.assignment?.id;
+                          },
+                          onStart: _start,
+                          showActions: !showActivities,
+                          enabled: !_busy && !_error,
+                          refreshVersion: _partyRefreshVersion,
+                          loadingDetails: _busy,
+                            suppressError: _error,
+                          onBusyChanged: (busy) {
+                            if (mounted) setState(() => _partyBusy = busy);
+                          },
+                        )
+                      : _scrollContent(context),
                 ),
                 ..._actions(context),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _scrollContent(BuildContext context, {Widget? partyContent}) {
+    final showActivities = _stage == _QuestStage.activities;
+    return RefreshIndicator(
+      notificationPredicate: (notification) =>
+          (widget.quest.type == 'COLLABORATIVE' ||
+              showActivities ||
+              _details != null) &&
+          defaultScrollNotificationPredicate(notification),
+      onRefresh: () async {
+        if (_partyBusy) return;
+        await _run(_load);
+        if (mounted) setState(() => _partyRefreshVersion++);
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          _QuestHeading(quest: widget.quest),
+          if (showActivities) ...[
+            if (_details == null && _busy)
+              Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: AppLocalizations.of(context).loading,
+                ),
+              ),
+            ..._activityContent(context),
+          ] else
+            ..._detailContent(context),
+          ?partyContent,
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }
@@ -335,7 +401,11 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                 ? pendingCheck.checked
                 : activity.isComplete,
             onChanged:
-                !active || _busy || _error || activity.assignmentId == null
+                !active ||
+                    _busy ||
+                    _partyBusy ||
+                    _error ||
+                    activity.assignmentId == null
                 ? null
                 : (value) => _submit(activity.assignmentId!, {
                     'checked': value == true,
@@ -381,6 +451,7 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     final completed = assignment?.status == 'COMPLETED';
     final active = assignment?.isPending == true;
     if (_stage == _QuestStage.detail) {
+      if (widget.quest.type == 'COLLABORATIVE') return [];
       if (!active && !widget.quest.canStart) return [];
       return [
         if (!_busy && completed && _written.isNotEmpty)
@@ -422,7 +493,7 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     return [
       _QuestButton(
         label: l10n.questsFinish,
-        enabled: !_busy && !_error && (incomplete || canFinish),
+        enabled: !_busy && !_partyBusy && !_error && (incomplete || canFinish),
         green: true,
         onPressed: () {
           if (incomplete) {

@@ -22,6 +22,8 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'quest_party_panel_test.dart' show FakeParty;
+
 void main() {
   final profile = _Profile();
 
@@ -381,6 +383,9 @@ class _Notifications extends ChangeNotifier implements NotificationsViewModel {
 
 class _Quests implements QuestRepository {
   _Quests({required this.hasPending, this.hasDaily = false});
+
+  @override
+  final collaborative = FakeParty();
 
   Completer<void>? loadingProgress;
 

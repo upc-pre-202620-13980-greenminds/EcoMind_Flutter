@@ -6,6 +6,7 @@ import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_invitations_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_search_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_tile.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
@@ -252,6 +253,25 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
                 ],
               );
             },
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.group_add_outlined),
+                title: Text(l10n.partyInvitations),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  await Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          QuestInvitationsPage(repository: widget.repository),
+                    ),
+                  );
+                  if (mounted) _reloadPending();
+                },
+              ),
+            ),
           ),
           ListenableBuilder(
             listenable: widget.familyViewModel,

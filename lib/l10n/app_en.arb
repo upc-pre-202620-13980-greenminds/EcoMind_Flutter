@@ -462,5 +462,44 @@
   "questsFilterAgeRange": "Ages {range}",
   "questsFilterUpTo15": "Up to 15 min",
   "questsFilterOver60": "More than 60 min",
-  "@questsFilterAgeRange": {"placeholders":{"range":{"type":"String"}}}
-}
+  "@questsFilterAgeRange": {"placeholders":{"range":{"type":"String"}}},
+"partyInvitations": "Quest invitations",
+  "partyEmptyInvitations": "You have no pending invitations.",
+  "partyParticipants": "Participants",
+  "partyInviteFriends": "Invite friends",
+  "partyAccept": "Accept",
+  "partyDecline": "Decline",
+  "partyInvite": "Invite",
+  "partyInvited": "Invited",
+  "partyJoined": "Joined",
+  "partyUnavailable": "Unavailable",
+  "partyNoFriends": "You have no friends available to invite.",
+  "partySearch": "Search friends",
+  "partyNoMatches": "No friends found.",
+  "partyStart": "Start quest",
+  "partyLeave": "Leave session",
+  "partyRemove": "Remove",
+  "partyCancelSession": "Cancel session",
+  "partyOwner": "Organizer",
+  "partyPending": "Pending",
+  "partyAccepted": "Accepted",
+  "partyUser": "User {id}",
+  "partyError": "Could not update the session. Try again.",
+  "partyWaiting": "The organizer must start the session.",
+  "partyAcceptBlocked": "You already have an active session or quest. You cannot accept another invitation for this quest.",
+  "partyConfirmTitle": "Do you want to continue?",
+  "partyConfirm": "Continue",
+  "partyDismiss": "Go back",
+  "partyLeaveWarning": "You will leave the collaborative session.",
+  "partyRemoveWarning": "This participant will be removed from the session.",
+  "partyCancelWarning": "The session will be canceled for all participants.",
+  "partyStartWarning": "Starting will close pending invitations.",
+  "partyReceivedWarning": "Your pending invitations for this quest will become unavailable.",
+  "@partyUser": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+"questsSessionExpired":"Your session has expired. Sign in again."}
