@@ -73,6 +73,12 @@ class _FamilyPlanBuilderPageState extends State<FamilyPlanBuilderPage> {
 
   Future<void> _load({bool refresh = false}) async {
     _planId ??= (await widget.repository.familyPlans.ensureDraft()).id;
+    if (_details == null) {
+      final previous = await widget.repository.familyPlans.previousDetails(
+        _planId!,
+      );
+      if (mounted && previous != null) setState(() => _details = previous);
+    }
     final (details, catalog) = await (
       widget.repository.familyPlans.loadDetails(_planId!, refresh: refresh),
       widget.repository.familyPlans.search(_query),

@@ -242,7 +242,7 @@ void main() {
     },
   );
 
-  testWidgets('shows each family member’s activity section inline', (
+  testWidgets('hides family activity when members have no activity records', (
     tester,
   ) async {
     await openHome(
@@ -281,19 +281,10 @@ void main() {
       ),
     );
 
-    await tester.scrollUntilVisible(
-      find.text('Mateo'),
-      150,
-      scrollable: find.byWidgetPredicate(
-        (widget) =>
-            widget is Scrollable && widget.axisDirection == AxisDirection.down,
-      ),
-    );
-    expect(find.text('My family activity'), findsOneWidget);
-    expect(find.text('Lucía'), findsOneWidget);
-    expect(find.text('Mateo'), findsOneWidget);
-    expect(find.text('Diego'), findsNothing);
-    expect(find.text('No registred activity'), findsNWidgets(2));
+    expect(find.text('My family activity'), findsNothing);
+    expect(find.text('Lucía'), findsNothing);
+    expect(find.text('Mateo'), findsNothing);
+    expect(find.text('No registred activity'), findsNothing);
   });
 
   testWidgets('shows detail, activities and rewards in separate stages', (

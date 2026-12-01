@@ -226,6 +226,46 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       expect(find.byType(FamilyPlanDetailPage), findsOneWidget);
       expect(find.byType(FamilyPlanStartedPage), findsNothing);
+      expect(quests.familyPlans.detailLoads, 1);
+    },
+  );
+
+  testWidgets('returning to a recently loaded draft reuses its data', (
+    tester,
+  ) async {
+    final quests = PlanTestQuests();
+    await open(tester, FamilyPlanBuilderPage(repository: quests));
+    expect(quests.familyPlans.detailLoads, 1);
+    await tester.tap(find.text('Cargar'));
+    await tester.pumpAndSettle();
+    expect(quests.familyPlans.overviewLoads, 1);
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pumpAndSettle();
+    expect(quests.familyPlans.detailLoads, 1);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets(
+    'refreshing a loaded plan keeps its cards in place while fetching',
+    (tester) async {
+      final quests = PlanTestQuests();
+      await quests.familyPlans.ensureDraft();
+      await quests.familyPlans.update(8, [10]);
+      await quests.familyPlans.activate(8);
+      await open(tester, FamilyPlanDetailPage(repository: quests, planId: 8));
+      final position = tester.getTopLeft(find.text('Ahorrar agua'));
+      quests.familyPlans.detailsGate = Completer<void>();
+      final refresh = tester.widget<RefreshIndicator>(
+        find.byType(RefreshIndicator),
+      );
+      final pending = refresh.onRefresh();
+      await tester.pump();
+      expect(quests.familyPlans.detailLoads, 2);
+      expect(tester.getTopLeft(find.text('Ahorrar agua')), position);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      quests.familyPlans.detailsGate!.complete();
+      await pending;
+      await tester.pumpAndSettle();
     },
   );
 

@@ -107,20 +107,6 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
         padding: const EdgeInsets.symmetric(vertical: 26),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.menu_book),
-                title: const Text('Aprendizaje'),
-                subtitle: const Text('Explora materiales sobre sostenibilidad'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const LearningPage()),
-                ),
-              ),
-            ),
-          ),
-          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListenableBuilder(
               listenable: widget.profile,
@@ -254,11 +240,31 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
             },
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Card(
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+            child: _QuestCard(
               child: ListTile(
-                leading: const Icon(Icons.group_add_outlined),
-                title: Text(l10n.partyInvitations),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                leading: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xff33aaff).withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(
+                    Icons.group_add_outlined,
+                    color: Color(0xff1682c4),
+                  ),
+                ),
+                title: Text(
+                  l10n.partyInvitations,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: green,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () async {
                   await Navigator.of(context).push<void>(
@@ -272,58 +278,19 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
               ),
             ),
           ),
-          ListenableBuilder(
-            listenable: widget.familyViewModel,
-            builder: (context, _) {
-              final members = widget.familyViewModel.state.family?.otherMembers;
-              if (members == null || members.isEmpty) {
-                return const SizedBox.shrink();
-              }
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 20,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        'My family activity',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: green,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 19,
-                        ),
-                      ),
-                    ),
-                    for (final member in members)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              member.name,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: green,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 19,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            'No registred activity',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.menu_book),
+                title: const Text('Aprendizaje'),
+                subtitle: const Text('Explora materiales sobre sostenibilidad'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const LearningPage()),
                 ),
-              );
-            },
+              ),
+            ),
           ),
         ],
       ),

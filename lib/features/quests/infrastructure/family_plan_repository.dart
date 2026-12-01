@@ -19,14 +19,27 @@ class FamilyPlanRepository {
   static const _viewLifetime = Duration(seconds: 15);
   void invalidateViews() => _views.clear();
 
+  Future<FamilyPlanDetails?> previousDetails(int planId) async =>
+      _views.peek<FamilyPlanDetails>((
+        await _accountId(),
+        'details',
+        planId,
+      ), allowExpired: true);
+  Future<FamilyPlanOverview?> previousOverview() async =>
+      _views.peek<FamilyPlanOverview>((
+        await _accountId(),
+        'overview',
+      ), allowExpired: true);
+
   Future<int> _accountId() async {
     final session = await _sessions.getSession();
-    if (session == null || session.isExpired(DateTime.now()))
+    if (session == null || session.isExpired(DateTime.now())) {
       throw const ApiException(
         statusCode: 401,
         code: 'UNAUTHORIZED',
         message: '',
       );
+    }
     return session.accountId;
   }
 
@@ -126,8 +139,9 @@ class FamilyPlanRepository {
         _reads.clear();
         if (path.endsWith('/activate') ||
             path.endsWith('/complete') ||
-            method == 'DELETE')
+            method == 'DELETE') {
           _quests.invalidateProgress();
+        }
       }
     }
     return _reads.read((
@@ -346,8 +360,9 @@ class FamilyPlanRepository {
     FamilyPlanExecution? knownExecution,
   }) async {
     final current = knownExecution ?? await execution(planId, itemId);
-    if (current.details.plan.id != planId || current.item.id != itemId)
+    if (current.details.plan.id != planId || current.item.id != itemId) {
       throw const FamilyPlanRule('unavailable');
+    }
     if (!current.canCheck) throw const FamilyPlanRule('inactive');
     if (!current.activities.activities.any(
       (a) => a.assignmentId == activityId && a.type == 'CHECKBOX',

@@ -29,6 +29,10 @@ class _FamilyPlansPageState extends State<FamilyPlansPage> {
       _error = null;
     });
     try {
+      if (_overview == null) {
+        final previous = await widget.repository.familyPlans.previousOverview();
+        if (mounted && previous != null) setState(() => _overview = previous);
+      }
       final overview = await widget.repository.familyPlans.loadOverview(
         refresh: force,
       );

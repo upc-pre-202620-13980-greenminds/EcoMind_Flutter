@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
@@ -7,6 +9,37 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  test('quest metadata shares concurrent reads and explicit refresh requests new data', () async {
+    final repository = QuestRepository(sessionRepository: _SessionRepository());
+    final started = Completer<void>();
+    final release = Completer<void>();
+    var calls = 0;
+    await http.runWithClient(
+      () async {
+        final first = repository.getQuest(1);
+        final second = repository.getQuest(1);
+        await started.future;
+        expect(calls, 1);
+        release.complete();
+        await Future.wait([first, second]);
+        await repository.getQuest(1);
+        expect(calls, 1);
+        repository.invalidateCatalog();
+        await repository.getQuest(1);
+        expect(calls, 2);
+      },
+      () => MockClient((request) async {
+        calls++;
+        if (!started.isCompleted) started.complete();
+        await release.future;
+        return http.Response(
+          '{"id":1,"title":"Agua","description":"Revisar","theme":"CHECKBOX","type":"ACTIVITIES"}',
+          200,
+        );
+      }),
+    );
+  });
+
   test('family search explicitly requests FAMILY and never reuses a general search response', () async {
     final repository = QuestRepository(sessionRepository: _SessionRepository());
     final requestedTypes = <String?>[];

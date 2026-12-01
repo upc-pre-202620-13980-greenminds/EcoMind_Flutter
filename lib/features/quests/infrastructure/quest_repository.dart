@@ -96,12 +96,13 @@ class QuestRepository {
 
   Future<QuestAssignment> familyAssignment(int questId, int sessionId) async {
     final accountId = (await _sessions.getSession())?.accountId;
-    if (accountId == null)
+    if (accountId == null) {
       throw const ApiException(
         statusCode: 401,
         code: 'UNAUTHORIZED',
         message: '',
       );
+    }
     final key = (accountId, questId, sessionId);
     final knownId = _familyAssignments[key];
     if (knownId != null) return (await _findAssignment(questId, knownId))!;

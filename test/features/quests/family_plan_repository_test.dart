@@ -45,6 +45,79 @@ void main() {
     repository = quests.familyPlans;
   });
 
+  test('navigation snapshots are account scoped and a forced refresh bypasses them', () async {
+    final sessions = PlanTestSessions();
+    final plans = QuestRepository(sessionRepository: sessions).familyPlans;
+    var requests = 0;
+    await http.runWithClient(
+      () async {
+        expect((await plans.loadOverview()).membership?.userId, 1);
+        await plans.loadOverview();
+        expect(requests, 2);
+        sessions.accountId = 2;
+        expect((await plans.loadOverview()).membership?.userId, 2);
+        expect(requests, 4);
+        await plans.loadOverview(refresh: true);
+        expect(requests, 6);
+      },
+      () => MockClient((request) async {
+        requests++;
+        if (request.url.path.endsWith('/family_user')) {
+          return jsonResponse([
+            {
+              'id': 1,
+              'userId': sessions.accountId,
+              'familyId': 5,
+              'familyRole': 'PARENT',
+            },
+          ]);
+        }
+        return jsonResponse([planJson(owner: sessions.accountId)]);
+      }),
+    );
+  });
+
+  test('saving a selection invalidates an older overview snapshot', () async {
+    var serverPlan = planJson(ids: []);
+    var listReads = 0;
+    await http.runWithClient(
+      () async {
+        expect((await repository.loadOverview()).plans.single.items, isEmpty);
+        await repository.update(
+          8,
+          [10],
+          knownDraft: FamilyPlanDetails(
+            plan: FamilyPlan.fromJson(serverPlan),
+            membership: const PlanMembership(
+              familyId: 5,
+              userId: 1,
+              role: 'PARENT',
+            ),
+            quests: const {},
+          ),
+        );
+        expect(
+          (await repository.loadOverview()).plans.single.items.single.questId,
+          10,
+        );
+        expect(listReads, 2);
+      },
+      () => MockClient((request) async {
+        if (request.url.path.endsWith('/family_user')) {
+          return jsonResponse([
+            {'id': 1, 'userId': 1, 'familyId': 5, 'familyRole': 'PARENT'},
+          ]);
+        }
+        if (request.method == 'PUT') {
+          serverPlan = planJson();
+          return jsonResponse(serverPlan);
+        }
+        listReads++;
+        return jsonResponse([serverPlan]);
+      }),
+    );
+  });
+
   test(
     'saving a known draft makes a single PUT without reloading the plan',
     () async {

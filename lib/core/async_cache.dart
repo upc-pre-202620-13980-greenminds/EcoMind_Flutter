@@ -4,6 +4,15 @@ class AsyncCache {
   final _pending = <Object, Future<Object?>>{};
   int _generation = 0;
 
+  T? peek<T>(Object key, {bool allowExpired = false}) {
+    final cached = _values[key];
+    if (cached == null ||
+        (!allowExpired && !DateTime.now().isBefore(cached.expires))) {
+      return null;
+    }
+    return cached.value as T?;
+  }
+
   Future<T> read<T>(
     Object key,
     Future<T> Function() fetch, {
@@ -12,16 +21,18 @@ class AsyncCache {
     final cached = _values[key];
     if (lifetime > Duration.zero &&
         cached != null &&
-        DateTime.now().isBefore(cached.expires))
+        DateTime.now().isBefore(cached.expires)) {
       return Future.value(cached.value as T);
+    }
     final pending = _pending[key];
     if (pending != null) return pending.then((value) => value as T);
     final generation = _generation;
     late final Future<T> request;
     request = Future<T>.sync(fetch)
         .then((value) {
-          if (generation == _generation && lifetime > Duration.zero)
+          if (generation == _generation && lifetime > Duration.zero) {
             put(key, value, lifetime: lifetime);
+          }
           return value;
         })
         .whenComplete(() {
