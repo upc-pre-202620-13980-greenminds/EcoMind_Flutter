@@ -132,8 +132,14 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
     try {
       await action();
     } catch (error) {
-      reportQuestFailure('collaborative state or action for quest ${widget.questId}', error);
-      _update(() { _error = true; _failureCause = error; });
+      reportQuestFailure(
+        'collaborative state or action for quest ${widget.questId}',
+        error,
+      );
+      _update(() {
+        _error = true;
+        _failureCause = error;
+      });
     } finally {
       if (mounted) {
         _update(() => _busy = false);
@@ -201,7 +207,6 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
     }
     if (!mounted || !_ready) return;
     _query = '';
-    _friends = null;
     final page = _openPage(friends: true);
     await _run(() async {
       final friends = widget.repository.friends();
@@ -281,7 +286,11 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
   Widget _failure() => Padding(
     padding: const EdgeInsets.symmetric(vertical: 16),
     child: Text(
-      questFailureText(_failureCause!, AppLocalizations.of(context), collaborative: true),
+      questFailureText(
+        _failureCause!,
+        AppLocalizations.of(context),
+        collaborative: true,
+      ),
       style: TextStyle(color: Theme.of(context).colorScheme.error),
     ),
   );
@@ -297,7 +306,9 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if ((_busy && _party == null) ||
-              (widget.loadingDetails && widget.showActions))
+              (widget.loadingDetails &&
+                  widget.details == null &&
+                  widget.showActions))
             _loading(),
           if (_error && !widget.suppressError) _failure(),
           if (_invitations.isNotEmpty) ...[
@@ -435,7 +446,6 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
               enabled: _ready,
             ),
           ],
-          if (_busy && _party != null && !widget.loadingDetails) _loading(),
         ],
       ),
     );
@@ -511,7 +521,11 @@ class _QuestPartyPanelState extends State<QuestPartyPanel> {
                               physics: const AlwaysScrollableScrollPhysics(),
                               children: [
                                 if (_error) _failure(),
-                                if (_busy) _loading(),
+                                if (_busy &&
+                                    (friends
+                                        ? _friends == null
+                                        : _party == null))
+                                  _loading(),
                                 if (friends)
                                   ..._friendRows()
                                 else

@@ -2010,6 +2010,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session has expired. Sign in again.'**
   String get questsSessionExpired;
+
+  /// No description provided for @familyPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family plans'**
+  String get familyPlansTitle;
+
+  /// No description provided for @familyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family plan #{id}'**
+  String familyPlanTitle(int id);
+
+  /// No description provided for @familyPlanCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create plan'**
+  String get familyPlanCreate;
+
+  /// No description provided for @familyPlanLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get familyPlanLoad;
+
+  /// No description provided for @familyPlanSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get familyPlanSave;
+
+  /// No description provided for @familyPlanActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate plan'**
+  String get familyPlanActivate;
+
+  /// No description provided for @familyPlanComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete plan'**
+  String get familyPlanComplete;
+
+  /// No description provided for @familyPlanEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get familyPlanEdit;
+
+  /// No description provided for @familyPlanDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get familyPlanDelete;
+
+  /// No description provided for @familyPlanCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel plan'**
+  String get familyPlanCancel;
+
+  /// No description provided for @familyPlanAddTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quests'**
+  String get familyPlanAddTab;
+
+  /// No description provided for @familyPlanManageTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage plan'**
+  String get familyPlanManageTab;
+
+  /// No description provided for @familyPlanAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get familyPlanAdd;
+
+  /// No description provided for @familyPlanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get familyPlanAdded;
+
+  /// No description provided for @familyPlanRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get familyPlanRemove;
+
+  /// No description provided for @familyPlanMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move quest up'**
+  String get familyPlanMoveUp;
+
+  /// No description provided for @familyPlanMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move quest down'**
+  String get familyPlanMoveDown;
+
+  /// No description provided for @familyPlanSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected quests: {count}'**
+  String familyPlanSelection(int count);
+
+  /// No description provided for @familyPlanEmptySelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one quest to activate the plan.'**
+  String get familyPlanEmptySelection;
+
+  /// No description provided for @familyPlanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no family plans yet.'**
+  String get familyPlanEmpty;
+
+  /// No description provided for @familyPlanNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family from the Family tab to access its plans.'**
+  String get familyPlanNoFamily;
+
+  /// No description provided for @familyPlanParentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a family parent can create plans.'**
+  String get familyPlanParentOnly;
+
+  /// No description provided for @familyPlanOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the plan owner can make changes.'**
+  String get familyPlanOwnerOnly;
+
+  /// No description provided for @familyPlanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This quest is no longer available.'**
+  String get familyPlanUnavailable;
+
+  /// No description provided for @familyPlanInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is no longer active. You can view its progress.'**
+  String get familyPlanInactive;
+
+  /// No description provided for @familyPlanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved.'**
+  String get familyPlanSaved;
+
+  /// No description provided for @familyPlanDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get familyPlanDraft;
+
+  /// No description provided for @familyPlanActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get familyPlanActive;
+
+  /// No description provided for @familyPlanCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get familyPlanCompleted;
+
+  /// No description provided for @familyPlanCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get familyPlanCancelled;
+
+  /// No description provided for @familyPlanDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft and its quest selection will be deleted.'**
+  String get familyPlanDeleteWarning;
+
+  /// No description provided for @familyPlanCancelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The active plan will be canceled for the whole family. Recorded progress will be preserved.'**
+  String get familyPlanCancelWarning;
+
+  /// No description provided for @familyPlanCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan completed!'**
+  String get familyPlanCompletedTitle;
+
+  /// No description provided for @familyPlanCompletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family has completed all the quests in this plan.'**
+  String get familyPlanCompletedMessage;
+
+  /// No description provided for @familyPlanReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to plan'**
+  String get familyPlanReturn;
+
+  /// No description provided for @familyPlanViewActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'View activities'**
+  String get familyPlanViewActivities;
+
+  /// No description provided for @familyPlanProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} quests completed'**
+  String familyPlanProgress(int completed, int total);
+
+  /// No description provided for @familyPlanSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search family quests'**
+  String get familyPlanSearch;
+
+  /// No description provided for @familyPlanNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No family quests found.'**
+  String get familyPlanNoResults;
+
+  /// No description provided for @familyPlanError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load or update the plan. Swipe to try again.'**
+  String get familyPlanError;
+
+  /// No description provided for @familyPlanList.
+  ///
+  /// In en, this message translates to:
+  /// **'My family plans'**
+  String get familyPlanList;
+
+  /// No description provided for @familyPlanViewQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'View Quest'**
+  String get familyPlanViewQuest;
+
+  /// No description provided for @familyPlanQuestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned quests'**
+  String familyPlanQuestCount(int count);
+
+  /// No description provided for @familyPlanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get familyPlanStart;
+
+  /// No description provided for @familyPlanLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved family plans'**
+  String get familyPlanLoadTitle;
+
+  /// No description provided for @familyPlanNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get familyPlanNo;
+
+  /// No description provided for @familyPlanYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get familyPlanYes;
+
+  /// No description provided for @familyPlanView.
+  ///
+  /// In en, this message translates to:
+  /// **'View family plan'**
+  String get familyPlanView;
+
+  /// No description provided for @familyPlanContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue plan'**
+  String get familyPlanContinue;
+
+  /// No description provided for @familyPlanStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Family quest started!'**
+  String get familyPlanStarted;
 }
 
 class _AppLocalizationsDelegate

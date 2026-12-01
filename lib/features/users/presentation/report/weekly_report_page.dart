@@ -24,12 +24,12 @@ class WeeklyReportPage extends StatelessWidget {
           final report = state.report;
           final colorScheme = Theme.of(context).colorScheme;
 
-          if (state.isLoading) {
+          if (state.isLoading && report == null) {
             return Center(
               child: CircularProgressIndicator(semanticsLabel: l10n.loading),
             );
           }
-          if (state.errorMessage != null || report == null) {
+          if (report == null) {
             return Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

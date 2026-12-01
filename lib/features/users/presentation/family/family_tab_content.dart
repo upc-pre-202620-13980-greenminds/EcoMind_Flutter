@@ -49,13 +49,13 @@ class FamilyTabContent extends StatelessWidget {
         final state = viewModel.state;
         final family = state.family;
 
-        if (state.isLoading) {
+        if (state.isLoading && !state.hasLoaded) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 48),
             child: CircularProgressIndicator(semanticsLabel: l10n.loading),
           );
         }
-        if (state.errorMessage != null) {
+        if (state.errorMessage != null && !state.hasLoaded) {
           return _TabError(onRetry: viewModel.loadFamily);
         }
         if (family == null) {

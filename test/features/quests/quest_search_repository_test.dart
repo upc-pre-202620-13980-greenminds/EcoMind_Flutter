@@ -7,6 +7,33 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  test('family search explicitly requests FAMILY and never reuses a general search response', () async {
+    final repository = QuestRepository(sessionRepository: _SessionRepository());
+    final requestedTypes = <String?>[];
+    await http.runWithClient(
+      () async {
+        expect((await repository.search('agua')).single.id, 1);
+        expect((await repository.searchFamily(' agua ')).single.id, 2);
+        expect((await repository.searchFamily('agua')).single.id, 2);
+        expect((await repository.search('agua')).single.id, 1);
+        expect(requestedTypes, [null, 'FAMILY', null]);
+      },
+      () => MockClient((request) async {
+        final type = request.url.queryParameters['questType'];
+        requestedTypes.add(type);
+        expect(request.url.queryParameters['title'], 'agua');
+        // The backend intentionally omits family quests without the explicit type.
+        return http.Response(
+          type == 'FAMILY'
+              ? '[{"id":2,"title":"Agua en familia","description":"Cerrar caños","theme":"CHECKBOX","type":"FAMILY"}]'
+              : '[{"id":1,"title":"Agua","description":"Cerrar caños","theme":"CHECKBOX","type":"ACTIVITIES"}]',
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }),
+    );
+  });
+
   test('general search excludes family quests and filters the title response locally', () async {
     final paths = <String>[];
     final repository = QuestRepository(sessionRepository: _SessionRepository());

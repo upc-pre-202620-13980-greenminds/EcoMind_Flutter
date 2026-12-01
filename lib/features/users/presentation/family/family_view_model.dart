@@ -14,18 +14,16 @@ class FamilyViewModel extends ChangeNotifier {
   FamilyState _state = FamilyState();
   FamilyState get state => _state;
 
-  Future<void> loadFamily() async {
+  Future<void> loadFamily({bool preserveCurrent = false}) async {
     // A new initial state, so the family of a previous parent is never shown
-    _state = FamilyState().copyWith(isLoading: true);
+    _state = (preserveCurrent ? _state : FamilyState()).copyWith(
+      isLoading: true,
+    );
     notifyListeners();
 
     try {
       final family = await getMyFamily.execute();
-      _state = _state.copyWith(
-        family: family,
-        isLoading: false,
-        hasLoaded: true,
-      );
+      _state = FamilyState(family: family, isLoading: false, hasLoaded: true);
     } on UsersException catch (e) {
       _state = _state.copyWith(isLoading: false, errorMessage: e.error);
     } catch (e) {

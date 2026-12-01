@@ -1117,6 +1117,173 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get questsSessionExpired =>
       'Tu sesión venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get familyPlansTitle => 'Planes familiares';
+
+  @override
+  String familyPlanTitle(int id) {
+    return 'Plan familiar #$id';
+  }
+
+  @override
+  String get familyPlanCreate => 'Crear plan';
+
+  @override
+  String get familyPlanLoad => 'Cargar';
+
+  @override
+  String get familyPlanSave => 'Guardar';
+
+  @override
+  String get familyPlanActivate => 'Activar plan';
+
+  @override
+  String get familyPlanComplete => 'Completar plan';
+
+  @override
+  String get familyPlanEdit => 'Editar plan';
+
+  @override
+  String get familyPlanDelete => 'Eliminar plan';
+
+  @override
+  String get familyPlanCancel => 'Cancelar plan';
+
+  @override
+  String get familyPlanAddTab => 'Agregar retos';
+
+  @override
+  String get familyPlanManageTab => 'Gestionar plan';
+
+  @override
+  String get familyPlanAdd => 'Agregar';
+
+  @override
+  String get familyPlanAdded => 'Agregada';
+
+  @override
+  String get familyPlanRemove => 'Quitar';
+
+  @override
+  String get familyPlanMoveUp => 'Subir misión';
+
+  @override
+  String get familyPlanMoveDown => 'Bajar misión';
+
+  @override
+  String familyPlanSelection(int count) {
+    return 'Misiones seleccionadas: $count';
+  }
+
+  @override
+  String get familyPlanEmptySelection =>
+      'Agrega al menos una misión para activar el plan.';
+
+  @override
+  String get familyPlanEmpty => 'Todavía no hay planes familiares.';
+
+  @override
+  String get familyPlanNoFamily =>
+      'Únete a una familia o crea una desde la pestaña Familia para acceder a sus planes.';
+
+  @override
+  String get familyPlanParentOnly =>
+      'Solo un padre o madre de la familia puede crear planes.';
+
+  @override
+  String get familyPlanOwnerOnly =>
+      'Solo el responsable puede modificar este plan.';
+
+  @override
+  String get familyPlanUnavailable => 'Esta misión ya no está disponible.';
+
+  @override
+  String get familyPlanInactive =>
+      'Este plan ya no está activo. Puedes consultar su progreso.';
+
+  @override
+  String get familyPlanSaved => 'Plan guardado.';
+
+  @override
+  String get familyPlanDraft => 'Borrador';
+
+  @override
+  String get familyPlanActive => 'Activo';
+
+  @override
+  String get familyPlanCompleted => 'Completado';
+
+  @override
+  String get familyPlanCancelled => 'Cancelado';
+
+  @override
+  String get familyPlanDeleteWarning =>
+      'Se eliminará este borrador y su selección de misiones.';
+
+  @override
+  String get familyPlanCancelWarning =>
+      'Se cancelará el plan activo para toda la familia. Se conservará el progreso registrado.';
+
+  @override
+  String get familyPlanCompletedTitle => '¡Plan completado!';
+
+  @override
+  String get familyPlanCompletedMessage =>
+      'La familia ha completado todas las misiones de este plan.';
+
+  @override
+  String get familyPlanReturn => 'Volver al plan';
+
+  @override
+  String get familyPlanViewActivities => 'Ver actividades';
+
+  @override
+  String familyPlanProgress(int completed, int total) {
+    return '$completed de $total misiones completadas';
+  }
+
+  @override
+  String get familyPlanSearch => 'Buscar misiones familiares';
+
+  @override
+  String get familyPlanNoResults => 'No se encontraron misiones familiares.';
+
+  @override
+  String get familyPlanError =>
+      'No se pudo cargar o actualizar el plan. Desliza para volver a intentarlo.';
+
+  @override
+  String get familyPlanList => 'Mis planes familiares';
+
+  @override
+  String get familyPlanViewQuest => 'Ver reto';
+
+  @override
+  String familyPlanQuestCount(int count) {
+    return '$count retos planificados';
+  }
+
+  @override
+  String get familyPlanStart => 'Iniciar';
+
+  @override
+  String get familyPlanLoadTitle => 'Planes familiares guardados';
+
+  @override
+  String get familyPlanNo => 'No';
+
+  @override
+  String get familyPlanYes => 'Sí';
+
+  @override
+  String get familyPlanView => 'Ver plan familiar';
+
+  @override
+  String get familyPlanContinue => 'Continuar plan';
+
+  @override
+  String get familyPlanStarted => '¡Reto familiar iniciado!';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -1236,4 +1403,171 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get questsSessionExpired =>
       'Tu sesión venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get familyPlansTitle => 'Planes familiares';
+
+  @override
+  String familyPlanTitle(int id) {
+    return 'Plan familiar #$id';
+  }
+
+  @override
+  String get familyPlanCreate => 'Crear plan';
+
+  @override
+  String get familyPlanLoad => 'Cargar';
+
+  @override
+  String get familyPlanSave => 'Guardar';
+
+  @override
+  String get familyPlanActivate => 'Activar plan';
+
+  @override
+  String get familyPlanComplete => 'Completar plan';
+
+  @override
+  String get familyPlanEdit => 'Editar plan';
+
+  @override
+  String get familyPlanDelete => 'Eliminar plan';
+
+  @override
+  String get familyPlanCancel => 'Cancelar plan';
+
+  @override
+  String get familyPlanAddTab => 'Agregar retos';
+
+  @override
+  String get familyPlanManageTab => 'Gestionar plan';
+
+  @override
+  String get familyPlanAdd => 'Agregar';
+
+  @override
+  String get familyPlanAdded => 'Agregada';
+
+  @override
+  String get familyPlanRemove => 'Quitar';
+
+  @override
+  String get familyPlanMoveUp => 'Subir misión';
+
+  @override
+  String get familyPlanMoveDown => 'Bajar misión';
+
+  @override
+  String familyPlanSelection(int count) {
+    return 'Misiones seleccionadas: $count';
+  }
+
+  @override
+  String get familyPlanEmptySelection =>
+      'Agrega al menos una misión para activar el plan.';
+
+  @override
+  String get familyPlanEmpty => 'Todavía no hay planes familiares.';
+
+  @override
+  String get familyPlanNoFamily =>
+      'Únete a una familia o crea una desde la pestaña Familia para acceder a sus planes.';
+
+  @override
+  String get familyPlanParentOnly =>
+      'Solo un padre o madre de la familia puede crear planes.';
+
+  @override
+  String get familyPlanOwnerOnly =>
+      'Solo el responsable puede modificar este plan.';
+
+  @override
+  String get familyPlanUnavailable => 'Esta misión ya no está disponible.';
+
+  @override
+  String get familyPlanInactive =>
+      'Este plan ya no está activo. Puedes consultar su progreso.';
+
+  @override
+  String get familyPlanSaved => 'Plan guardado.';
+
+  @override
+  String get familyPlanDraft => 'Borrador';
+
+  @override
+  String get familyPlanActive => 'Activo';
+
+  @override
+  String get familyPlanCompleted => 'Completado';
+
+  @override
+  String get familyPlanCancelled => 'Cancelado';
+
+  @override
+  String get familyPlanDeleteWarning =>
+      'Se eliminará este borrador y su selección de misiones.';
+
+  @override
+  String get familyPlanCancelWarning =>
+      'Se cancelará el plan activo para toda la familia. Se conservará el progreso registrado.';
+
+  @override
+  String get familyPlanCompletedTitle => '¡Plan completado!';
+
+  @override
+  String get familyPlanCompletedMessage =>
+      'La familia ha completado todas las misiones de este plan.';
+
+  @override
+  String get familyPlanReturn => 'Volver al plan';
+
+  @override
+  String get familyPlanViewActivities => 'Ver actividades';
+
+  @override
+  String familyPlanProgress(int completed, int total) {
+    return '$completed de $total misiones completadas';
+  }
+
+  @override
+  String get familyPlanSearch => 'Buscar misiones familiares';
+
+  @override
+  String get familyPlanNoResults => 'No se encontraron misiones familiares.';
+
+  @override
+  String get familyPlanError =>
+      'No se pudo cargar o actualizar el plan. Desliza para volver a intentarlo.';
+
+  @override
+  String get familyPlanList => 'Mis planes familiares';
+
+  @override
+  String get familyPlanViewQuest => 'Ver reto';
+
+  @override
+  String familyPlanQuestCount(int count) {
+    return '$count retos planificados';
+  }
+
+  @override
+  String get familyPlanStart => 'Iniciar';
+
+  @override
+  String get familyPlanLoadTitle => 'Planes familiares guardados';
+
+  @override
+  String get familyPlanNo => 'No';
+
+  @override
+  String get familyPlanYes => 'Sí';
+
+  @override
+  String get familyPlanView => 'Ver plan familiar';
+
+  @override
+  String get familyPlanContinue => 'Continuar plan';
+
+  @override
+  String get familyPlanStarted => '¡Reto familiar iniciado!';
 }

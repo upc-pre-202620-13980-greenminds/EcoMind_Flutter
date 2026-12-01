@@ -355,6 +355,7 @@ class SharedQuest extends QuestRepository {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async => (
     assignment: collaborative.started
         ? const QuestAssignment(

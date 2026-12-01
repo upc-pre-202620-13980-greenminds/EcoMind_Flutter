@@ -192,9 +192,9 @@ class _LearningPageState extends State<LearningPage> {
               ),
             ),
           Expanded(
-            child: loading
+            child: loading && materials.isEmpty
                 ? const Center(child: CircularProgressIndicator())
-                : error != null
+                : error != null && materials.isEmpty
                 ? _message(error!, retry: _load)
                 : materials.isEmpty
                 ? _message(

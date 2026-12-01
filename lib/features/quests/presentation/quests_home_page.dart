@@ -57,6 +57,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
   }
 
   Future<void> _refresh() async {
+    widget.repository.invalidateCatalog();
     setState(() {
       _pending = widget.repository.getPending();
       _catalog = widget.repository.getCatalog();
@@ -65,7 +66,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
     await Future.wait<Object?>([
       _pending,
       _catalog,
-      widget.familyViewModel.loadFamily(),
+      widget.familyViewModel.loadFamily(preserveCurrent: true),
     ]).then<void>((_) {}, onError: (Object _) {});
   }
 
@@ -125,9 +126,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
               listenable: widget.profile,
               builder: (context, _) {
                 final state = widget.profile.state;
-                final name = state.isLoading
-                    ? null
-                    : state.profile?.name.trim();
+                final name = state.profile?.name.trim();
                 return Semantics(
                   header: true,
                   child: Text(

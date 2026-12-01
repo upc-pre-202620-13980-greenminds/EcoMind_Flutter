@@ -3,10 +3,12 @@ import 'dart:io';
 
 import 'package:ecomind_parents/core/api_config.dart';
 import 'package:ecomind_parents/core/api_exception.dart';
+import 'package:ecomind_parents/core/async_cache.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/collaborative_quest_repository.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/family_plan_repository.dart';
 import 'package:http/http.dart' as http;
 
 class QuestRepository {
@@ -14,11 +16,30 @@ class QuestRepository {
     : _sessions = sessionRepository;
 
   final SessionRepository _sessions;
+  final _metadataReads = AsyncCache();
+  final _stateReads = AsyncCache();
+  final _familyAssignments = <(int, int, int), int>{};
+  void invalidateCatalog() {
+    _metadataReads.clear();
+    _titleSearch = null;
+  }
+
+  void invalidateProgress() => _stateReads.clear();
+  late final familyPlans = FamilyPlanRepository(
+    sessions: _sessions,
+    quests: this,
+  );
   late final collaborative = CollaborativeQuestRepository(
     sessionRepository: _sessions,
   );
   static const _searchCacheDuration = Duration(minutes: 2);
-  ({String title, DateTime expires, Future<List<Quest>> data})? _titleSearch;
+  ({
+    String title,
+    String? questType,
+    DateTime expires,
+    Future<List<Quest>> data,
+  })?
+  _titleSearch;
 
   Future<List<Quest>> getCatalog() async {
     final data = await _request('/quests') as List<dynamic>;
@@ -37,20 +58,26 @@ class QuestRepository {
         .toList();
   }
 
-  Future<List<Quest>> _searchByTitle(String title) async {
+  Future<List<Quest>> _searchByTitle(String title, {String? questType}) async {
     final now = DateTime.now();
     final cached = _titleSearch;
     if (cached != null &&
         cached.title == title &&
+        cached.questType == questType &&
         now.isBefore(cached.expires)) {
       return cached.data;
     }
-    final data = _request('/quests/search', query: {'title': title}).then(
-      (json) =>
-          (json as List).cast<Map<String, dynamic>>().map(_quest).toList(),
-    );
+    final data =
+        _request(
+          '/quests/search',
+          query: {'title': title, 'questType': ?questType},
+        ).then(
+          (json) =>
+              (json as List).cast<Map<String, dynamic>>().map(_quest).toList(),
+        );
     _titleSearch = (
       title: title,
+      questType: questType,
       expires: now.add(_searchCacheDuration),
       data: data,
     );
@@ -60,6 +87,33 @@ class QuestRepository {
       if (identical(_titleSearch?.data, data)) _titleSearch = null;
       rethrow;
     }
+  }
+
+  Future<List<Quest>> searchFamily(String title) async => (await _searchByTitle(
+    title.trim(),
+    questType: 'FAMILY',
+  )).where((q) => q.type == 'FAMILY').toList();
+
+  Future<QuestAssignment> familyAssignment(int questId, int sessionId) async {
+    final accountId = (await _sessions.getSession())?.accountId;
+    if (accountId == null)
+      throw const ApiException(
+        statusCode: 401,
+        code: 'UNAUTHORIZED',
+        message: '',
+      );
+    final key = (accountId, questId, sessionId);
+    final knownId = _familyAssignments[key];
+    if (knownId != null) return (await _findAssignment(questId, knownId))!;
+    final assignments = {
+      for (final assignment in await _progressAssignments())
+        assignment.id: assignment,
+    }.values;
+    final assignment = assignments.singleWhere(
+      (a) => a.questId == questId && a.collaborativeSessionId == sessionId,
+    );
+    _familyAssignments[key] = assignment.id;
+    return assignment;
   }
 
   Future<List<PendingQuest>> getPending() async {
@@ -87,7 +141,7 @@ class QuestRepository {
       for (final pending in batch.nonNulls) {
         if (pending.quest.isDaily) {
           daily ??= pending;
-        } else {
+        } else if (pending.quest.type != 'FAMILY') {
           regular ??= pending;
         }
       }
@@ -143,6 +197,7 @@ class QuestRepository {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async {
     final (assignment, activityData, savedActivities) = await (
       knownAssignment == null
@@ -151,12 +206,24 @@ class QuestRepository {
       _request('/activities/quest/${quest.id}'),
       _savedActivities(knownAssignment?.id ?? assignmentId),
     ).wait;
+    if (expectedSessionId != null &&
+        (assignment?.collaborativeSessionId != expectedSessionId ||
+            assignment?.questId != quest.id)) {
+      throw StateError('Assignment does not belong to this family plan');
+    }
     final rows = (activityData as List).cast<Map<String, dynamic>>().toList()
       ..sort((a, b) => (a['order'] as int).compareTo(b['order'] as int));
     final saved = <int, Map<String, dynamic>>{};
     if (assignment != null) {
       final items = savedActivities ?? (await _savedActivities(assignment.id))!;
       for (final item in items.cast<Map<String, dynamic>>()) {
+        if (expectedSessionId != null &&
+            (item['collaborativeSessionId'] != expectedSessionId ||
+                item['questUserId'] != assignment.id)) {
+          throw StateError(
+            'Activity does not belong to this family plan assignment',
+          );
+        }
         saved[item['activityId'] as int] = item;
       }
     }
@@ -243,22 +310,44 @@ class QuestRepository {
       );
     }
     final uri = ApiConfig.uri('/api/v1$path', query);
-    final headers = {'Authorization': 'Bearer ${session.accessToken}'};
-    final request = body == null
-        ? http.get(uri, headers: headers)
-        : http.post(
-            uri,
-            headers: {...headers, 'Content-Type': 'application/json'},
-            body: jsonEncode(body),
-          );
-    final response = await request.timeout(ApiConfig.timeout);
-    if (allowNotFound && response.statusCode == HttpStatus.notFound) {
-      return null;
+    Future<dynamic> send() async {
+      final headers = {'Authorization': 'Bearer ${session.accessToken}'};
+      final request = body == null
+          ? http.get(uri, headers: headers)
+          : http.post(
+              uri,
+              headers: {...headers, 'Content-Type': 'application/json'},
+              body: jsonEncode(body),
+            );
+      final response = await request.timeout(ApiConfig.timeout);
+      if (allowNotFound && response.statusCode == HttpStatus.notFound) {
+        return null;
+      }
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw ApiException.fromResponse(response);
+      }
+      return jsonDecode(utf8.decode(response.bodyBytes));
     }
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw ApiException.fromResponse(response);
+
+    if (body != null) {
+      invalidateProgress();
+      try {
+        return await send();
+      } finally {
+        invalidateProgress();
+      }
     }
-    return jsonDecode(utf8.decode(response.bodyBytes));
+    final key = (session.accountId, uri.toString(), allowNotFound);
+    if (path == '/quests' ||
+        (path.startsWith('/quests/') && path != '/quests/search') ||
+        path.startsWith('/activities/quest/')) {
+      return _metadataReads.read(
+        key,
+        send,
+        lifetime: const Duration(minutes: 2),
+      );
+    }
+    return _stateReads.read(key, send);
   }
 
   Quest _quest(Map<String, dynamic> json) => Quest(

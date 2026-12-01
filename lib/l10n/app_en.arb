@@ -502,4 +502,79 @@
       }
     }
   },
-"questsSessionExpired":"Your session has expired. Sign in again."}
+"questsSessionExpired":"Your session has expired. Sign in again.",
+"familyPlansTitle": "Family plans",
+  "familyPlanTitle": "Family plan #{id}",
+  "familyPlanCreate": "Create plan",
+  "familyPlanLoad": "Load",
+  "familyPlanSave": "Save",
+  "familyPlanActivate": "Activate plan",
+  "familyPlanComplete": "Complete plan",
+  "familyPlanEdit": "Edit plan",
+  "familyPlanDelete": "Delete plan",
+  "familyPlanCancel": "Cancel plan",
+  "familyPlanAddTab": "Add quests",
+  "familyPlanManageTab": "Manage plan",
+  "familyPlanAdd": "Add",
+  "familyPlanAdded": "Added",
+  "familyPlanRemove": "Remove",
+  "familyPlanMoveUp": "Move quest up",
+  "familyPlanMoveDown": "Move quest down",
+  "familyPlanSelection": "Selected quests: {count}",
+  "familyPlanEmptySelection": "Add at least one quest to activate the plan.",
+  "familyPlanEmpty": "There are no family plans yet.",
+  "familyPlanNoFamily": "Join or create a family from the Family tab to access its plans.",
+  "familyPlanParentOnly": "Only a family parent can create plans.",
+  "familyPlanOwnerOnly": "Only the plan owner can make changes.",
+  "familyPlanUnavailable": "This quest is no longer available.",
+  "familyPlanInactive": "This plan is no longer active. You can view its progress.",
+  "familyPlanSaved": "Plan saved.",
+  "familyPlanDraft": "Draft",
+  "familyPlanActive": "Active",
+  "familyPlanCompleted": "Completed",
+  "familyPlanCancelled": "Canceled",
+  "familyPlanDeleteWarning": "This draft and its quest selection will be deleted.",
+  "familyPlanCancelWarning": "The active plan will be canceled for the whole family. Recorded progress will be preserved.",
+  "familyPlanCompletedTitle": "Plan completed!",
+  "familyPlanCompletedMessage": "Your family has completed all the quests in this plan.",
+  "familyPlanReturn": "Return to plan",
+  "familyPlanViewActivities": "View activities",
+  "familyPlanProgress": "{completed} of {total} quests completed",
+  "familyPlanSearch": "Search family quests",
+  "familyPlanNoResults": "No family quests found.",
+  "familyPlanError": "Could not load or update the plan. Swipe to try again.",
+  "familyPlanList": "My family plans",
+  "@familyPlanTitle": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanProgress": {
+    "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
+    }
+  },
+"familyPlanViewQuest": "View Quest",
+  "familyPlanQuestCount": "{count} planned quests",
+  "familyPlanStart": "Start",
+  "familyPlanLoadTitle": "Saved family plans",
+  "@familyPlanQuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+"familyPlanNo": "No",
+  "familyPlanYes": "Yes",
+  "familyPlanView": "View family plan",
+  "familyPlanContinue": "Continue plan",
+"familyPlanStarted":"Family quest started!"}

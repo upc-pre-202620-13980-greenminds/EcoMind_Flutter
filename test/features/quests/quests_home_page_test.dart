@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'quest_party_panel_test.dart' show FakeParty;
+import 'family_plan_fakes.dart' show FakeFamilyPlans;
 
 void main() {
   final profile = _Profile();
@@ -64,7 +65,7 @@ void main() {
   }
 
   testWidgets(
-    'shows progress, grouped history and the family plan placeholder',
+    'shows progress, grouped history and opens the family plan builder',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
@@ -94,8 +95,8 @@ void main() {
 
       await tester.tap(find.text('Create family plan'));
       await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
-      await tester.pageBack();
+      expect(find.text('Add quests'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.chevron_left));
       await tester.pumpAndSettle();
 
       final history = find.text('View history');
@@ -382,10 +383,14 @@ class _Notifications extends ChangeNotifier implements NotificationsViewModel {
 }
 
 class _Quests implements QuestRepository {
+  @override
+  void invalidateCatalog() {}
   _Quests({required this.hasPending, this.hasDaily = false});
 
   @override
   final collaborative = FakeParty();
+  @override
+  late final familyPlans = FakeFamilyPlans(this);
 
   Completer<void>? loadingProgress;
 
@@ -484,6 +489,7 @@ class _Quests implements QuestRepository {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async {
     detailsLoads++;
     await loadingDetails?.future;
