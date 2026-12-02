@@ -1140,6 +1140,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get communityViewLocal => 'Ver comunidades locales';
 
   @override
+  String get communityLeaveTitle => 'Abandonar comunidad';
+
+  @override
+  String get communityLeaveConfirm => 'Abandonar';
+
+  @override
+  String communityLeaveConfirmation(String name) {
+    return '¿Abandonar $name? Se cancelarán tu participación en metas comunitarias y tus inscripciones a eventos, incluidas las familiares que hayas realizado. Los eventos que hayas creado y sus chats se eliminarán.';
+  }
+
+  @override
+  String get communityBackToList => 'Volver a comunidades';
+
+  @override
   String get communityViewTopics => 'Ver comunidades temáticas';
 
   @override

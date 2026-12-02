@@ -143,6 +143,10 @@ class CommunityRepository implements CommunityDirectoryRepository {
     await _request('/Communities/$communityId/Memberships', post: true);
   }
 
+  Future<void> leave(int communityId) async {
+    await _request('/Communities/$communityId/Memberships', delete: true);
+  }
+
   Future<List<CommunityEvent>> getEvents(int communityId) async {
     final data = await _request(
       '/Events',
@@ -215,6 +219,7 @@ class CommunityRepository implements CommunityDirectoryRepository {
     String path, {
     Map<String, String>? query,
     bool post = false,
+    bool delete = false,
     Map<String, dynamic>? body,
   }) async {
     final session = await _requireSession();
@@ -227,7 +232,9 @@ class CommunityRepository implements CommunityDirectoryRepository {
     };
 
     final response =
-        await (post
+        await (delete
+                ? http.delete(uri, headers: headers)
+                : post
                 ? http.post(
                     uri,
                     headers: headers,

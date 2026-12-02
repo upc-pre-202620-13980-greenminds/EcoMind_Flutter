@@ -2059,6 +2059,30 @@ abstract class AppLocalizations {
   /// **'View local communities'**
   String get communityViewLocal;
 
+  /// No description provided for @communityLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave community'**
+  String get communityLeaveTitle;
+
+  /// No description provided for @communityLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get communityLeaveConfirm;
+
+  /// No description provided for @communityLeaveConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.'**
+  String communityLeaveConfirmation(String name);
+
+  /// No description provided for @communityBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to communities'**
+  String get communityBackToList;
+
   /// No description provided for @communityViewTopics.
   ///
   /// In en, this message translates to:
