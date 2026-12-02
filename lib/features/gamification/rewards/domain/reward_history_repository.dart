@@ -2,7 +2,11 @@ import 'reward_date_range.dart';
 import 'reward_history.dart';
 
 abstract interface class RewardHistoryRepository {
-  Future<RewardHistoryPageData> getPage(RewardDateRange range, int page);
+  Future<RewardHistoryPageData> getPage(
+    RewardDateRange range,
+    int page, {
+    DateTime? asOf,
+  });
 }
 
 enum RewardHistoryFailure {

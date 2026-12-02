@@ -34,6 +34,28 @@ void main() {
     expect(initial.end, DateTime(2024, 3, 1));
   });
 
+  test('stops an open date range at the first page cutoff', () async {
+    final repo = _repository(_activeSession());
+    final cutoff = DateTime(2024, 12, 31, 14);
+    await http.runWithClient(
+      () => repo.getPage(_range, 1, asOf: cutoff),
+      () => MockClient((request) async {
+        expect(
+          request.url.queryParameters['from'],
+          _range.fromUtc.toIso8601String(),
+        );
+        expect(
+          request.url.queryParameters['to'],
+          cutoff.toUtc().toIso8601String(),
+        );
+        return http.Response(
+          '{"items":[],"page":1,"size":20,"hasNext":false}',
+          200,
+        );
+      }),
+    );
+  });
+
   test('builds exact UTC bounds on the spring DST transition', () {
     final transition = RewardDateRange(
       DateTime(2026, 3, 8),

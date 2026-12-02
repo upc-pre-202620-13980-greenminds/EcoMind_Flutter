@@ -20,17 +20,34 @@ class RewardHistoryRepositoryImpl implements RewardHistoryRepository {
   final SessionRepository _sessionRepository;
 
   @override
-  Future<RewardHistoryPageData> getPage(RewardDateRange range, int page) async {
+  Future<RewardHistoryPageData> getPage(
+    RewardDateRange range,
+    int page, {
+    DateTime? asOf,
+  }) async {
     final session = await _sessionRepository.getSession();
     if (session == null || session.isExpired(DateTime.now())) {
       throw const RewardHistoryException(RewardHistoryFailure.sessionExpired);
     }
 
+    final cutoff = asOf?.toUtc();
+    final from = range.fromUtc;
+    final rangeEnd = range.toUtc;
+    final to = cutoff != null && cutoff.isBefore(rangeEnd) ? cutoff : rangeEnd;
+    if (!from.isBefore(to)) {
+      return RewardHistoryPageData(
+        items: const [],
+        page: page,
+        size: 20,
+        hasNext: false,
+      );
+    }
+
     try {
       final result = await _api.getPage(
         session.accessToken,
-        from: range.fromUtc,
-        to: range.toUtc,
+        from: from,
+        to: to,
         page: page,
       );
       return result.toDomain();

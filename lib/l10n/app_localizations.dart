@@ -219,6 +219,24 @@ abstract class AppLocalizations {
   /// **'No information available'**
   String get rankingEmpty;
 
+  /// No description provided for @rankingLocalityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your locality to see the local ranking'**
+  String get rankingLocalityRequired;
+
+  /// No description provided for @rankingLocalityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a local community to compare EcoPoints with nearby members.'**
+  String get rankingLocalityDescription;
+
+  /// No description provided for @rankingChooseLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Communities'**
+  String get rankingChooseLocality;
+
   /// No description provided for @rankingYourFamily.
   ///
   /// In en, this message translates to:

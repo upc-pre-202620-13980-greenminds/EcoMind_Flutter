@@ -37,6 +37,32 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  testWidgets('missing locality opens Communities in Spanish', (tester) async {
+    final repository = _Rankings();
+    var openedCommunities = false;
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      _app(
+        repository,
+        locale: const Locale('es', '419'),
+        onChooseLocality: () => openedCommunities = true,
+      ),
+    );
+    repository.requests.single.complete(const Ranking.noLocality());
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Elige tu localidad para ver el ranking local'),
+      findsOneWidget,
+    );
+    expect(find.text('No hay información disponible'), findsNothing);
+    await tester.tap(find.text('Ir a Comunidades'));
+    expect(openedCommunities, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('an expired ranking session offers sign-in', (tester) async {
     final repository = _Rankings();
     var openedSignIn = false;
@@ -53,8 +79,13 @@ void main() {
   });
 }
 
-Widget _app(_Rankings repository, {VoidCallback? onSignIn}) => MaterialApp(
-  locale: const Locale('en'),
+Widget _app(
+  _Rankings repository, {
+  VoidCallback? onSignIn,
+  VoidCallback? onChooseLocality,
+  Locale locale = const Locale('en'),
+}) => MaterialApp(
+  locale: locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(
@@ -62,6 +93,7 @@ Widget _app(_Rankings repository, {VoidCallback? onSignIn}) => MaterialApp(
       repository: repository,
       isActive: true,
       onSignIn: onSignIn ?? () {},
+      onChooseLocality: onChooseLocality,
     ),
   ),
 );

@@ -11,6 +11,77 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'an initial retry refreshes the cutoff and a page retry keeps it',
+    () async {
+      final repository = _FakeRepository();
+      var now = DateTime(2026, 12, 2, 10);
+      final model = RewardHistoryViewModel(
+        repository: repository,
+        clock: () => now,
+      );
+      addTearDown(model.dispose);
+      const offline = RewardHistoryException(RewardHistoryFailure.connection);
+
+      final initial = model.load();
+      repository.calls.last.completeError(offline);
+      await initial;
+
+      now = now.add(const Duration(minutes: 1));
+      final retryInitial = model.retry();
+      final cutoff = now.toUtc();
+      expect(repository.calls.last.asOf, cutoff);
+      repository.calls.last.complete(
+        _page(0, [_reward('QUEST')], hasNext: true),
+      );
+      await retryInitial;
+
+      final secondPage = model.loadMore();
+      repository.calls.last.completeError(offline);
+      await secondPage;
+
+      now = now.add(const Duration(minutes: 1));
+      final retryPage = model.retry();
+      expect(repository.calls.last.page, 1);
+      expect(repository.calls.last.asOf, cutoff);
+      repository.calls.last.complete(_page(1, []));
+      await retryPage;
+    },
+  );
+
+  test(
+    'pagination keeps its cutoff and deduplicates overlapping rows',
+    () async {
+      final repository = _FakeRepository();
+      var now = DateTime(2026, 12, 2, 10);
+      final model = RewardHistoryViewModel(
+        repository: repository,
+        clock: () => now,
+      );
+      addTearDown(model.dispose);
+
+      final first = model.load();
+      final cutoff = now.toUtc();
+      expect(repository.calls.single.asOf, cutoff);
+      final repeated = _reward('QUEST');
+      repository.calls.single.complete(_page(0, [repeated], hasNext: true));
+      await first;
+
+      now = now.add(const Duration(minutes: 2));
+      final second = model.loadMore();
+      expect(repository.calls.last.asOf, cutoff);
+      final bonus = _reward('STREAK_BONUS');
+      repository.calls.last.complete(_page(1, [repeated, bonus, bonus]));
+      await second;
+      expect(model.items.map((item) => item.id), [repeated.id, bonus.id]);
+
+      final reload = model.load();
+      expect(repository.calls.last.asOf, now.toUtc());
+      repository.calls.last.complete(_page(0, []));
+      await reload;
+    },
+  );
+
   testWidgets('keeps rows when loading and retrying the next page', (
     tester,
   ) async {
@@ -204,7 +275,7 @@ Future<void> _mount(
       home: RewardHistoryPage(
         viewModel: RewardHistoryViewModel(
           repository: repository,
-          now: DateTime(2024, 3, 1),
+          clock: () => DateTime(2024, 3, 1),
         ),
         onSessionExpired: onSessionExpired,
       ),
@@ -232,18 +303,23 @@ class _FakeRepository implements RewardHistoryRepository {
   final calls = <_PageCall>[];
 
   @override
-  Future<RewardHistoryPageData> getPage(RewardDateRange range, int page) {
-    final call = _PageCall(range, page);
+  Future<RewardHistoryPageData> getPage(
+    RewardDateRange range,
+    int page, {
+    DateTime? asOf,
+  }) {
+    final call = _PageCall(range, page, asOf);
     calls.add(call);
     return call.future;
   }
 }
 
 class _PageCall {
-  _PageCall(this.range, this.page);
+  _PageCall(this.range, this.page, this.asOf);
 
   final RewardDateRange range;
   final int page;
+  final DateTime? asOf;
   final _result = Completer<RewardHistoryPageData>();
 
   Future<RewardHistoryPageData> get future => _result.future;

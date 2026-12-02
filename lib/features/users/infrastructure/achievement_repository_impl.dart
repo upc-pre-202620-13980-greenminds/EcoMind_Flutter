@@ -19,23 +19,28 @@ class AchievementRepositoryImpl implements AchievementRepository {
   @override
   Future<List<MyAchievement>> getMyAchievements() {
     return guardUsersRequest(sessionRepository, (session) async {
-      final awards = await gamificationApi.getMyAchievements(
-        session.accessToken,
+      final awards = await _readAllPages(
+        (page) =>
+            gamificationApi.getMyAchievements(session.accessToken, page: page),
       );
-      final catalog = await gamificationApi.getAchievementCatalog(
-        session.accessToken,
+      final ownAwards = {
+        for (final award in awards)
+          if (_isOwnAward(award, session.accountId)) award.id: award,
+      };
+      if (ownAwards.isEmpty) return const [];
+      final catalog = await _readAllPages(
+        (page) => gamificationApi.getAchievementCatalog(
+          session.accessToken,
+          page: page,
+        ),
       );
       final definitions = {
         for (final achievement in catalog) achievement.id: achievement,
       };
 
       // Only the individual medals of the user, as in the student app
-      return awards
-          .where(
-            (award) =>
-                _isOwnAward(award, session.accountId) &&
-                definitions.containsKey(award.achievementId),
-          )
+      return ownAwards.values
+          .where((award) => definitions.containsKey(award.achievementId))
           .map(
             (award) => MyAchievement(
               awardId: award.id,

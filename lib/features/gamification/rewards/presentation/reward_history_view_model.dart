@@ -5,12 +5,17 @@ import '../domain/reward_history.dart';
 import '../domain/reward_history_repository.dart';
 
 class RewardHistoryViewModel extends ChangeNotifier {
-  RewardHistoryViewModel({required this._repository, DateTime? now})
-    : initialRange = RewardDateRange.lastThirtyDays(now ?? DateTime.now()) {
+  RewardHistoryViewModel({
+    required this._repository,
+    DateTime Function() clock = DateTime.now,
+  }) : _clock = clock,
+       initialRange = RewardDateRange.lastThirtyDays(clock()) {
     _range = initialRange;
   }
 
   final RewardHistoryRepository _repository;
+  final DateTime Function() _clock;
+  late DateTime _asOf;
   final RewardDateRange initialRange;
   late RewardDateRange _range;
   List<RewardHistoryEntry> _items = const [];
@@ -44,11 +49,15 @@ class RewardHistoryViewModel extends ChangeNotifier {
   }
 
   Future<void> retry() async {
-    if (!isLoading && canRetry) await _requestPage();
+    if (isLoading || !canRetry) return;
+    if (_nextPage == 0) _asOf = _clock().toUtc();
+    await _requestPage();
   }
 
   Future<void> _loadRange(RewardDateRange range) {
     _generation++;
+    // Keep the same upper bound for every page and retry in this range.
+    _asOf = _clock().toUtc();
     _range = range;
     _items = const [];
     _hasNext = false;
@@ -60,14 +69,19 @@ class RewardHistoryViewModel extends ChangeNotifier {
     final generation = _generation;
     final range = _range;
     final page = _nextPage;
+    final asOf = _asOf;
     _isLoading = true;
     _failure = null;
     notifyListeners();
 
     try {
-      final result = await _repository.getPage(range, page);
+      final result = await _repository.getPage(range, page, asOf: asOf);
       if (generation != _generation) return;
-      _items = List.unmodifiable([..._items, ...result.items]);
+      final seenIds = {for (final item in _items) item.id};
+      _items = List.unmodifiable([
+        ..._items,
+        ...result.items.where((item) => seenIds.add(item.id)),
+      ]);
       _hasNext = result.hasNext;
       _nextPage = page + 1;
     } on RewardHistoryException catch (error) {

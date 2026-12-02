@@ -72,6 +72,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rankingEmpty => 'No information available';
 
   @override
+  String get rankingLocalityRequired =>
+      'Choose your locality to see the local ranking';
+
+  @override
+  String get rankingLocalityDescription =>
+      'Join a local community to compare EcoPoints with nearby members.';
+
+  @override
+  String get rankingChooseLocality => 'Open Communities';
+
+  @override
   String get rankingYourFamily => 'Your family';
 
   @override

@@ -36,14 +36,23 @@ class Ranking {
     required this.entries,
     required this.currentEntry,
     this.hasRecentActivity = true,
+    this.needsLocality = false,
   });
 
   const Ranking.locked()
     : entries = const [],
       currentEntry = null,
-      hasRecentActivity = false;
+      hasRecentActivity = false,
+      needsLocality = false;
+
+  const Ranking.noLocality()
+    : entries = const [],
+      currentEntry = null,
+      hasRecentActivity = true,
+      needsLocality = true;
 
   final List<RankingEntry> entries;
   final RankingEntry? currentEntry;
   final bool hasRecentActivity;
+  final bool needsLocality;
 }

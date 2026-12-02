@@ -15,12 +15,14 @@ class RankingPage extends StatefulWidget {
     required this.isActive,
     required this.onSignIn,
     this.onOpenProgress,
+    this.onChooseLocality,
   });
 
   final RankingRepository repository;
   final bool isActive;
   final VoidCallback onSignIn;
   final VoidCallback? onOpenProgress;
+  final VoidCallback? onChooseLocality;
 
   @override
   State<RankingPage> createState() => _RankingPageState();
@@ -215,6 +217,13 @@ class _RankingPageState extends State<RankingPage> with WidgetsBindingObserver {
                   detail: l10n.rankingLoadFailedDescription,
                   action: _load,
                   actionLabel: l10n.rankingRetry,
+                )
+              else if (ranking?.needsLocality == true)
+                _RankingMessage(
+                  title: l10n.rankingLocalityRequired,
+                  detail: l10n.rankingLocalityDescription,
+                  action: widget.onChooseLocality,
+                  actionLabel: l10n.rankingChooseLocality,
                 )
               else if (ranking != null && ranking.entries.isEmpty)
                 _RankingMessage(title: l10n.rankingEmpty)

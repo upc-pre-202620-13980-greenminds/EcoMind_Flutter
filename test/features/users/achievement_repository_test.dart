@@ -221,6 +221,46 @@ void main() {
   );
 
   test(
+    'profile includes medals and definitions beyond the first page',
+    () async {
+      final medals = await http.runWithClient(
+        repository.getMyAchievements,
+        () => MockClient((request) async {
+          final page = request.url.queryParameters['page'];
+          return switch (request.url.path) {
+            _awards => _jsonResponse(
+              page == '0'
+                  ? [
+                      for (var i = 0; i < 99; i++)
+                        _award('other-$i', 'other-definition-$i', accountId: 9),
+                      _award('my-medal', _earnedId),
+                    ]
+                  : [
+                      _award('my-medal', _earnedId),
+                      _award('later-medal', _archivedId),
+                    ],
+            ),
+            _catalog => _jsonResponse(
+              page == '0'
+                  ? [
+                      for (var i = 0; i < 100; i++)
+                        _definition('other-definition-$i'),
+                    ]
+                  : [
+                      _definition(_earnedId),
+                      _definition(_archivedId, active: false),
+                    ],
+            ),
+            _ => fail('Unexpected request: ${request.url}'),
+          };
+        }),
+      );
+      expect(medals.map((medal) => medal.awardId), ['my-medal', 'later-medal']);
+      expect(medals.last.name, 'Reto de prueba');
+    },
+  );
+
+  test(
     'profile and family report retain their API defaults and award payload',
     () async {
       final requests = <String>[];

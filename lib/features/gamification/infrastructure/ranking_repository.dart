@@ -16,6 +16,7 @@ class RankingRepository {
     required this.sessions,
     QuestApi? quests,
     required this.families,
+    this._clock = DateTime.now,
   }) : quests = quests ?? QuestApi(client: QuestsHttpClient());
 
   static const _pageSize = 100;
@@ -29,14 +30,21 @@ class RankingRepository {
   final SessionRepository sessions;
   final QuestApi quests;
   final FamilyApi families;
+  final DateTime Function() _clock;
 
   Future<bool> _hasRecentCompletedActivity(
     Session session,
     DateTime now,
   ) async {
-    final date = now.toUtc();
-    final firstDay = DateTime.utc(date.year, date.month, date.day - 6);
-    final nextDay = DateTime.utc(date.year, date.month, date.day + 1);
+    final date = now.toLocal();
+    final firstDay = DateTime(date.year, date.month, date.day - 6);
+    final today = DateTime(date.year, date.month, date.day);
+    // Activity dates can already show tomorrow when the server has crossed UTC midnight.
+    final utc = now.toUtc();
+    final serverDay = DateTime(utc.year, utc.month, utc.day);
+    final lastDay = serverDay.isAfter(today) ? serverDay : today;
+    // Quest dates use Lima time and can be one day earlier than the activity date.
+    final oldestQuestDay = DateTime(date.year, date.month, date.day - 7);
     const statuses = [
       'IN_PROGRESS',
       'READY_TO_COMPLETE',
@@ -53,7 +61,7 @@ class RankingRepository {
       final end = DateTime.tryParse(assignment['endDate'] as String? ?? '');
       if (assignment['status'] == 'COMPLETED' &&
           end != null &&
-          DateTime.utc(end.year, end.month, end.day).isBefore(firstDay)) {
+          DateTime(end.year, end.month, end.day).isBefore(oldestQuestDay)) {
         continue;
       }
       assignmentIds.add((assignment['id'] as num).toInt());
@@ -72,8 +80,8 @@ class RankingRepository {
             if ((activity['progress'] as num? ?? 0) < 100 || end == null) {
               return false;
             }
-            final completed = DateTime.utc(end.year, end.month, end.day);
-            return !completed.isBefore(firstDay) && completed.isBefore(nextDay);
+            final completed = DateTime(end.year, end.month, end.day);
+            return !completed.isBefore(firstDay) && !completed.isAfter(lastDay);
           });
         }),
       );
@@ -84,7 +92,7 @@ class RankingRepository {
 
   Future<Ranking> load(RankingType type, RankingPeriod period) async {
     final session = await sessions.getSession();
-    final now = DateTime.now();
+    final now = _clock();
     if (session == null || session.isExpired(now)) {
       throw _sessionExpired;
     }
@@ -107,6 +115,9 @@ class RankingRepository {
       _currentParticipant(session, type).then((value) => currentId = value),
     ]);
     await _checkSession(session);
+    if (type == RankingType.local && participants.isEmpty) {
+      return const Ranking.noLocality();
+    }
     final points = scores;
     final standing = [
       for (final participant in participants.entries)
@@ -229,7 +240,7 @@ class RankingRepository {
     if (current == null ||
         current.accountId != initial.accountId ||
         current.accessToken != initial.accessToken ||
-        current.isExpired(DateTime.now())) {
+        current.isExpired(_clock())) {
       throw _sessionExpired;
     }
   }

@@ -40,6 +40,7 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   static const _rankingTabIndex = 1;
   static const _questsTabIndex = 2;
+  static const _communityTabIndex = 4;
   int selectedIndex = _questsTabIndex;
   final visitedTabs = <int>{_questsTabIndex};
 
@@ -73,6 +74,7 @@ class _MainPageState extends State<MainPage> {
       isActive: selectedIndex == _rankingTabIndex,
       onSignIn: _openSignIn,
       onOpenProgress: _openGamification,
+      onChooseLocality: () => _selectTab(_communityTabIndex),
     ),
     QuestsHomePage(
       profile: profileViewModel,
@@ -138,11 +140,15 @@ class _MainPageState extends State<MainPage> {
   void onNotificationsChanged() {
     final tab = notificationsViewModel.takeRequestedTab();
     if (tab != null && mounted) {
-      setState(() {
-        visitedTabs.add(tab.mainTabIndex);
-        selectedIndex = tab.mainTabIndex;
-      });
+      _selectTab(tab.mainTabIndex);
     }
+  }
+
+  void _selectTab(int index) {
+    setState(() {
+      visitedTabs.add(index);
+      selectedIndex = index;
+    });
   }
 
   // An expired token sends the parent back to Sign in
@@ -241,12 +247,7 @@ class _MainPageState extends State<MainPage> {
               ),
               NavigationBar(
                 selectedIndex: selectedIndex,
-                onDestinationSelected: (value) {
-                  setState(() {
-                    visitedTabs.add(value);
-                    selectedIndex = value;
-                  });
-                },
+                onDestinationSelected: _selectTab,
                 height: 62,
                 // The design only shows the icons; the label is still read by the screen reader
                 labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
