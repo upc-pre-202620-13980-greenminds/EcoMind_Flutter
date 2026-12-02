@@ -2,7 +2,7 @@ import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_tile.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/family_plan_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/family_plan_repository.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_failure.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

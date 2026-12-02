@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/family_plan_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/family_plan_repository.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

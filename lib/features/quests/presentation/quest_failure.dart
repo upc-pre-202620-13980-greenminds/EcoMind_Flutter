@@ -1,3 +1,5 @@
+import '../domain/quest_exception.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -27,6 +29,12 @@ String questFailureText(
   bool collaborative = false,
 }) {
   final cause = questFailureCause(error);
+  if (cause is QuestException) {
+    if (cause.error == QuestError.sessionExpired) {
+      return l10n.questsSessionExpired;
+    }
+    if (cause.error == QuestError.connection) return l10n.errorConnection;
+  }
   if (cause is ApiException && cause.statusCode == 401) {
     return l10n.questsSessionExpired;
   }

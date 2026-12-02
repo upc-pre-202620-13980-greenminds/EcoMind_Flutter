@@ -1,3 +1,5 @@
+import 'quest_test_dependencies.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
@@ -24,14 +26,15 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: QuestDetailsPage(
-            quest: const Quest(
-              id: 4,
-              title: 'Reciclar juntos',
-              description: 'Reciclar',
-              theme: 'COLLABORATIVE',
-              type: 'COLLABORATIVE',
+            viewModel: featureModel(repository).details(
+              const Quest(
+                id: 4,
+                title: 'Reciclar juntos',
+                description: 'Reciclar',
+                theme: 'COLLABORATIVE',
+                type: 'COLLABORATIVE',
+              ),
             ),
-            repository: repository,
           ),
         ),
       );
@@ -82,7 +85,7 @@ void main() {
           body: SingleChildScrollView(
             child: QuestPartyPanel(
               questId: 4,
-              repository: repository,
+              repository: partyModel(repository),
               details: (
                 assignment: active
                     ? const QuestAssignment(

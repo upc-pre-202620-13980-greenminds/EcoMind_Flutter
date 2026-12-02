@@ -1268,4 +1268,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyPlanStarted => 'Family quest started!';
+
+  @override
+  String get minigameTitle => 'Collect waste';
+
+  @override
+  String get minigamePlay => 'Start Minigame';
+
+  @override
+  String get minigameReplay => 'Play again';
+
+  @override
+  String minigameInstructions(int minScore) {
+    return 'Tap the waste as it appears. Target score: $minScore.';
+  }
+
+  @override
+  String get minigameUnavailable => 'This minigame is currently unavailable.';
+
+  @override
+  String minigameTime(int seconds) {
+    return '$seconds s remaining';
+  }
+
+  @override
+  String minigameScore(int score) {
+    return 'Game score: $score';
+  }
+
+  @override
+  String get minigameBottle => 'Collect bottle';
+
+  @override
+  String get minigameCan => 'Collect can';
+
+  @override
+  String get minigamePaper => 'Collect newspaper';
+
+  @override
+  String get minigameResult => 'Round result';
+
+  @override
+  String get minigameZeroReward =>
+      'Try other minigames to keep earning ecopoints.';
+
+  @override
+  String get minigameUnsuccessful =>
+      'You missed the target score. No reward was awarded for this round.';
+
+  @override
+  String get minigameRewardPending =>
+      'Your score was recorded. The ecopoints are awaiting confirmation.';
+
+  @override
+  String get minigameCheckReward => 'Check reward again';
+
+  @override
+  String get minigameStartError => 'Couldn’t start the round.';
+
+  @override
+  String get minigameActiveAttempt =>
+      'You already have an active round. Open that challenge to play or cancel it.';
+
+  @override
+  String get minigameFinishError => 'Couldn’t confirm the round result.';
+
+  @override
+  String get minigameCancelError => 'Couldn’t cancel the round.';
+
+  @override
+  String get minigameSessionExpired => 'Your session expired. Sign in again.';
 }

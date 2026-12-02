@@ -1,3 +1,5 @@
+import 'quest_test_dependencies.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/service_locator.dart';
@@ -55,7 +57,7 @@ void main() {
             child: QuestsHomePage(
               profile: profile,
               familyViewModel: familyViewModel,
-              repository: quests,
+              viewModel: homeModel(quests),
             ),
           ),
         ),
@@ -78,7 +80,9 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: QuestProgressPage(repository: _Quests(hasPending: true)),
+            body: QuestProgressPage(
+              viewModel: progressModel(_Quests(hasPending: true)),
+            ),
           ),
         ),
       );
@@ -126,8 +130,10 @@ void main() {
         home: Scaffold(
           body: ValueListenableBuilder(
             valueListenable: active,
-            builder: (context, isActive, _) =>
-                QuestProgressPage(repository: quests, isActive: isActive),
+            builder: (context, isActive, _) => QuestProgressPage(
+              isActive: isActive,
+              viewModel: progressModel(quests),
+            ),
           ),
         ),
       ),
@@ -173,6 +179,28 @@ void main() {
       find.byType(CheckboxListTile),
     );
     expect(activity.value, isTrue);
+  });
+
+  testWidgets('keeps invitations above learning and opens the restored inbox', (
+    tester,
+  ) async {
+    await openHome(tester, _Quests(hasPending: false));
+    final learning = find.text('Aprendizaje');
+    await tester.scrollUntilVisible(
+      learning,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final invitations = find.text('Invitaciones a misiones');
+    expect(invitations, findsOneWidget);
+    expect(
+      tester.getTopLeft(invitations).dy,
+      lessThan(tester.getTopLeft(learning).dy),
+    );
+    await tester.ensureVisible(invitations);
+    await tester.tap(invitations);
+    await tester.pumpAndSettle();
+    expect(find.text('No tienes invitaciones pendientes.'), findsOneWidget);
   });
 
   testWidgets('omits the pending section and opens title search', (

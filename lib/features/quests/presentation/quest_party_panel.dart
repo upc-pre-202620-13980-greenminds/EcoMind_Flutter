@@ -5,7 +5,7 @@ import 'package:ecomind_parents/core/widgets/user_avatar.dart';
 import 'package:ecomind_parents/features/quests/domain/collaborative_quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_failure.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/collaborative_quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/collaborative_quest_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +26,7 @@ class QuestPartyPanel extends StatefulWidget {
     this.suppressError = false,
   });
   final int questId;
-  final CollaborativeQuestRepository repository;
+  final CollaborativeQuestViewModel repository;
   final QuestDetails? details;
   final Future<void> Function() onReload;
   final Future<void> Function() onStart;

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_detail_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
@@ -12,7 +12,7 @@ class FamilyPlanStartedPage extends StatefulWidget {
     required this.repository,
     required this.planId,
   });
-  final QuestRepository repository;
+  final QuestFeatureViewModel repository;
   final int planId;
   @override
   State<FamilyPlanStartedPage> createState() => _FamilyPlanStartedPageState();

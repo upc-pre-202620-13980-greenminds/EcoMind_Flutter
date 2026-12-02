@@ -1,7 +1,7 @@
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/core/widgets/screen_header.dart';
 import 'package:ecomind_parents/features/quests/domain/collaborative_quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_tile.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 class QuestInvitationsPage extends StatefulWidget {
   const QuestInvitationsPage({super.key, required this.repository});
-  final QuestRepository repository;
+  final QuestFeatureViewModel repository;
   @override
   State<QuestInvitationsPage> createState() => _QuestInvitationsPageState();
 }
@@ -45,7 +45,7 @@ class _QuestInvitationsPageState extends State<QuestInvitationsPage> {
         context,
         MaterialPageRoute(
           builder: (_) =>
-              QuestDetailsPage(quest: quest, repository: widget.repository),
+              QuestDetailsPage(viewModel: widget.repository.details(quest)),
         ),
       );
       if (mounted) await _refresh();

@@ -1,3 +1,5 @@
+import 'quest_test_dependencies.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
@@ -44,7 +46,10 @@ void main() {
     'adding is immediate, keeps card positions and serializes rapid taps',
     (tester) async {
       final quests = PlanTestQuests();
-      await open(tester, FamilyPlanBuilderPage(repository: quests));
+      await open(
+        tester,
+        FamilyPlanBuilderPage(repository: featureModel(quests)),
+      );
       final before = tester.getTopLeft(find.text('Apagar luces'));
       quests.familyPlans.updateGate = Completer<void>();
       await tester.tap(find.text('Agregar').first);
@@ -89,7 +94,10 @@ void main() {
       final quests = PlanTestQuests();
       await quests.familyPlans.ensureDraft();
       await quests.familyPlans.update(8, [10, 11]);
-      await open(tester, FamilyPlanBuilderPage(repository: quests));
+      await open(
+        tester,
+        FamilyPlanBuilderPage(repository: featureModel(quests)),
+      );
       await tester.tap(find.text('Gestionar plan'));
       await tester.pumpAndSettle();
       quests.familyPlans.updateGate = Completer<void>();
@@ -116,7 +124,10 @@ void main() {
     'a failed optimistic add returns to the saved selection without moving cards',
     (tester) async {
       final quests = PlanTestQuests();
-      await open(tester, FamilyPlanBuilderPage(repository: quests));
+      await open(
+        tester,
+        FamilyPlanBuilderPage(repository: featureModel(quests)),
+      );
       final before = tester.getTopLeft(find.text('Apagar luces'));
       quests.familyPlans.updateGate = Completer<void>();
       quests.familyPlans.fail = true;
@@ -138,7 +149,7 @@ void main() {
     tester,
   ) async {
     final quests = PlanTestQuests();
-    await open(tester, FamilyPlanBuilderPage(repository: quests));
+    await open(tester, FamilyPlanBuilderPage(repository: featureModel(quests)));
     expect(quests.familyPlans.creations, 1);
     expect(
       tester
@@ -189,7 +200,10 @@ void main() {
       await quests.familyPlans.ensureDraft();
       await quests.familyPlans.update(8, [10]);
       await quests.familyPlans.activate(8);
-      await open(tester, FamilyPlanDetailPage(repository: quests, planId: 8));
+      await open(
+        tester,
+        FamilyPlanDetailPage(repository: featureModel(quests), planId: 8),
+      );
       await tester.tap(find.text('Ver actividades'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(CheckboxListTile));
@@ -215,7 +229,7 @@ void main() {
       await quests.familyPlans.activate(8);
       await open(
         tester,
-        FamilyPlanStartedPage(repository: quests, planId: 8),
+        FamilyPlanStartedPage(repository: featureModel(quests), planId: 8),
         settle: false,
       );
       await tester.pump(const Duration(milliseconds: 300));
@@ -234,7 +248,7 @@ void main() {
     tester,
   ) async {
     final quests = PlanTestQuests();
-    await open(tester, FamilyPlanBuilderPage(repository: quests));
+    await open(tester, FamilyPlanBuilderPage(repository: featureModel(quests)));
     expect(quests.familyPlans.detailLoads, 1);
     await tester.tap(find.text('Cargar'));
     await tester.pumpAndSettle();
@@ -252,7 +266,10 @@ void main() {
       await quests.familyPlans.ensureDraft();
       await quests.familyPlans.update(8, [10]);
       await quests.familyPlans.activate(8);
-      await open(tester, FamilyPlanDetailPage(repository: quests, planId: 8));
+      await open(
+        tester,
+        FamilyPlanDetailPage(repository: featureModel(quests), planId: 8),
+      );
       final position = tester.getTopLeft(find.text('Ahorrar agua'));
       quests.familyPlans.detailsGate = Completer<void>();
       final refresh = tester.widget<RefreshIndicator>(
@@ -281,7 +298,10 @@ void main() {
         FamilyPlanItem(id: 110, questId: 10, sessionId: 1010, progress: 100),
       ],
     );
-    await open(tester, FamilyPlanDetailPage(repository: quests, planId: 8));
+    await open(
+      tester,
+      FamilyPlanDetailPage(repository: featureModel(quests), planId: 8),
+    );
     expect(find.byIcon(Icons.delete_outline), findsNothing);
     await tester.tap(find.text('Ver actividades'));
     await tester.pumpAndSettle();
@@ -297,7 +317,7 @@ void main() {
     await quests.familyPlans.ensureDraft();
     await quests.familyPlans.update(8, [10]);
     await quests.familyPlans.activate(8);
-    await open(tester, FamilyPlansPage(repository: quests));
+    await open(tester, FamilyPlansPage(repository: featureModel(quests)));
     await tester.tap(find.text('Cargar'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Cancelar plan'));
@@ -312,7 +332,7 @@ void main() {
   testWidgets('saved drafts can be deleted from the plan list', (tester) async {
     final quests = PlanTestQuests();
     await quests.familyPlans.ensureDraft();
-    await open(tester, FamilyPlansPage(repository: quests));
+    await open(tester, FamilyPlansPage(repository: featureModel(quests)));
     await tester.tap(find.byTooltip('Eliminar plan'));
     await tester.pumpAndSettle();
     expect(quests.familyPlans.deleted, isFalse);
@@ -327,7 +347,7 @@ void main() {
   ) async {
     final quests = PlanTestQuests();
     quests.familyPlans.member = null;
-    await open(tester, FamilyPlanBuilderPage(repository: quests));
+    await open(tester, FamilyPlanBuilderPage(repository: featureModel(quests)));
     expect(quests.familyPlans.creations, 0);
     expect(
       find.text(
@@ -347,7 +367,7 @@ void main() {
     tester,
   ) async {
     final quests = PlanTestQuests();
-    await open(tester, FamilyPlanBuilderPage(repository: quests));
+    await open(tester, FamilyPlanBuilderPage(repository: featureModel(quests)));
     await tester.tap(find.text('Agregar').first);
     await tester.pumpAndSettle();
     quests.familyPlans.fail = true;
@@ -364,7 +384,7 @@ void main() {
   ) async {
     await open(
       tester,
-      FamilyPlanBuilderPage(repository: PlanTestQuests()),
+      FamilyPlanBuilderPage(repository: featureModel(PlanTestQuests())),
       scale: 1.5,
     );
     await tester.tap(find.text('Gestionar plan'));

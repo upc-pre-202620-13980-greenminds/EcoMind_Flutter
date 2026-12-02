@@ -1284,6 +1284,79 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get familyPlanStarted => '¡Reto familiar iniciado!';
+
+  @override
+  String get minigameTitle => 'Recoge residuos';
+
+  @override
+  String get minigamePlay => 'Iniciar minijuego';
+
+  @override
+  String get minigameReplay => 'Volver a jugar';
+
+  @override
+  String minigameInstructions(int minScore) {
+    return 'Toca los residuos cuando aparezcan. Puntaje objetivo: $minScore.';
+  }
+
+  @override
+  String get minigameUnavailable =>
+      'Este minijuego no está disponible en este momento.';
+
+  @override
+  String minigameTime(int seconds) {
+    return 'Quedan $seconds s';
+  }
+
+  @override
+  String minigameScore(int score) {
+    return 'Puntaje de la partida: $score';
+  }
+
+  @override
+  String get minigameBottle => 'Recoger botella';
+
+  @override
+  String get minigameCan => 'Recoger lata';
+
+  @override
+  String get minigamePaper => 'Recoger periódico';
+
+  @override
+  String get minigameResult => 'Resultado de la partida';
+
+  @override
+  String get minigameZeroReward =>
+      'Prueba otros minijuegos para seguir sumando ecopuntos.';
+
+  @override
+  String get minigameUnsuccessful =>
+      'No alcanzaste el puntaje objetivo. Esta partida terminó sin recompensa.';
+
+  @override
+  String get minigameRewardPending =>
+      'Tu puntaje quedó registrado. Los ecopuntos están pendientes de confirmación.';
+
+  @override
+  String get minigameCheckReward => 'Consultar recompensa de nuevo';
+
+  @override
+  String get minigameStartError => 'No se pudo iniciar la partida.';
+
+  @override
+  String get minigameActiveAttempt =>
+      'Ya tienes una partida activa. Abre ese reto para jugarla o cancelarla.';
+
+  @override
+  String get minigameFinishError =>
+      'No se pudo confirmar el resultado de la partida.';
+
+  @override
+  String get minigameCancelError => 'No se pudo cancelar la partida.';
+
+  @override
+  String get minigameSessionExpired =>
+      'Tu sesión venció. Vuelve a iniciar sesión.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
