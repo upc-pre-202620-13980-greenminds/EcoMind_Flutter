@@ -858,5 +858,15 @@
       }
     }
   },
-  "gamificationWeeklyBonusPending": "Awaiting streak update"
+  "gamificationWeeklyBonusPending": "Awaiting streak update",
+  "friendsCount": "{count, plural, =1{1 friend} other{{count} friends}}",
+  "@friendsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsEmptyTitle": "No friends yet",
+  "friendsEmptyMessage": "Find a friend or send an invitation."
 }

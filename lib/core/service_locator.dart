@@ -81,6 +81,7 @@ import 'package:ecomind_parents/features/users/application/send_invitations_use_
 import 'package:ecomind_parents/features/users/domain/friend_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/friend_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/friend_api.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -367,6 +368,11 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<GetInvitationStatusUseCase>(
     () => GetInvitationStatusUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  // A new one each time the Friends tab is opened; the tab disposes it
+  getIt.registerFactory<FriendsViewModel>(
+    () => FriendsViewModel(getFriends: getIt<GetFriendsUseCase>()),
   );
 
   getIt.registerLazySingleton<WeeklyQuestsLocalDataSource>(

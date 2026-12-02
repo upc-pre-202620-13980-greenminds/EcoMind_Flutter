@@ -1893,6 +1893,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gamificationWeeklyBonusPending => 'Racha pendiente de actualizar';
+
+  @override
+  String friendsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count amigos',
+      one: '1 amigo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get friendsEmptyTitle => 'Aún no tienes amigos';
+
+  @override
+  String get friendsEmptyMessage => 'Busca a un amigo o envía una invitación.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

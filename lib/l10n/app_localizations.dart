@@ -3288,6 +3288,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Awaiting streak update'**
   String get gamificationWeeklyBonusPending;
+
+  /// No description provided for @friendsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend} other{{count} friends}}'**
+  String friendsCount(int count);
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a friend or send an invitation.'**
+  String get friendsEmptyMessage;
 }
 
 class _AppLocalizationsDelegate

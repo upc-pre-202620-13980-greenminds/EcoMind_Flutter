@@ -583,5 +583,8 @@
   "gamificationNextWeeklyBonus": "Próxima bonificación por racha",
   "gamificationWeeklyBonusProgress": "Alcanza una racha de {goal} días. {remaining, plural, =1{Falta 1 día activo} other{Faltan {remaining} días activos}}.",
   "gamificationWeeklyBonusAmount": "+{points} EcoPoints",
-  "gamificationWeeklyBonusPending": "Racha pendiente de actualizar"
+  "gamificationWeeklyBonusPending": "Racha pendiente de actualizar",
+  "friendsCount": "{count, plural, =1{1 amigo} other{{count} amigos}}",
+  "friendsEmptyTitle": "Aún no tienes amigos",
+  "friendsEmptyMessage": "Busca a un amigo o envía una invitación."
 }

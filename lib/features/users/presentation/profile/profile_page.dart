@@ -5,7 +5,6 @@ import 'dart:async';
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
 import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 import 'package:ecomind_parents/features/monetization/presentation/equipped_avatar.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
@@ -31,6 +30,7 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_stat
 import 'package:ecomind_parents/features/users/presentation/profile/profile_stat.dart';
 import 'package:ecomind_parents/features/users/presentation/family/create_family/create_family_page.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_tab_content.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friends_tab_content.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_card.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_page.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_view_model.dart';
@@ -309,8 +309,7 @@ class _ProfileContent extends StatelessWidget {
                     _SignOutButton(onPressed: onSignOut),
                   ],
                 ),
-                // Friends belongs to another member
-                ProfileTab.friends => const ComingSoonView(),
+                ProfileTab.friends => const FriendsTabContent(),
                 ProfileTab.family => FamilyTabContent(
                   viewModel: familyViewModel,
                   canManage: profile.socialRole == SocialRole.parent,

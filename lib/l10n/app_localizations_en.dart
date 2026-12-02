@@ -1871,4 +1871,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamificationWeeklyBonusPending => 'Awaiting streak update';
+
+  @override
+  String friendsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends',
+      one: '1 friend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get friendsEmptyTitle => 'No friends yet';
+
+  @override
+  String get friendsEmptyMessage => 'Find a friend or send an invitation.';
 }
