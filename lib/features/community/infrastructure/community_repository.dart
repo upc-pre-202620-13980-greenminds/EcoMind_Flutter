@@ -70,6 +70,22 @@ class CommunityRepository implements CommunityDirectoryRepository {
     return (json['socialRole'] as String?)?.toUpperCase() == 'PARENT';
   }
 
+  Future<String?> getCommunityCreatorName(int accountId) async {
+    final session = await _requireSession();
+    final response = await http
+        .get(
+          ApiConfig.uri('/api/v1/user/$accountId'),
+          headers: {
+            'Authorization': 'Bearer ${session.accessToken}',
+            'Accept': 'application/json',
+          },
+        )
+        .timeout(ApiConfig.timeout);
+    final json = _decode(response) as Map<String, dynamic>;
+    final name = (json['name'] as String?)?.trim();
+    return name == null || name.isEmpty ? null : name;
+  }
+
   @override
   Future<Community> createTopicCommunity(NewTopicCommunity community) async {
     final json = await _request(

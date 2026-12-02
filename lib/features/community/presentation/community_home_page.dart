@@ -8,6 +8,7 @@ import '../domain/community.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
 import 'community_directory_card.dart';
+import 'community_join_dialog.dart';
 import 'local_community_page.dart';
 import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
@@ -184,25 +185,14 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(community.name),
-        content: SingleChildScrollView(
-          child: Text(
-            '${community.description}\n\n'
-            '${community.isTopic ? 'Tópico: ${community.topic ?? ''}' : 'Localidad: ${community.locality}'}\n\n'
-            '${community.isTopic ? 'Límite de miembros: ${community.memberLimit ?? 'Sin límite'}' : 'Solo puedes pertenecer a una comunidad local.'}',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Unirme'),
-          ),
-        ],
+      barrierColor: Colors.black.withValues(alpha: 0.8),
+      builder: (dialogContext) => CommunityJoinDialog(
+        community: community,
+        loadCreatorName: community.isTopic && community.createdBy != null
+            ? () => widget.repository.getCommunityCreatorName(
+                community.createdBy!,
+              )
+            : null,
       ),
     );
 

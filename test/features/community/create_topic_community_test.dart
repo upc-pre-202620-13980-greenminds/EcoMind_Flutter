@@ -36,6 +36,20 @@ void main() {
   });
   tearDown(() => viewModel.dispose());
 
+  test('loads the creator name using the creator account id', () async {
+    final remote = CommunityRepository(sessionRepository: _Sessions());
+    await http.runWithClient(
+      () async {
+        expect(await remote.getCommunityCreatorName(24), 'Ana Gómez');
+      },
+      () => MockClient((request) async {
+        expect(request.url.path, '/api/v1/user/24');
+        expect(request.headers['Authorization'], 'Bearer test-token');
+        return http.Response.bytes(utf8.encode('{"name":"Ana Gómez"}'), 200);
+      }),
+    );
+  });
+
   testWidgets('opens the existing local membership on entry', (tester) async {
     final home = _HomeDirectory(hasLocalCommunity: true);
     await tester.pumpWidget(

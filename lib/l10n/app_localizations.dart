@@ -1903,6 +1903,36 @@ abstract class AppLocalizations {
   /// **'Join'**
   String get communityJoin;
 
+  /// No description provided for @communityNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available.'**
+  String get communityNoDescription;
+
+  /// No description provided for @communityJoinLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get communityJoinLocality;
+
+  /// No description provided for @communityJoinCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by'**
+  String get communityJoinCreator;
+
+  /// No description provided for @communityCreatorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get communityCreatorUnavailable;
+
+  /// No description provided for @communityCreatorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry creator lookup'**
+  String get communityCreatorRetry;
+
   /// No description provided for @communityEnter.
   ///
   /// In en, this message translates to:

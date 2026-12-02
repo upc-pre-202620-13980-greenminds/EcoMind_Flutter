@@ -1057,6 +1057,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get communityJoin => 'Unirme';
 
   @override
+  String get communityNoDescription => 'No hay una descripción disponible.';
+
+  @override
+  String get communityJoinLocality => 'Localidad';
+
+  @override
+  String get communityJoinCreator => 'Creado por';
+
+  @override
+  String get communityCreatorUnavailable => 'No disponible';
+
+  @override
+  String get communityCreatorRetry => 'Reintentar consulta del creador';
+
+  @override
   String get communityEnter => 'Entrar';
 
   @override
