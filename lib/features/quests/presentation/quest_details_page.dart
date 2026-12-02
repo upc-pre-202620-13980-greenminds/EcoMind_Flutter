@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +27,8 @@ class QuestDetailsPage extends StatefulWidget {
 
 class _QuestDetailsPageState extends State<QuestDetailsPage> {
   late int? _assignmentId = widget.assignmentId;
-  late _QuestStage _stage = _assignmentId == null
+  late _QuestStage _stage =
+      _assignmentId == null || widget.quest.type == 'MINIGAME'
       ? _QuestStage.detail
       : _QuestStage.activities;
   QuestDetails? _details;
@@ -40,7 +42,9 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.assignmentId != null) _run(_load);
+    if (widget.assignmentId != null && widget.quest.type != 'MINIGAME') {
+      _run(_load);
+    }
   }
 
   @override
@@ -280,7 +284,9 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     final image = quest.imageUrl?.trim();
     return [
       Text(quest.description, style: Theme.of(context).textTheme.bodyLarge),
-      if ((quest.type == 'MINIGAME') ||
+      if (quest.type == 'MINIGAME' && quest.minigameId == null)
+        Text(l10n.minigameUnavailable),
+      if (quest.type != 'MINIGAME' &&
           (_details != null &&
               (!_supportsActivities ||
                   (!quest.canStart &&
@@ -377,6 +383,22 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
   List<Widget> _actions(BuildContext context) {
     final details = _details;
     final l10n = AppLocalizations.of(context);
+    if (widget.quest.type == 'MINIGAME') {
+      return [
+        _QuestButton(
+          label: l10n.minigamePlay,
+          enabled: widget.quest.minigameId != null,
+          onPressed: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => CollectWastePage(
+                quest: widget.quest,
+                repository: widget.repository.minigames,
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
     final assignment = details?.assignment;
     final completed = assignment?.status == 'COMPLETED';
     final active = assignment?.isPending == true;

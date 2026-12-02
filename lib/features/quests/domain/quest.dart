@@ -11,6 +11,7 @@ class Quest {
     this.imageUrl,
     this.ecopoints = 0,
     this.gems = 0,
+    this.minigameId,
   });
 
   final int id;
@@ -24,6 +25,7 @@ class Quest {
   final String? imageUrl;
   final int ecopoints;
   final int gems;
+  final int? minigameId;
 
   bool get isDaily => type == 'DAILY_QUEST';
 

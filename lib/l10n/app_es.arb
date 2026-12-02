@@ -283,5 +283,46 @@
   "questsFilterActivities": "Actividades",
   "questsFilterAgeRange": "{range} años",
   "questsFilterUpTo15": "Hasta 15 min",
-  "questsFilterOver60": "Más de 60 min"
+  "questsFilterOver60": "Más de 60 min",
+  "minigameTitle": "Recoge residuos",
+  "minigamePlay": "Iniciar minijuego",
+  "minigameReplay": "Volver a jugar",
+  "minigameInstructions": "Toca los residuos cuando aparezcan. Puntaje objetivo: {minScore}.",
+  "@minigameInstructions": {
+    "placeholders": {
+      "minScore": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameUnavailable": "Este minijuego no está disponible en este momento.",
+  "minigameTime": "Quedan {seconds} s",
+  "@minigameTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameScore": "Puntaje de la partida: {score}",
+  "@minigameScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameBottle": "Recoger botella",
+  "minigameCan": "Recoger lata",
+  "minigamePaper": "Recoger periódico",
+  "minigameResult": "Resultado de la partida",
+  "minigameZeroReward": "Prueba otros minijuegos para seguir sumando ecopuntos.",
+  "minigameUnsuccessful": "No alcanzaste el puntaje objetivo. Esta partida terminó sin recompensa.",
+  "minigameRewardPending": "Tu puntaje quedó registrado. Los ecopuntos están pendientes de confirmación.",
+  "minigameCheckReward": "Consultar recompensa de nuevo",
+  "minigameStartError": "No se pudo iniciar la partida.",
+  "minigameActiveAttempt": "Ya tienes una partida activa. Abre ese reto para jugarla o cancelarla.",
+  "minigameFinishError": "No se pudo confirmar el resultado de la partida.",
+  "minigameCancelError": "No se pudo cancelar la partida.",
+  "minigameSessionExpired": "Tu sesión venció. Vuelve a iniciar sesión."
 }

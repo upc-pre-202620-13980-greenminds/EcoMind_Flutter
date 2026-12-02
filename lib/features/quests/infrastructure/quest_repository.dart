@@ -6,6 +6,7 @@ import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository.dart';
 import 'package:http/http.dart' as http;
 
 class QuestRepository {
@@ -13,6 +14,8 @@ class QuestRepository {
     : _sessions = sessionRepository;
 
   final SessionRepository _sessions;
+  late final _minigames = MinigameRepository(sessionRepository: _sessions);
+  MinigameRepository get minigames => _minigames;
   static const _searchCacheDuration = Duration(minutes: 2);
   ({String title, DateTime expires, Future<List<Quest>> data})? _titleSearch;
 
@@ -266,6 +269,7 @@ class QuestRepository {
     imageUrl: json['image'] as String?,
     ecopoints: json['ecopoints'] as int? ?? 0,
     gems: json['gemReward'] as int? ?? 0,
+    minigameId: json['minigameId'] as int?,
   );
 
   QuestAssignment _assignment(Map<String, dynamic> json) => QuestAssignment(
