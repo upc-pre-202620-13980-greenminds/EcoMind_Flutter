@@ -41,4 +41,8 @@ QuestAssignment assignmentFromJson(Map<String, dynamic> json) =>
       progress: (json['progress'] as num?)?.toDouble() ?? 0,
       collaborativeSessionId: json['collaborativeSessionId'] as int?,
       endDate: DateTime.tryParse(json['endDate'] as String? ?? ''),
+      userId: json['userId'] as int?,
+      syncStatus: json['syncStatus'] as String?,
+      confirmedEcopoints: json['confirmedEcopoints'] as int?,
+      confirmedGems: json['confirmedGems'] as int?,
     );

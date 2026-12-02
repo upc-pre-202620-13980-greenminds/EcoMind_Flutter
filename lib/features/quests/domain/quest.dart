@@ -41,6 +41,10 @@ class QuestAssignment {
     this.progress = 0,
     this.collaborativeSessionId,
     this.endDate,
+    this.userId,
+    this.syncStatus,
+    this.confirmedEcopoints,
+    this.confirmedGems,
   });
 
   final int id;
@@ -49,6 +53,10 @@ class QuestAssignment {
   final double progress;
   final int? collaborativeSessionId;
   final DateTime? endDate;
+  final int? userId;
+  final String? syncStatus;
+  final int? confirmedEcopoints;
+  final int? confirmedGems;
 
   bool get isPending =>
       status == 'IN_PROGRESS' || status == 'READY_TO_COMPLETE';

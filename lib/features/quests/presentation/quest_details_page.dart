@@ -66,7 +66,11 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     if (_stage == QuestStage.finished) {
-      return _Celebration(quest: viewModel.quest);
+      return _Celebration(
+        quest: viewModel.quest,
+        ecopoints: _details?.assignment?.confirmedEcopoints,
+        gems: _details?.assignment?.confirmedGems,
+      );
     }
     final showActivities = _stage == QuestStage.activities;
     final loadingActivities = showActivities && _details == null;
@@ -122,6 +126,20 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                           child: Text(l10n.questsRetry),
                         ),
                     ],
+                  ),
+                if (_details?.assignment?.syncStatus case final status?
+                    when status == 'EDITED' ||
+                        status == 'PENDING' ||
+                        status == 'REJECTED')
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      status == 'REJECTED'
+                          ? l10n.questsOfflineRejected
+                          : status == 'PENDING'
+                          ? l10n.questsOfflinePending
+                          : l10n.questsOfflineEdited,
+                    ),
                   ),
                 Expanded(
                   child: viewModel.quest.type == 'COLLABORATIVE'
@@ -250,6 +268,8 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                 : activity.isComplete,
             onChanged:
                 !active ||
+                    details.assignment?.syncStatus == 'PENDING' ||
+                    details.assignment?.syncStatus == 'REJECTED' ||
                     _busy ||
                     _partyBusy ||
                     _error ||
@@ -555,9 +575,10 @@ class _QuestButton extends StatelessWidget {
 }
 
 class _Celebration extends StatelessWidget {
-  const _Celebration({required this.quest});
+  const _Celebration({required this.quest, this.ecopoints, this.gems});
 
   final Quest quest;
+  final int? ecopoints, gems;
 
   @override
   Widget build(BuildContext context) {
@@ -593,14 +614,14 @@ class _Celebration extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '+${l10n.questsRewardPoints(quest.ecopoints)}',
+                        '+${l10n.questsRewardPoints(ecopoints ?? quest.ecopoints)}',
                         style: TextStyle(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      if (quest.gems > 0)
-                        Text('+${l10n.questsRewardGems(quest.gems)}'),
+                      if ((gems ?? quest.gems) > 0)
+                        Text('+${l10n.questsRewardGems(gems ?? quest.gems)}'),
                     ],
                   ),
                 ),

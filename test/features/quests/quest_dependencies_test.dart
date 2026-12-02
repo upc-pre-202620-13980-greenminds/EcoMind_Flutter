@@ -1,4 +1,8 @@
 import 'package:ecomind_parents/core/quests_dependencies.dart';
+import 'package:ecomind_parents/core/app_database.dart';
+import 'package:ecomind_parents/features/quests/application/quest_sync_coordinator.dart';
+import 'package:ecomind_parents/features/quests/application/synchronize_quests_use_case.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_synchronization_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_repository.dart';
@@ -14,9 +18,20 @@ import 'minigame_repository_test.dart' show TestSessions;
 void main() {
   test('the composition root resolves quests, family plans and collaboration without a cycle', () async {
     final locator = GetIt.asNewInstance();
+    locator.registerSingleton<AppDatabase>(AppDatabase());
     locator.registerSingleton<SessionRepository>(TestSessions());
     registerQuestsDependencies(locator);
     final repository = locator<QuestRepository>();
+    final synchronizeQuests = locator<SynchronizeQuestsUseCase>();
+    expect(
+      synchronizeQuests.repository,
+      same(locator<QuestSynchronizationRepository>()),
+    );
+    expect(synchronizeQuests.repository, same(repository));
+    expect(
+      locator<QuestSyncCoordinator>().synchronizeQuests,
+      same(synchronizeQuests),
+    );
     expect(repository.familyPlans, same(locator<FamilyPlanRepository>()));
     expect(
       repository.collaborative,

@@ -1343,4 +1343,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String minigameConfirmedReward(int count) {
     return '+$count ecoPoints';
   }
+
+  @override
+  String get questsOfflineRejected =>
+      'The server could not accept these changes. Your saved answers remain on this device.';
+
+  @override
+  String get questsOfflinePending =>
+      'Completion pending sync. Rewards will be available after server confirmation.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Changes saved on this device. They will sync when a connection is available.';
 }

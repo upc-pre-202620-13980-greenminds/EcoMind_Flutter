@@ -1,3 +1,6 @@
 {
-  "@@locale": "es_419"
+  "@@locale": "es_419",
+  "questsOfflineRejected": "El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.",
+  "questsOfflinePending": "Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.",
+  "questsOfflineEdited": "Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión."
 }

@@ -2436,6 +2436,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{count} ecoPoints'**
   String minigameConfirmedReward(int count);
+
+  /// No description provided for @questsOfflineRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not accept these changes. Your saved answers remain on this device.'**
+  String get questsOfflineRejected;
+
+  /// No description provided for @questsOfflinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion pending sync. Rewards will be available after server confirmation.'**
+  String get questsOfflinePending;
+
+  /// No description provided for @questsOfflineEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved on this device. They will sync when a connection is available.'**
+  String get questsOfflineEdited;
 }
 
 class _AppLocalizationsDelegate

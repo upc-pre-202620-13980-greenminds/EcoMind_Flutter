@@ -11,8 +11,8 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      // Version 3 adds per-account offline Learning materials and pending favorites.
-      version: 3,
+      // Version 4 adds per-account quest snapshots and their pending changes.
+      version: 4,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -35,6 +35,7 @@ class AppDatabase {
         );
         await _createCommitmentTable(db);
         await _createLearningTables(db);
+        await _createQuestTables(db);
       },
       // A phone that already had version 1 keeps its session and preferences
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -48,6 +49,9 @@ class AppDatabase {
             'add column learning_reminders integer not null default 1',
           );
           await _createCommitmentTable(db);
+        }
+        if (oldVersion < 4) {
+          await _createQuestTables(db);
         }
         if (oldVersion < 3) {
           await _createLearningTables(db);
@@ -63,6 +67,13 @@ class AppDatabase {
       'create table personal_commitment ('
       'id integer primary key, '
       'text text not null)',
+    );
+  }
+
+  Future<void> _createQuestTables(Database db) async {
+    await db.execute(
+      'create table quest_offline ('
+      'account_id integer primary key, data text not null)',
     );
   }
 

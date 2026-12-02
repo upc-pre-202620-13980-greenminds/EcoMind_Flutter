@@ -1,5 +1,13 @@
 import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:get_it/get_it.dart';
+
+import 'app_database.dart';
+import '../features/quests/domain/quest_synchronization_repository.dart';
+import '../features/quests/application/synchronize_quests_use_case.dart';
+import '../features/quests/application/quest_sync_coordinator.dart';
+import '../features/quests/infrastructure/local/quest_offline_dao.dart';
+import '../features/quests/infrastructure/offline_quest_repository.dart';
+
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_repository.dart';
@@ -37,6 +45,23 @@ import 'package:ecomind_parents/features/quests/application/start_quest_use_case
 import 'package:ecomind_parents/features/quests/application/submit_quest_activity_use_case.dart';
 
 void registerQuestsDependencies(GetIt locator) {
+  locator.registerLazySingleton<QuestOfflineDao>(
+    () => QuestOfflineDao(locator<AppDatabase>()),
+  );
+  locator.registerLazySingleton<OfflineQuestRepository>(
+    () => OfflineQuestRepository(
+      remote: QuestRepositoryImpl(
+        api: locator<QuestApi>(),
+        sessionRepository: locator<SessionRepository>(),
+        familyPlans: () => locator<FamilyPlanRepository>(),
+        collaborative: locator<CollaborativeQuestRepository>(),
+      ),
+      sessions: locator<SessionRepository>(),
+      cache: locator<QuestOfflineDao>(),
+      rewards: locator<MinigameRewardApi>(),
+    ),
+    dispose: (repository) => repository.dispose(),
+  );
   locator.registerLazySingleton<QuestsHttpClient>(() => QuestsHttpClient());
   locator.registerLazySingleton<QuestApi>(
     () => QuestApi(client: locator<QuestsHttpClient>()),
@@ -48,12 +73,16 @@ void registerQuestsDependencies(GetIt locator) {
     () => MinigameRewardApi(client: locator<QuestsHttpClient>()),
   );
   locator.registerLazySingleton<QuestRepository>(
-    () => QuestRepositoryImpl(
-      api: locator<QuestApi>(),
-      sessionRepository: locator<SessionRepository>(),
-      familyPlans: () => locator<FamilyPlanRepository>(),
-      collaborative: locator<CollaborativeQuestRepository>(),
+    () => locator<OfflineQuestRepository>(),
+  );
+  locator.registerLazySingleton<QuestSynchronizationRepository>(
+    () => locator<OfflineQuestRepository>(),
+  );
+  locator.registerLazySingleton<QuestSyncCoordinator>(
+    () => QuestSyncCoordinator(
+      synchronizeQuests: locator<SynchronizeQuestsUseCase>(),
     ),
+    dispose: (coordinator) => coordinator.dispose(),
   );
   locator.registerLazySingleton<FamilyPlanApi>(
     () => FamilyPlanApi(client: locator<QuestsHttpClient>()),
@@ -86,6 +115,11 @@ void registerQuestsDependencies(GetIt locator) {
 }
 
 void registerQuestUseCases(GetIt locator) {
+  locator.registerLazySingleton<SynchronizeQuestsUseCase>(
+    () => SynchronizeQuestsUseCase(
+      repository: locator<QuestSynchronizationRepository>(),
+    ),
+  );
   locator.registerLazySingleton<CancelMinigameAttemptUseCase>(
     () =>
         CancelMinigameAttemptUseCase(repository: locator<MinigameRepository>()),
