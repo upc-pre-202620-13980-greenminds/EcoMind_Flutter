@@ -699,6 +699,72 @@
   "profileShareSubject": "Mi perfil de EcoMind",
   "profileShareText": "{name} · {role} en EcoMind\nDías de racha: {streak} · EcoPoints: {ecopoints}",
   "profileShareCode": "Agrégame como amigo con mi código de invitación {code}.",
+  "eventName": "Nombre del evento",
+  "eventLimit": "Límite",
+  "eventDescription": "Descripción",
+  "eventDate": "Fecha",
+  "eventTime": "Hora",
+  "eventAddress": "Dirección",
+  "eventIcon": "Imagen",
+  "eventLatitude": "Latitud",
+  "eventLongitude": "Longitud",
+  "eventCreate": "Crear evento",
+  "eventCancel": "Cancelar",
+  "eventSaving": "Creando…",
+  "eventParentRequired": "Solo los padres pueden crear eventos.",
+  "eventInvalidName": "Escribe un nombre de 1 a 255 caracteres.",
+  "eventInvalidCapacity": "Ingresa un límite válido de al menos 1, incluyéndote.",
+  "eventInvalidSchedule": "Selecciona una fecha y hora válidas.",
+  "eventInvalidCoordinates": "Selecciona un punto en el mapa o ingresa coordenadas válidas.",
+  "eventMapError": "No se pudo cargar el mapa. Revisa tu conexión. Puedes ingresar las coordenadas manualmente.",
+  "eventImageSelected": "Seleccionada",
+  "eventRemoveImage": "Quitar imagen",
+  "eventCreated": "Evento creado. Ya estás inscrito.",
+  "eventActive": "Activo",
+  "eventEnded": "Finalizado",
+  "eventChat": "Chat",
+  "eventLeave": "Salir",
+  "eventDelete": "Eliminar",
+  "eventJoin": "Unirme",
+  "eventFull": "Lleno",
+  "eventJoinIndividual": "Unirme individualmente",
+  "eventJoinFamily": "Unirme con mi familia",
+  "eventCreator": "Creador",
+  "eventJoinedIndividual": "Te uniste al evento\ncomunitario",
+  "eventJoinedFamily": "Tu familia se unió al\nevento comunitario",
+  "eventContinue": "Continuar",
+  "eventCancelGroup": "Cancelar inscripción familiar",
+  "eventDeleteConfirm": "Eliminar tu evento borra todas las inscripciones y su chat. ¿Continuar?",
+  "eventLeaveConfirm": "¿Salir de este evento? Tu cupo quedará disponible.",
+  "eventCancelGroupConfirm": "¿Cancelar la inscripción de todos los familiares que siguen inscritos?",
+  "eventNoMine": "No tienes inscripciones a eventos.",
+  "eventParticipants": "Participantes: {count} de {total}",
+  "eventChatUnavailable": "Este chat ya no está disponible.",
+  "eventMessage": "Mensaje",
+  "eventSend": "Enviar",
+  "@eventParticipants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "communityLocalityLoadFailed": "No se pudo recuperar tu localidad guardada. Puedes seleccionarla nuevamente.",
+  "communityLocalitySaveFailed": "No se pudo guardar tu localidad. Inténtalo nuevamente.",
+  "eventParticipantLimit": "Límite: {count}/{total} participantes",
+  "@eventParticipantLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "settingsPreferences": "Preferencias",
   "settingsNotificationPreferences": "Preferencias de notificaciones",
   "settingsLanguage": "Idioma",

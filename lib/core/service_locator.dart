@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/community/community_dependencies.dart';
 import 'package:ecomind_parents/features/gamification/gamification_dependencies.dart';
 import 'package:ecomind_parents/core/quests_dependencies.dart';
 import 'package:ecomind_parents/core/app_database.dart';
@@ -172,6 +173,7 @@ void setupDependencies() {
   );
 
   registerQuestsDependencies(getIt);
+  registerCommunityDependencies(getIt);
   registerGamificationDependencies(getIt);
 
   getIt.registerLazySingleton<LearningApi>(() => LearningApi());

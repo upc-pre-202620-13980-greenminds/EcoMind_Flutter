@@ -1,22 +1,24 @@
 import 'package:flutter/foundation.dart';
 
-import '../application/community_goal_use_cases.dart';
+import '../application/get_community_goal_panel_use_case.dart';
+import '../application/create_community_goal_use_case.dart';
+import '../application/join_community_goal_use_case.dart';
 import '../domain/community_goal_repository.dart';
 
 class CommunityGoalViewModel extends ChangeNotifier {
   CommunityGoalViewModel({
     required this.communityId,
     required this.isTopicCommunity,
-    required CommunityGoalRepository repository,
-  }) : _getPanel = GetCommunityGoalPanelUseCase(repository),
-       _create = CreateCommunityGoalUseCase(repository),
-       _join = JoinCommunityGoalUseCase(repository);
+    required this.getPanel,
+    required this.createGoal,
+    required this.joinGoal,
+  });
 
   final int communityId;
   final bool isTopicCommunity;
-  final GetCommunityGoalPanelUseCase _getPanel;
-  final CreateCommunityGoalUseCase _create;
-  final JoinCommunityGoalUseCase _join;
+  final GetCommunityGoalPanelUseCase getPanel;
+  final CreateCommunityGoalUseCase createGoal;
+  final JoinCommunityGoalUseCase joinGoal;
 
   CommunityGoalPanel? panel;
   Object? error;
@@ -45,7 +47,7 @@ class CommunityGoalViewModel extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      final result = await _getPanel(communityId);
+      final result = await getPanel.execute(communityId);
       if (!_current(generation)) return;
       panel = result;
     } catch (failure) {
@@ -79,13 +81,13 @@ class CommunityGoalViewModel extends ChangeNotifier {
 
   Future<bool> create() async {
     if (busy || !canCreate || _disposed) return false;
-    return _mutate(() => _create(communityId, topic));
+    return _mutate(() => createGoal.execute(communityId, topic));
   }
 
   Future<bool> join() async {
     if (busy || !canJoin || _disposed) return false;
     final goalId = panel!.goal!.id;
-    return _mutate(() => _join(goalId));
+    return _mutate(() => joinGoal.execute(goalId));
   }
 
   Future<bool> _mutate(Future<void> Function() operation) async {
@@ -99,7 +101,7 @@ class CommunityGoalViewModel extends ChangeNotifier {
       committed = true;
       if (!_current(generation)) return true;
       expanded = true;
-      final refreshed = await _getPanel(communityId);
+      final refreshed = await getPanel.execute(communityId);
       if (!_current(generation)) return committed;
       panel = refreshed;
     } catch (failure) {

@@ -2295,6 +2295,156 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventName => 'Nombre del evento';
+
+  @override
+  String get eventLimit => 'Límite';
+
+  @override
+  String get eventDescription => 'Descripción';
+
+  @override
+  String get eventDate => 'Fecha';
+
+  @override
+  String get eventTime => 'Hora';
+
+  @override
+  String get eventAddress => 'Dirección';
+
+  @override
+  String get eventIcon => 'Imagen';
+
+  @override
+  String get eventLatitude => 'Latitud';
+
+  @override
+  String get eventLongitude => 'Longitud';
+
+  @override
+  String get eventCreate => 'Crear evento';
+
+  @override
+  String get eventCancel => 'Cancelar';
+
+  @override
+  String get eventSaving => 'Creando…';
+
+  @override
+  String get eventParentRequired => 'Solo los padres pueden crear eventos.';
+
+  @override
+  String get eventInvalidName => 'Escribe un nombre de 1 a 255 caracteres.';
+
+  @override
+  String get eventInvalidCapacity =>
+      'Ingresa un límite válido de al menos 1, incluyéndote.';
+
+  @override
+  String get eventInvalidSchedule => 'Selecciona una fecha y hora válidas.';
+
+  @override
+  String get eventInvalidCoordinates =>
+      'Selecciona un punto en el mapa o ingresa coordenadas válidas.';
+
+  @override
+  String get eventMapError =>
+      'No se pudo cargar el mapa. Revisa tu conexión. Puedes ingresar las coordenadas manualmente.';
+
+  @override
+  String get eventImageSelected => 'Seleccionada';
+
+  @override
+  String get eventRemoveImage => 'Quitar imagen';
+
+  @override
+  String get eventCreated => 'Evento creado. Ya estás inscrito.';
+
+  @override
+  String get eventActive => 'Activo';
+
+  @override
+  String get eventEnded => 'Finalizado';
+
+  @override
+  String get eventChat => 'Chat';
+
+  @override
+  String get eventLeave => 'Salir';
+
+  @override
+  String get eventDelete => 'Eliminar';
+
+  @override
+  String get eventJoin => 'Unirme';
+
+  @override
+  String get eventFull => 'Lleno';
+
+  @override
+  String get eventJoinIndividual => 'Unirme individualmente';
+
+  @override
+  String get eventJoinFamily => 'Unirme con mi familia';
+
+  @override
+  String get eventCreator => 'Creador';
+
+  @override
+  String get eventJoinedIndividual => 'Te uniste al evento\ncomunitario';
+
+  @override
+  String get eventJoinedFamily => 'Tu familia se unió al\nevento comunitario';
+
+  @override
+  String get eventContinue => 'Continuar';
+
+  @override
+  String get eventCancelGroup => 'Cancelar inscripción familiar';
+
+  @override
+  String get eventDeleteConfirm =>
+      'Eliminar tu evento borra todas las inscripciones y su chat. ¿Continuar?';
+
+  @override
+  String get eventLeaveConfirm =>
+      '¿Salir de este evento? Tu cupo quedará disponible.';
+
+  @override
+  String get eventCancelGroupConfirm =>
+      '¿Cancelar la inscripción de todos los familiares que siguen inscritos?';
+
+  @override
+  String get eventNoMine => 'No tienes inscripciones a eventos.';
+
+  @override
+  String eventParticipants(int count, int total) {
+    return 'Participantes: $count de $total';
+  }
+
+  @override
+  String get eventChatUnavailable => 'Este chat ya no está disponible.';
+
+  @override
+  String get eventMessage => 'Mensaje';
+
+  @override
+  String get eventSend => 'Enviar';
+
+  @override
+  String get communityLocalityLoadFailed =>
+      'No se pudo recuperar tu localidad guardada. Puedes seleccionarla nuevamente.';
+
+  @override
+  String get communityLocalitySaveFailed =>
+      'No se pudo guardar tu localidad. Inténtalo nuevamente.';
+
+  @override
+  String eventParticipantLimit(int count, int total) {
+    return 'Límite: $count/$total participantes';
+  }
+
+  @override
   String get settingsPreferences => 'Preferencias';
 
   @override

@@ -3955,6 +3955,282 @@ abstract class AppLocalizations {
   /// **'Add me as a friend with my invitation code {code}.'**
   String profileShareCode(String code);
 
+  /// No description provided for @eventName.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name'**
+  String get eventName;
+
+  /// No description provided for @eventLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get eventLimit;
+
+  /// No description provided for @eventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get eventDescription;
+
+  /// No description provided for @eventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventDate;
+
+  /// No description provided for @eventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get eventTime;
+
+  /// No description provided for @eventAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get eventAddress;
+
+  /// No description provided for @eventIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get eventIcon;
+
+  /// No description provided for @eventLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get eventLatitude;
+
+  /// No description provided for @eventLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get eventLongitude;
+
+  /// No description provided for @eventCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create event'**
+  String get eventCreate;
+
+  /// No description provided for @eventCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eventCancel;
+
+  /// No description provided for @eventSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get eventSaving;
+
+  /// No description provided for @eventParentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Only parents can create events.'**
+  String get eventParentRequired;
+
+  /// No description provided for @eventInvalidName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name of 1 to 255 characters.'**
+  String get eventInvalidName;
+
+  /// No description provided for @eventInvalidCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid limit of at least 1, including you.'**
+  String get eventInvalidCapacity;
+
+  /// No description provided for @eventInvalidSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid date and time.'**
+  String get eventInvalidSchedule;
+
+  /// No description provided for @eventInvalidCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a point on the map or enter valid coordinates.'**
+  String get eventInvalidCoordinates;
+
+  /// No description provided for @eventMapError.
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not load. Check your connection. You can enter coordinates manually.'**
+  String get eventMapError;
+
+  /// No description provided for @eventImageSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get eventImageSelected;
+
+  /// No description provided for @eventRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get eventRemoveImage;
+
+  /// No description provided for @eventCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Event created. You are already registered.'**
+  String get eventCreated;
+
+  /// No description provided for @eventActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get eventActive;
+
+  /// No description provided for @eventEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get eventEnded;
+
+  /// No description provided for @eventChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get eventChat;
+
+  /// No description provided for @eventLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventLeave;
+
+  /// No description provided for @eventDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get eventDelete;
+
+  /// No description provided for @eventJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get eventJoin;
+
+  /// No description provided for @eventFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get eventFull;
+
+  /// No description provided for @eventJoinIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Join individually'**
+  String get eventJoinIndividual;
+
+  /// No description provided for @eventJoinFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as family'**
+  String get eventJoinFamily;
+
+  /// No description provided for @eventCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get eventCreator;
+
+  /// No description provided for @eventJoinedIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the community\nevent'**
+  String get eventJoinedIndividual;
+
+  /// No description provided for @eventJoinedFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family joined the community\nevent'**
+  String get eventJoinedFamily;
+
+  /// No description provided for @eventContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get eventContinue;
+
+  /// No description provided for @eventCancelGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel family registration'**
+  String get eventCancelGroup;
+
+  /// No description provided for @eventDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your event removes all registrations and its chat. Continue?'**
+  String get eventDeleteConfirm;
+
+  /// No description provided for @eventLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this event? Your place will be released.'**
+  String get eventLeaveConfirm;
+
+  /// No description provided for @eventCancelGroupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the registration of all remaining family members?'**
+  String get eventCancelGroupConfirm;
+
+  /// No description provided for @eventNoMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no event registrations.'**
+  String get eventNoMine;
+
+  /// No description provided for @eventParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants: {count} of {total}'**
+  String eventParticipants(int count, int total);
+
+  /// No description provided for @eventChatUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is no longer available.'**
+  String get eventChatUnavailable;
+
+  /// No description provided for @eventMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get eventMessage;
+
+  /// No description provided for @eventSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get eventSend;
+
+  /// No description provided for @communityLocalityLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved locality could not be restored. You can select it again.'**
+  String get communityLocalityLoadFailed;
+
+  /// No description provided for @communityLocalitySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your locality could not be saved. Try again.'**
+  String get communityLocalitySaveFailed;
+
+  /// No description provided for @eventParticipantLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit: {count}/{total} participants'**
+  String eventParticipantLimit(int count, int total);
+
   /// No description provided for @settingsPreferences.
   ///
   /// In en, this message translates to:

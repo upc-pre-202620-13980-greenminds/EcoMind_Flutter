@@ -2,38 +2,44 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/community.dart';
+import '../domain/event_participation.dart';
+import '../community_view_model_factory.dart';
+import 'community_events_view_model.dart';
+import 'community_content_view_model.dart';
+import 'create_event/create_event_page.dart';
+import 'create_event/create_event_view_model.dart';
+import 'community_event_card.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
-import '../infrastructure/community_repository.dart';
 import 'community_feed_cards.dart';
 import 'community_goal_card.dart';
 import 'community_goal_view_model.dart';
 import 'community_widgets.dart';
 import 'post_reactions_dialog.dart';
 
-enum _CommunitySection { awards, events, news }
-
 class LocalCommunityPage extends StatefulWidget {
   const LocalCommunityPage({
     super.key,
     required this.community,
-    required this.repository,
+    required this.viewModels,
     required this.onBack,
     this.onLocal,
     this.onMore,
     this.onLeave,
     this.isLeaving = false,
     this.isActive = true,
+    this.onCreatingChanged,
   });
 
   final Community community;
-  final CommunityRepository repository;
+  final CommunityViewModelFactory viewModels;
   final VoidCallback onBack;
   final VoidCallback? onLocal;
   final VoidCallback? onMore;
   final VoidCallback? onLeave;
   final bool isLeaving;
   final bool isActive;
+  final ValueChanged<bool>? onCreatingChanged;
 
   @override
   State<LocalCommunityPage> createState() => _LocalCommunityPageState();
@@ -42,21 +48,47 @@ class LocalCommunityPage extends StatefulWidget {
 class _LocalCommunityPageState extends State<LocalCommunityPage>
     with WidgetsBindingObserver {
   final _search = TextEditingController();
-  String _query = '';
-  _CommunitySection _section = _CommunitySection.events;
-  late Future<List<CommunityEvent>> _events = widget.repository.getEvents(
+  bool _creating = false;
+  CreateEventViewModel? _createEvent;
+  late final CommunityEventsViewModel _eventsVm = widget.viewModels.events(
+    communityId: widget.community.id,
+  );
+  late final CommunityContentViewModel _contentVm = widget.viewModels.content(
     widget.community.id,
   );
-  late final CommunityGoalViewModel _goal = CommunityGoalViewModel(
-    communityId: widget.community.id,
-    isTopicCommunity: widget.community.isTopic,
-    repository: widget.repository,
+  late final CommunityGoalViewModel _goal = widget.viewModels.goal(
+    widget.community,
   );
-  late final Future<bool> _permission = widget.repository
-      .canCreateTopicCommunity();
-  Future<List<CommunityAchievement>>? _awards;
-  Future<List<CommunityPost>>? _news;
-  final _reactionCounts = <int, int>{};
+
+  void _openCreation() {
+    _createEvent?.dispose();
+    _createEvent = widget.viewModels.createEvent(widget.community.id);
+    setState(() => _creating = true);
+    widget.onCreatingChanged?.call(true);
+  }
+
+  void _closeCreation() {
+    if (_createEvent?.submitting == true) return;
+    setState(() => _creating = false);
+    widget.onCreatingChanged?.call(false);
+  }
+
+  void _created() {
+    widget.onCreatingChanged?.call(false);
+    setState(() => _creating = false);
+    _search.clear();
+    _eventsVm.showMine();
+    _contentVm.onEventCreated();
+    _goal.refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).eventCreated)),
+    );
+  }
+
+  void _toggleMine() {
+    _search.clear();
+    _eventsVm.toggleMine();
+  }
 
   @override
   void initState() {
@@ -67,13 +99,15 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && widget.isActive) _goal.refresh();
+    if (state == AppLifecycleState.resumed && widget.isActive && !_creating) {
+      _refresh();
+    }
   }
 
   @override
   void didUpdateWidget(covariant LocalCommunityPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!oldWidget.isActive && widget.isActive) _goal.refresh();
+    if (!oldWidget.isActive && widget.isActive && !_creating) _refresh();
   }
 
   Future<void> _openReactions(int postId) async {
@@ -81,12 +115,11 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
     await showDialog<void>(
       context: context,
       builder: (context) => PostReactionsDialog(
-        postId: postId,
-        repository: widget.repository,
+        viewModel: widget.viewModels.reactions(postId),
         showPicker: true,
         onTotalChanged: (total) {
           if (!mounted || widget.community.id != communityId) return;
-          setState(() => _reactionCounts[postId] = total);
+          _contentVm.updateReactions(postId, total);
         },
       ),
     );
@@ -95,43 +128,19 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _createEvent?.dispose();
     _goal.dispose();
+    _eventsVm.dispose();
+    _contentVm.dispose();
     _search.dispose();
     super.dispose();
   }
 
-  void _selectSection(_CommunitySection section) {
-    setState(() {
-      _section = section;
-      if (section == _CommunitySection.awards) {
-        _awards ??= widget.repository.getAchievements(widget.community.id);
-      }
-      if (section == _CommunitySection.news) {
-        _news ??= widget.repository.getPosts(widget.community.id);
-      }
-    });
-  }
-
-  Future<void> _reloadSection() async {
-    late final Future<Object?> request;
-    setState(() {
-      switch (_section) {
-        case _CommunitySection.events:
-          _events = widget.repository.getEvents(widget.community.id);
-          request = _events;
-        case _CommunitySection.awards:
-          _awards = widget.repository.getAchievements(widget.community.id);
-          request = _awards!;
-        case _CommunitySection.news:
-          _reactionCounts.clear();
-          _news = widget.repository.getPosts(widget.community.id);
-          request = _news!;
-      }
-    });
-    try {
-      await request;
-    } catch (_) {}
-  }
+  void _selectSection(CommunitySection section) =>
+      _contentVm.selectSection(section);
+  Future<void> _reloadSection() => _contentVm.section == CommunitySection.events
+      ? _eventsVm.refresh()
+      : _contentVm.refresh();
 
   Future<void> _refresh() async {
     try {
@@ -140,8 +149,30 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_eventsVm, _contentVm]),
+    builder: _buildPage,
+  );
+
+  Widget _buildPage(BuildContext context, Widget? child) {
     final l10n = AppLocalizations.of(context);
+    if (_creating) {
+      return CreateEventPage(
+        key: ValueKey(_createEvent),
+        community: widget.community,
+        viewModel: _createEvent!,
+        onCancel: _closeCreation,
+        onCreated: _created,
+        onLocal: () {
+          _closeCreation();
+          widget.onLocal?.call();
+        },
+        onMore: () {
+          _closeCreation();
+          widget.onMore?.call();
+        },
+      );
+    }
     return RefreshIndicator(
       color: communityPrimary,
       onRefresh: _refresh,
@@ -237,31 +268,39 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: switch (_section) {
-              _CommunitySection.events => Column(
+            child: switch (_contentVm.section) {
+              CommunitySection.events => Column(
                 children: [
                   _buildEventSearch(l10n),
                   const SizedBox(height: 16),
-                  _buildList<CommunityEvent>(
-                    future: _events,
-                    emptyText: l10n.communityNoEvents,
-                    matches: (event) =>
-                        event.name.toLowerCase().contains(_query),
-                    card: (event) => _EventCard(event: event),
+                  _buildList<EventParticipation>(
+                    future: _eventsVm.events,
+                    emptyText: _eventsVm.mine
+                        ? l10n.eventNoMine
+                        : l10n.communityNoEvents,
+                    matches: (event) => event.event.name.toLowerCase().contains(
+                      _eventsVm.query,
+                    ),
+                    card: (event) => CommunityEventCard(
+                      key: ValueKey(event.event.id),
+                      item: event,
+                      viewModels: widget.viewModels,
+                      onChanged: _reloadSection,
+                    ),
                   ),
                 ],
               ),
-              _CommunitySection.awards => _buildList<CommunityAchievement>(
-                future: _awards!,
+              CommunitySection.awards => _buildList<CommunityAchievement>(
+                future: _contentVm.awards!,
                 emptyText: l10n.communityNoAwards,
                 card: (award) => CommunityAwardCard(achievement: award),
               ),
-              _CommunitySection.news => _buildList<CommunityPost>(
-                future: _news!,
+              CommunitySection.news => _buildList<CommunityPost>(
+                future: _contentVm.news!,
                 emptyText: l10n.communityNoNews,
                 card: (post) => CommunityNewsCard(
                   post: post,
-                  reactionCount: _reactionCounts[post.id],
+                  reactionCount: _contentVm.reactionCounts[post.id],
                   onChooseReaction: () => _openReactions(post.id),
                   onShowReactions: () => _openReactions(post.id),
                 ),
@@ -276,13 +315,13 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
   Widget _buildTabs(AppLocalizations l10n) => Row(
     children: [
       for (final item in [
-        (_CommunitySection.awards, l10n.communityAwards),
-        (_CommunitySection.events, l10n.communityEvents),
-        (_CommunitySection.news, l10n.communityNews),
+        (CommunitySection.awards, l10n.communityAwards),
+        (CommunitySection.events, l10n.communityEvents),
+        (CommunitySection.news, l10n.communityNews),
       ])
         Expanded(
           child: Semantics(
-            selected: _section == item.$1,
+            selected: _contentVm.section == item.$1,
             child: InkWell(
               onTap: () => _selectSection(item.$1),
               child: Container(
@@ -292,7 +331,7 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
-                      color: _section == item.$1
+                      color: _contentVm.section == item.$1
                           ? communityPrimary
                           : const Color(0xFFB4B4B4),
                       width: 2.5,
@@ -305,7 +344,7 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
                     fontFamily: 'Inter',
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: _section == item.$1
+                    color: _contentVm.section == item.$1
                         ? communityDarkGreen
                         : const Color(0xFFCECECE),
                   ),
@@ -323,10 +362,8 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
         child: TextField(
           controller: _search,
           textInputAction: TextInputAction.search,
-          onChanged: (value) =>
-              setState(() => _query = value.trim().toLowerCase()),
-          onSubmitted: (value) =>
-              setState(() => _query = value.trim().toLowerCase()),
+          onChanged: _eventsVm.search,
+          onSubmitted: _eventsVm.search,
           style: const TextStyle(
             fontFamily: 'Poppins',
             fontSize: 14,
@@ -349,8 +386,7 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
             ),
             suffixIcon: IconButton(
               tooltip: l10n.communitySearch,
-              onPressed: () =>
-                  setState(() => _query = _search.text.trim().toLowerCase()),
+              onPressed: () => _eventsVm.search(_search.text),
               icon: Icon(
                 Icons.search,
                 size: 25,
@@ -375,19 +411,16 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
         child: Column(
           children: [
             FutureBuilder<bool>(
-              future: _permission,
+              future: _eventsVm.permission,
               builder: (context, snapshot) {
                 if (snapshot.data != true) return const SizedBox.shrink();
-                return _eventAction(
-                  l10n.communityCreate,
-                  () => communityComingSoon(context),
-                );
+                return _eventAction(l10n.communityCreate, _openCreation);
               },
             ),
             const SizedBox(height: 8),
             _eventAction(
-              l10n.communityMyEvents,
-              () => communityComingSoon(context),
+              _eventsVm.mine ? l10n.communityEvents : l10n.communityMyEvents,
+              _toggleMine,
             ),
           ],
         ),
@@ -467,66 +500,4 @@ class _LocalCommunityPageState extends State<LocalCommunityPage>
       );
     },
   );
-}
-
-class _EventCard extends StatelessWidget {
-  const _EventCard({required this.event});
-
-  final CommunityEvent event;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-
-    return CommunityCard(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        event.name,
-                        style: text.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        event.description,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (event.location.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        Text(event.location, style: text.bodySmall),
-                      ],
-                      const SizedBox(height: 8),
-                      Text(
-                        'Cupos disponibles: ${event.availablePlaces}',
-                        style: text.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                CommunityImage(url: event.imageUrl, size: 76),
-              ],
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: null,
-              child: const Text('Inscripción próximamente'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

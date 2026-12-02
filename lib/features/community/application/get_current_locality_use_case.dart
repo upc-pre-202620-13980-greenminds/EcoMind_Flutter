@@ -1,9 +1,9 @@
 import '../domain/community_location_repository.dart';
 
 class GetCurrentLocalityUseCase {
-  const GetCurrentLocalityUseCase(this.repository);
+  const GetCurrentLocalityUseCase({required this.repository});
 
   final CommunityLocationRepository repository;
 
-  Future<String> call() => repository.getCurrentLocality();
+  Future<String> execute() => repository.getCurrentLocality();
 }

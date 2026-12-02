@@ -1,9 +1,12 @@
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:ecomind_parents/features/community/domain/post_reactions.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/domain/community_repository.dart';
 import 'package:ecomind_parents/features/community/presentation/post_reactions_dialog.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
@@ -17,7 +20,9 @@ void main() {
   test(
     'uses authenticated reaction endpoints and aggregates the current user',
     () async {
-      final repository = CommunityRepository(sessionRepository: _Sessions());
+      final repository = CommunityRepositoryImpl(
+        sessionRepository: _Sessions(),
+      );
       final requests = <http.Request>[];
       await http.runWithClient(
         () async {
@@ -64,7 +69,7 @@ void main() {
 
   test('rejects a summary returned after the account changes', () async {
     final sessions = _Sessions();
-    final repository = CommunityRepository(sessionRepository: sessions);
+    final repository = CommunityRepositoryImpl(sessionRepository: sessions);
     await http.runWithClient(
       () async {
         await expectLater(
@@ -215,8 +220,8 @@ Future<void> _open(
             onPressed: () => showDialog<void>(
               context: context,
               builder: (_) => PostReactionsDialog(
-                postId: 7,
-                repository: repository,
+                viewModel: CommunityViewModelFactory(repository: repository)
+                    .reactions(7),
                 showPicker: picker,
                 onTotalChanged: onTotalChanged,
               ),
@@ -246,7 +251,7 @@ class _Sessions implements SessionRepository {
   Future<void> clearSession() async => current = null;
 }
 
-class _Reactions extends CommunityRepository {
+class _Reactions extends CommunityRepositoryImpl {
   _Reactions() : super(sessionRepository: _Sessions());
 
   PostReactionType? own = PostReactionType.like;

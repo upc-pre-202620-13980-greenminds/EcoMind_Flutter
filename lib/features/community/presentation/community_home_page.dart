@@ -1,129 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 
-import '../application/can_create_topic_community_use_case.dart';
-import '../application/create_topic_community_use_case.dart';
-import '../application/upload_community_icon_use_case.dart';
-import '../application/get_current_locality_use_case.dart';
+import '../community_view_model_factory.dart';
 import '../domain/community.dart';
 import '../domain/community_location_repository.dart';
-import '../infrastructure/device_community_location_repository.dart';
-import '../infrastructure/community_repository.dart';
+import 'community_home_view_model.dart';
 import 'community_widgets.dart';
 import 'community_directory_card.dart';
 import 'community_join_dialog.dart';
 import 'community_leave_dialog.dart';
 import 'local_community_page.dart';
+import 'my_events_page.dart';
 import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
 
 class CommunityHomePage extends StatefulWidget {
   const CommunityHomePage({
     super.key,
-    required this.repository,
+    required this.viewModels,
     this.isActive = true,
-    this.locationRepository = const DeviceCommunityLocationRepository(),
   });
-
-  final CommunityRepository repository;
+  final CommunityViewModelFactory viewModels;
   final bool isActive;
-  final CommunityLocationRepository locationRepository;
-
   @override
   State<CommunityHomePage> createState() => _CommunityHomePageState();
 }
 
 class _CommunityHomePageState extends State<CommunityHomePage> {
   final _search = TextEditingController();
-  String _locality = 'Lima';
-  String _query = '';
-  bool _joining = false;
-  bool _more = false;
-  bool _membersOnly = true;
-  Community? _selected;
-  Community? _localCommunity;
-  bool _leaving = false;
+  late final CommunityHomeViewModel _vm = widget.viewModels.home();
   bool _isCreating = false;
-  bool _detectingLocality = false;
-  LocalityFailure? _localityFailure;
-  int _localityRequest = 0;
+  bool _creatingEvent = false;
+  bool _showMyEvents = false;
   CreateCommunityViewModel? _createViewModel;
-  late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
 
-  late Future<CommunityDirectory> _directory = _loadInitialDirectory();
+  @override
+  void initState() {
+    super.initState();
+    _vm.addListener(_onChanged);
+  }
 
-  Future<CommunityDirectory> _loadInitialDirectory() async {
-    final directory = await widget.repository.getDirectory('');
-    final joined = directory.communities
-        .where(
-          (item) => !item.isTopic && directory.membershipIds.contains(item.id),
-        )
-        .firstOrNull;
-    if (mounted && joined != null) {
-      setState(() {
-        _selected = joined;
-        _localCommunity = joined;
-        _locality = joined.locality;
-      });
-    }
-    return (
-      communities: directory.communities
-          .where((item) => item.locality == _locality)
-          .toList(),
-      membershipIds: directory.membershipIds,
-    );
+  void _onChanged() {
+    final notice = _vm.takeNotice();
+    if (notice == null || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
+      final message = switch (notice) {
+        CommunityLocalityNotice.loadFailed => l10n.communityLocalityLoadFailed,
+        CommunityLocalityNotice.saveFailed => l10n.communityLocalitySaveFailed,
+        CommunityLocalityNotice.settingsFailed =>
+          l10n.communityLocationSettingsError,
+      };
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    });
   }
 
   @override
   void dispose() {
+    _vm.removeListener(_onChanged);
+    _vm.dispose();
     _search.dispose();
     _createViewModel?.dispose();
     super.dispose();
   }
 
-  Future<void> _reload() async {
-    final request = _more
-        ? widget.repository.getTopicDirectory()
-        : widget.repository.getDirectory(_locality);
-    setState(() {
-      _directory = request;
-    });
-
-    try {
-      await request;
-    } catch (_) {
-      // FutureBuilder muestra el error y permite reintentar.
-    }
-  }
-
+  Future<void> _reload() => _vm.reload();
   void _showDirectory(bool more) {
-    if (_joining || _leaving) return;
-    setState(() {
-      _localityRequest++;
-      _detectingLocality = false;
-      _localityFailure = null;
-      _more = more;
-      _selected = more ? null : _localCommunity;
-      _query = '';
-      _search.clear();
-      if (more) _permission = widget.repository.canCreateTopicCommunity();
-    });
-    if (!more && _localCommunity != null) return;
-    _reload();
+    if (_vm.busy) return;
+    _search.clear();
+    _vm.showDirectory(more);
   }
 
   void _createCommunity() {
-    if (_isCreating || _joining || _leaving) return;
+    if (_isCreating || _vm.busy) return;
     _createViewModel?.dispose();
-    _createViewModel = CreateCommunityViewModel(
-      checkPermission: CanCreateTopicCommunityUseCase(
-        repository: widget.repository,
-      ),
-      createCommunity: CreateTopicCommunityUseCase(
-        repository: widget.repository,
-      ),
-      uploadIcon: UploadCommunityIconUseCase(repository: widget.repository),
-    );
+    _createViewModel = widget.viewModels.createCommunity();
     setState(() => _isCreating = true);
   }
 
@@ -134,14 +87,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   void _onCommunityCreated(Community community) {
-    setState(() {
-      _isCreating = false;
-      _more = true;
-      _membersOnly = true;
-      _query = '';
-      _search.clear();
-      _selected = community;
-    });
+    setState(() => _isCreating = false);
+    _search.clear();
+    _vm.onCreated(community);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Comunidad creada. Ya eres su administrador.'),
@@ -150,13 +98,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _changeLocality() async {
-    if (_joining || _leaving) return;
-    setState(() {
-      _localityRequest++;
-      _detectingLocality = false;
-      _localityFailure = null;
-    });
-    var value = _locality;
+    if (_vm.busy) return;
+    _vm.cancelDetection();
+    var value = _vm.locality;
 
     final result = await showDialog<String>(
       context: context,
@@ -196,50 +140,10 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
     if (!mounted || result == null) return;
 
-    _locality = result;
-    _query = '';
-    _search.clear();
-    await _reload();
+    if (await _vm.chooseLocality(result) && mounted) _search.clear();
   }
 
-  Future<void> _detectLocality() async {
-    if (_detectingLocality || _joining || _leaving || _more) return;
-    final request = ++_localityRequest;
-    setState(() {
-      _detectingLocality = true;
-      _localityFailure = null;
-    });
-    try {
-      final locality = await GetCurrentLocalityUseCase(
-        widget.locationRepository,
-      )();
-      if (!mounted ||
-          request != _localityRequest ||
-          _more ||
-          _selected != null) {
-        return;
-      }
-      setState(() {
-        _locality = locality;
-        _query = '';
-        _search.clear();
-      });
-      await _reload();
-    } catch (error) {
-      if (!mounted || request != _localityRequest) return;
-      setState(() {
-        _localityFailure = error is LocalityException
-            ? error.reason
-            : LocalityFailure.locationUnavailable;
-      });
-    } finally {
-      if (mounted && request == _localityRequest) {
-        setState(() => _detectingLocality = false);
-      }
-    }
-  }
-
-  String _localityError(AppLocalizations l10n) => switch (_localityFailure) {
+  String _localityError(AppLocalizations l10n) => switch (_vm.localityFailure) {
     LocalityFailure.permissionDenied => l10n.communityLocationPermissionDenied,
     LocalityFailure.permissionDeniedForever =>
       l10n.communityLocationPermissionPermanent,
@@ -250,137 +154,89 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     _ => l10n.communityLocationUnavailable,
   };
 
-  Future<void> _openLocationSettings() async {
-    try {
-      if (_localityFailure == LocalityFailure.permissionDeniedForever ||
-          _localityFailure == LocalityFailure.precisionInsufficient) {
-        await widget.locationRepository.openAppSettings();
-      } else {
-        await widget.locationRepository.openLocationSettings();
-      }
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context).communityLocationSettingsError,
-          ),
-        ),
-      );
-    }
+  Future<void> _detectLocality() async {
+    if (await _vm.detectLocality() && mounted) _search.clear();
   }
 
-  Future<void> _open(Community community, bool isMember) async {
-    if (_joining || _leaving) return;
+  Future<void> _openLocationSettings() => _vm.openSettings();
 
+  Future<void> _open(Community community, bool isMember) async {
+    if (_vm.busy) return;
     if (isMember) {
-      setState(() {
-        _selected = community;
-        if (!community.isTopic) {
-          _localCommunity = community;
-          _locality = community.locality;
-        }
-      });
+      _vm.selectCommunity(community);
       return;
     }
-
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.8),
-      builder: (dialogContext) => CommunityJoinDialog(
+      builder: (_) => CommunityJoinDialog(
         community: community,
         loadCreatorName: community.isTopic && community.createdBy != null
-            ? () => widget.repository.getCommunityCreatorName(
-                community.createdBy!,
-              )
+            ? () => _vm.loadCreatorName(community.createdBy!)
             : null,
       ),
     );
-
     if (!mounted || confirmed != true) return;
-
-    setState(() => _joining = true);
-
-    try {
-      await widget.repository.join(community.id);
-      if (!mounted) return;
-
-      // Actualiza las membresías antes de abrir el detalle.
-      await _reload();
-      if (!mounted) return;
-
-      setState(() {
-        _selected = community;
-        if (!community.isTopic) {
-          _localCommunity = community;
-          _locality = community.locality;
-        }
-      });
-    } catch (error) {
-      if (!mounted) return;
+    final joined = await _vm.join(community);
+    if (mounted && !joined && _vm.error != null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(communityError(error))));
-    } finally {
-      if (mounted) setState(() => _joining = false);
+          .showSnackBar(SnackBar(content: Text(communityError(_vm.error))));
     }
   }
 
-  void _backToDirectory() {
-    if (_leaving || _selected?.isTopic != true) return;
-    setState(() {
-      _selected = null;
-      _more = true;
-    });
-    _reload();
-  }
-
+  void _backToDirectory() => _vm.backToDirectory();
   Future<void> _leaveCommunity() async {
-    final community = _selected;
-    if (community == null || _leaving) return;
+    final community = _vm.selected;
+    if (community == null || _vm.busy) return;
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.8),
-      builder: (dialogContext) => CommunityLeaveDialog(community: community),
+      builder: (_) => CommunityLeaveDialog(community: community),
     );
     if (!mounted || confirmed != true) return;
-    setState(() => _leaving = true);
-    try {
-      await widget.repository.leave(community.id);
-      if (!mounted) return;
-      setState(() {
-        if (_localCommunity?.id == community.id) _localCommunity = null;
-        _selected = null;
-        _more = community.isTopic;
-        _query = '';
-        _search.clear();
-      });
-      await _reload();
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(communityError(error))));
-      }
-    } finally {
-      if (mounted) setState(() => _leaving = false);
+    final left = await _vm.leave();
+    if (!mounted) return;
+    if (left) {
+      _search.clear();
+    } else if (_vm.error != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(communityError(_vm.error))));
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final selected = _selected;
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _vm, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context, Widget? child) {
+    final selected = _vm.selected;
+    final creatingEvent = _creatingEvent;
 
     return PopScope(
       canPop:
-          !_leaving && !_isCreating && (selected == null || !selected.isTopic),
+          !_vm.leaving &&
+          !_vm.savingLocality &&
+          !_isCreating &&
+          !_creatingEvent &&
+          !_showMyEvents &&
+          (selected == null || !selected.isTopic),
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        if (_isCreating) {
+        if (creatingEvent) return;
+        if (_showMyEvents) {
+          setState(() => _showMyEvents = false);
+        } else if (_isCreating) {
           _closeCreation();
-        } else if (_selected?.isTopic == true) {
+        } else if (_vm.selected?.isTopic == true) {
           _backToDirectory();
         }
       },
-      child: _isCreating
+      child: _showMyEvents
+          ? MyEventsPage(
+              viewModels: widget.viewModels,
+              onBack: () => setState(() => _showMyEvents = false),
+            )
+          : _isCreating
           ? CreateCommunityPage(
               viewModel: _createViewModel!,
               onCancel: _closeCreation,
@@ -389,17 +245,19 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             )
           : selected != null
           ? IgnorePointer(
-              ignoring: _leaving,
+              ignoring: _vm.leaving,
               child: LocalCommunityPage(
                 key: ValueKey(selected.id),
                 community: selected,
-                repository: widget.repository,
+                viewModels: widget.viewModels,
                 isActive: widget.isActive,
+                onCreatingChanged: (value) =>
+                    setState(() => _creatingEvent = value),
                 onBack: _backToDirectory,
                 onLocal: () => _showDirectory(false),
                 onMore: () => _showDirectory(true),
                 onLeave: _leaveCommunity,
-                isLeaving: _leaving,
+                isLeaving: _vm.leaving,
               ),
             )
           : _buildDirectory(),
@@ -407,7 +265,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   void _searchDirectory() {
-    setState(() => _query = _search.text.trim().toLowerCase());
+    _vm.search(_search.text);
   }
 
   Widget _buildDirectory() {
@@ -419,11 +277,13 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
         children: [
-          if (!_more) ...[
+          if (!_vm.more) ...[
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () => communityComingSoon(context),
+                onPressed: _vm.savingLocality
+                    ? null
+                    : () => setState(() => _showMyEvents = true),
                 style: TextButton.styleFrom(
                   foregroundColor: communityPrimary,
                   minimumSize: const Size(0, 30),
@@ -444,11 +304,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             const SizedBox(height: 12),
           ],
           FutureBuilder<CommunityDirectory>(
-            future: _directory,
+            future: _vm.directory,
             builder: (context, snapshot) => CommunitySelector(
               onLocal: () => _showDirectory(false),
               onMore: () => _showDirectory(true),
-              isMore: _more,
+              isMore: _vm.more,
               moreEnabled: snapshot.data?.membershipIds.isNotEmpty ?? false,
             ),
           ),
@@ -463,13 +323,13 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 ),
               ),
               const SizedBox(width: 7),
-              if (_more)
+              if (_vm.more)
                 SizedBox(
                   width: 84,
                   child: Column(
                     children: [
                       FutureBuilder<bool>(
-                        future: _permission,
+                        future: _vm.permission,
                         builder: (context, snapshot) {
                           if (snapshot.connectionState !=
                               ConnectionState.done) {
@@ -491,7 +351,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                           }
                           return _directoryButton(
                             l10n.communityCreate,
-                            _joining ? null : _createCommunity,
+                            _vm.joining ? null : _createCommunity,
                             height: 20,
                             fontSize: 11,
                           );
@@ -499,10 +359,10 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                       ),
                       const SizedBox(height: 8),
                       _directoryButton(
-                        _membersOnly
+                        _vm.membersOnly
                             ? l10n.communityDirectoryDiscover
                             : l10n.communityDirectoryCommunities,
-                        () => setState(() => _membersOnly = !_membersOnly),
+                        _vm.toggleMembers,
                         height: 20,
                         fontSize: 10.5,
                       ),
@@ -521,18 +381,14 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 ),
             ],
           ),
-          if (_more) ...[
+          if (_vm.more) ...[
             FutureBuilder<bool>(
-              future: _permission,
+              future: _vm.permission,
               builder: (context, snapshot) {
                 if (!snapshot.hasError) return const SizedBox.shrink();
                 return CommunityFailure(
                   error: snapshot.error,
-                  onRetry: () {
-                    setState(() {
-                      _permission = widget.repository.canCreateTopicCommunity();
-                    });
-                  },
+                  onRetry: _vm.refreshPermission,
                 );
               },
             ),
@@ -545,7 +401,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    l10n.communityDirectoryLocality(_locality),
+                    l10n.communityDirectoryLocality(_vm.locality),
                     style: const TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 14,
@@ -555,7 +411,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                   ),
                   const SizedBox(height: 8),
                   TextButton(
-                    onPressed: _joining ? null : _changeLocality,
+                    onPressed: _vm.joining || _vm.savingLocality
+                        ? null
+                        : _changeLocality,
                     style: TextButton.styleFrom(
                       foregroundColor: communityPrimary,
                       minimumSize: const Size(0, 28),
@@ -574,36 +432,40 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                     child: Text(l10n.communityChangeLocality),
                   ),
                   TextButton.icon(
-                    onPressed: _detectingLocality || _joining || _leaving
+                    onPressed:
+                        _vm.detectingLocality ||
+                            _vm.joining ||
+                            _vm.leaving ||
+                            _vm.savingLocality
                         ? null
                         : _detectLocality,
                     style: TextButton.styleFrom(
                       foregroundColor: communityPrimary,
                     ),
-                    icon: _detectingLocality
+                    icon: _vm.detectingLocality
                         ? const SizedBox.square(
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.my_location, size: 18),
                     label: Text(
-                      _detectingLocality
+                      _vm.detectingLocality
                           ? l10n.communityDetectingLocation
                           : l10n.communityDetectLocation,
                     ),
                   ),
-                  if (_localityFailure != null) ...[
+                  if (_vm.localityFailure != null) ...[
                     Text(
                       _localityError(l10n),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),
                     ),
-                    if (_localityFailure ==
+                    if (_vm.localityFailure ==
                             LocalityFailure.precisionInsufficient ||
-                        _localityFailure ==
+                        _vm.localityFailure ==
                             LocalityFailure.permissionDeniedForever ||
-                        _localityFailure == LocalityFailure.locationDisabled)
+                        _vm.localityFailure == LocalityFailure.locationDisabled)
                       TextButton(
                         onPressed: _openLocationSettings,
                         child: Text(l10n.communityLocationSettings),
@@ -614,11 +476,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             ),
             const SizedBox(height: 8),
           ],
-          if (_joining || _leaving)
+          if (_vm.joining || _vm.leaving || _vm.savingLocality)
             const LinearProgressIndicator(color: communityPrimary),
           FutureBuilder<CommunityDirectory>(
-            key: ValueKey((_more, _locality)),
-            future: _directory,
+            key: ValueKey((_vm.more, _vm.locality)),
+            future: _vm.directory,
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done &&
                   !snapshot.hasData) {
@@ -636,24 +498,12 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 );
               }
               final directory = snapshot.data!;
-              final communities = directory.communities
-                  .where(
-                    (item) =>
-                        (item.name.toLowerCase().contains(_query) ||
-                            (_more &&
-                                (item.topic ?? '').toLowerCase().contains(
-                                  _query,
-                                ))) &&
-                        (!_more ||
-                            directory.membershipIds.contains(item.id) ==
-                                _membersOnly),
-                  )
-                  .toList();
+              final communities = _vm.visibleCommunities(directory);
               if (communities.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    _more
+                    _vm.more
                         ? l10n.communityDirectoryTopicEmpty
                         : l10n.communityDirectoryLocalEmpty,
                     textAlign: TextAlign.center,
@@ -665,8 +515,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                   for (final community in communities)
                     Padding(
                       padding: EdgeInsets.only(
-                        left: _more ? 0 : 10,
-                        right: _more ? 0 : 10,
+                        left: _vm.more ? 0 : 10,
+                        right: _vm.more ? 0 : 10,
                         bottom: 8,
                       ),
                       child: CommunityDirectoryCard(
@@ -674,7 +524,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                         isMember: directory.membershipIds.contains(
                           community.id,
                         ),
-                        enabled: !_joining && !_leaving,
+                        enabled:
+                            !_vm.joining && !_vm.leaving && !_vm.savingLocality,
                         onOpen: () => _open(
                           community,
                           directory.membershipIds.contains(community.id),

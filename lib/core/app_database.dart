@@ -11,10 +11,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      // Version 5 stores in-flight achievement shares alongside offline quests.
-      // Version 6 adds the language and the theme chosen in Settings.
-      // Version 7 keeps the last notification shown as an alert of the phone.
-      version: 7,
+      version: 8,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -39,6 +36,7 @@ class AppDatabase {
         await _createLearningTables(db);
         await _createQuestTables(db);
         await _createAchievementShareTable(db);
+        await _createCommunityLocalityTable(db);
         await _createAppPreferencesTable(db);
         await _createShownNotificationTable(db);
       },
@@ -63,10 +61,9 @@ class AppDatabase {
           await _createQuestTables(db);
           await _createAchievementShareTable(db);
         }
-        if (oldVersion < 6) {
+        if (oldVersion < 8) {
+          await _createCommunityLocalityTable(db);
           await _createAppPreferencesTable(db);
-        }
-        if (oldVersion < 7) {
           await _createShownNotificationTable(db);
         }
       },
@@ -106,6 +103,13 @@ class AppDatabase {
     await db.execute(
       'create table if not exists quest_offline ('
       'account_id integer primary key, data text not null)',
+    );
+  }
+
+  Future<void> _createCommunityLocalityTable(Database db) async {
+    await db.execute(
+      'create table if not exists community_locality ('
+      'account_id integer primary key, locality text not null)',
     );
   }
 

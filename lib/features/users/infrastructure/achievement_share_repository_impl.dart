@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:ecomind_parents/features/community/domain/community.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/domain/community_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 

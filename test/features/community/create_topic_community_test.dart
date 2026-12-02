@@ -1,3 +1,7 @@
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+import 'package:ecomind_parents/features/community/domain/event_participation.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -13,7 +17,6 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:ecomind_parents/features/community/domain/community_directory_repository.dart';
 import 'package:ecomind_parents/features/community/domain/community_icon.dart';
 import 'package:ecomind_parents/features/community/domain/new_topic_community.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/community/presentation/create_community/create_community_view_model.dart';
 import 'package:ecomind_parents/features/community/presentation/community_home_page.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
@@ -40,7 +43,7 @@ void main() {
   test(
     'leaves using the authenticated membership endpoint and accepts 204',
     () async {
-      final remote = CommunityRepository(sessionRepository: _Sessions());
+      final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
       await http.runWithClient(
         () => remote.leave(7),
         () => MockClient((request) async {
@@ -66,7 +69,11 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
-        home: Scaffold(body: CommunityHomePage(repository: home)),
+        home: Scaffold(
+          body: CommunityHomePage(
+            viewModels: CommunityViewModelFactory(repository: home),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -110,7 +117,7 @@ void main() {
   });
 
   test('loads the creator name using the creator account id', () async {
-    final remote = CommunityRepository(sessionRepository: _Sessions());
+    final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
     await http.runWithClient(
       () async {
         expect(await remote.getCommunityCreatorName(24), 'Ana Gómez');
@@ -130,7 +137,11 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
-        home: Scaffold(body: CommunityHomePage(repository: home)),
+        home: Scaffold(
+          body: CommunityHomePage(
+            viewModels: CommunityViewModelFactory(repository: home),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -149,7 +160,11 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
-        home: Scaffold(body: CommunityHomePage(repository: home)),
+        home: Scaffold(
+          body: CommunityHomePage(
+            viewModels: CommunityViewModelFactory(repository: home),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -168,7 +183,11 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
-        home: Scaffold(body: CommunityHomePage(repository: home)),
+        home: Scaffold(
+          body: CommunityHomePage(
+            viewModels: CommunityViewModelFactory(repository: home),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -310,7 +329,7 @@ void main() {
   test(
     'uses authenticated topic contract and maps nullable local fields',
     () async {
-      final remote = CommunityRepository(sessionRepository: _Sessions());
+      final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
       await http.runWithClient(
         () async {
           expect(await remote.canCreateTopicCommunity(), isTrue);
@@ -408,7 +427,7 @@ class _Sessions implements SessionRepository {
   Future<void> clearSession() async {}
 }
 
-class _HomeDirectory extends CommunityRepository {
+class _HomeDirectory extends CommunityRepositoryImpl {
   _HomeDirectory({this.hasMembership = true, this.hasLocalCommunity = false})
     : super(sessionRepository: _Sessions());
 
@@ -472,7 +491,9 @@ class _HomeDirectory extends CommunityRepository {
   }
 
   @override
-  Future<List<CommunityEvent>> getEvents(int communityId) async => [];
+  Future<List<EventParticipation>> getEventParticipation({
+    int? communityId,
+  }) async => [];
 
   @override
   Future<CommunityGoal?> getGoal(int communityId) async => null;

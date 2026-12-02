@@ -1,7 +1,8 @@
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/api_exception.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +13,7 @@ void main() {
   test(
     'expired local session is preserved as an authentication error',
     () async {
-      final repository = CommunityRepository(
+      final repository = CommunityRepositoryImpl(
         sessionRepository: _Sessions(expired: true),
       );
       await expectLater(
@@ -41,7 +42,9 @@ void main() {
   test(
     'membership 401 is surfaced without waiting for the other request',
     () async {
-      final repository = CommunityRepository(sessionRepository: _Sessions());
+      final repository = CommunityRepositoryImpl(
+        sessionRepository: _Sessions(),
+      );
       final delayed = Completer<http.Response>();
       await http.runWithClient(
         () async {

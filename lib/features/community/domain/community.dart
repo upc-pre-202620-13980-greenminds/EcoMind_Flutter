@@ -32,6 +32,8 @@ class CommunityEvent {
     required this.location,
     required this.availablePlaces,
     this.imageUrl,
+    this.date,
+    this.startTime,
   });
 
   final int id;
@@ -40,6 +42,8 @@ class CommunityEvent {
   final String location;
   final int availablePlaces;
   final String? imageUrl;
+  final String? date;
+  final String? startTime;
 }
 
 class CommunityGoal {

@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
 import 'package:ecomind_parents/core/app_database.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/domain/community_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/application/group_achievements/group_achievements_use_cases.dart';
 import 'package:ecomind_parents/features/users/domain/achievement_share.dart';
@@ -23,9 +23,6 @@ import 'rewards/reward_history_dependencies.dart';
 
 void registerGamificationDependencies(GetIt locator) {
   registerRewardHistoryDependencies(locator);
-  locator.registerLazySingleton<CommunityRepository>(
-    () => CommunityRepository(sessionRepository: locator<SessionRepository>()),
-  );
   locator.registerLazySingleton<GamificationProgressApi>(
     () => GamificationProgressApi(client: http.Client()),
   );
