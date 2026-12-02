@@ -1372,7 +1372,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los filtros de eventos aún no están disponibles.';
 
   @override
-  String get communitySystemAuthor => 'Comunidad';
+  String get communitySystemAuthor => 'EcoMind';
 
   @override
   String get communityMemberAuthor => 'Miembro de la comunidad';

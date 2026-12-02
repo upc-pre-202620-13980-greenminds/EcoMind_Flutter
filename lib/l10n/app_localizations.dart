@@ -2386,7 +2386,7 @@ abstract class AppLocalizations {
   /// No description provided for @communitySystemAuthor.
   ///
   /// In en, this message translates to:
-  /// **'Community'**
+  /// **'EcoMind'**
   String get communitySystemAuthor;
 
   /// No description provided for @communityMemberAuthor.

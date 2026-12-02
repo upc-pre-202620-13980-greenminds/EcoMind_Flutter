@@ -629,7 +629,7 @@
   "communityBackToList": "Back to communities",
   "communityViewTopics": "View topic communities",
   "communityFiltersPending": "Event filters are not available yet.",
-  "communitySystemAuthor": "Community",
+  "communitySystemAuthor": "EcoMind",
   "communityMemberAuthor": "Community member",
   "communityReactions": "{count} reactions",
   "@communityReactions": {"placeholders":{"count":{"type":"int"}}},

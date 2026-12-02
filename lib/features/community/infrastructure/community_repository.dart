@@ -210,17 +210,38 @@ class CommunityRepository implements CommunityDirectoryRepository {
       '/Posts',
       query: {'community_id': '$communityId'},
     );
-    return (data as List).map((item) {
-      final json = item as Map<String, dynamic>;
+    final items = (data as List).cast<Map<String, dynamic>>();
+    final authorIds = items
+        .map((json) => (json['author_id'] as num?)?.toInt())
+        .whereType<int>()
+        .toSet();
+    final authors = <int, String?>{};
+    await Future.wait(
+      authorIds.map((id) async {
+        try {
+          authors[id] = await getCommunityCreatorName(id);
+        } catch (_) {
+          authors[id] = null;
+        }
+      }),
+    );
+    final posts = items.map((json) {
       return CommunityPost(
         id: (json['id'] as num).toInt(),
         content: json['content'] as String? ?? '',
         likes: (json['likes'] as num?)?.toInt() ?? 0,
         authorId: (json['author_id'] as num?)?.toInt(),
+        authorName: authors[(json['author_id'] as num?)?.toInt()],
         imageUrl: json['image_url'] as String?,
         createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
       );
     }).toList();
+    posts.sort((a, b) {
+      final byDate = (b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .compareTo(a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0));
+      return byDate != 0 ? byDate : b.id.compareTo(a.id);
+    });
+    return posts;
   }
 
   Future<dynamic> _request(
