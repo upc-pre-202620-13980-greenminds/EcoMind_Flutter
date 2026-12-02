@@ -96,7 +96,7 @@
   "errorConnection": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
   "errorUnknown": "Ocurrió un problema. Inténtalo de nuevo.",
   "topBarGems": "{count} gemas",
-  "topBarEcopoints": "{count} ecopoints",
+  "topBarStreak": "Racha: {count} días",
   "profileTitle": "Tu perfil",
   "profileEdit": "Editar",
   "roleParent": "Madre o padre",

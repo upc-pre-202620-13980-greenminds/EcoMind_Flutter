@@ -120,8 +120,8 @@
       }
     }
   },
-  "topBarEcopoints": "{count} ecopoints",
-  "@topBarEcopoints": {
+  "topBarStreak": "Streak: {count} days",
+  "@topBarStreak": {
     "placeholders": {
       "count": {
         "type": "int"

@@ -326,8 +326,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String topBarEcopoints(int count) {
-    return '$count ecopoints';
+  String topBarStreak(int count) {
+    return 'Racha: $count días';
   }
 
   @override

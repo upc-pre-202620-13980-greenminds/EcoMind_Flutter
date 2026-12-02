@@ -675,11 +675,11 @@ abstract class AppLocalizations {
   /// **'{count} gems'**
   String topBarGems(int count);
 
-  /// No description provided for @topBarEcopoints.
+  /// No description provided for @topBarStreak.
   ///
   /// In en, this message translates to:
-  /// **'{count} ecopoints'**
-  String topBarEcopoints(int count);
+  /// **'Streak: {count} days'**
+  String topBarStreak(int count);
 
   /// No description provided for @profileTitle.
   ///
