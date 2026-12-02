@@ -24,6 +24,8 @@ Future<T> guardQuestsRequest<T>(
       404 => QuestError.notFound,
       409 => QuestError.conflict,
       422 => QuestError.invalidState,
+      400 || 410 => QuestError.invalidState,
+      >= 500 => QuestError.connection,
       _ => QuestError.unknown,
     });
   } on TimeoutException {

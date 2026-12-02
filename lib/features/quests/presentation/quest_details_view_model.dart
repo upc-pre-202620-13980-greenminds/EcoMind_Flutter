@@ -56,6 +56,7 @@ class QuestDetailsViewModel extends ChangeNotifier {
   ({int activityId, bool checked})? _pendingCheck;
   final _drafts = <int, String>{};
   Timer? _autosave;
+  Timer? _syncRefresh;
   bool get isActive => !_disposed;
   QuestDetailsState get state => QuestDetailsState(
     stage: _stage,
@@ -107,6 +108,8 @@ class QuestDetailsViewModel extends ChangeNotifier {
   bool get hasIncompleteAnswers =>
       _canWrite && _written.any((a) => !_validAnswer(a));
   bool get canFinish =>
+      _details?.assignment?.syncStatus != 'PENDING' &&
+      _details?.assignment?.syncStatus != 'REJECTED' &&
       (quest.type == 'FAMILY' ||
           _details?.assignment?.status == 'READY_TO_COMPLETE') &&
       (_details?.assignment?.progress ?? 0) >= 100 &&
@@ -140,6 +143,7 @@ class QuestDetailsViewModel extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _autosave?.cancel();
+    _syncRefresh?.cancel();
     super.dispose();
   }
 
@@ -172,7 +176,11 @@ class QuestDetailsViewModel extends ChangeNotifier {
     );
     if (isActive) {
       _update(() {
+        final wasPending = _details?.assignment?.syncStatus == 'PENDING';
         _details = details;
+        if (wasPending && details.assignment?.syncStatus == 'CONFIRMED') {
+          _stage = QuestStage.finished;
+        }
         if (quest.type == 'COLLABORATIVE' &&
             details.assignment?.isPending != true) {
           _assignmentId = null;
@@ -203,6 +211,11 @@ class QuestDetailsViewModel extends ChangeNotifier {
       if (isActive) {
         _update(() => _busy = false);
         _scheduleAutosave();
+        _syncRefresh?.cancel();
+        if (_details?.assignment?.syncStatus == 'PENDING' ||
+            _details?.assignment?.syncStatus == 'EDITED') {
+          _syncRefresh = Timer(const Duration(seconds: 5), () => refresh());
+        }
       }
     }
   }
@@ -231,6 +244,8 @@ class QuestDetailsViewModel extends ChangeNotifier {
 
   bool get _canWrite =>
       _stage == QuestStage.activities &&
+      _details?.assignment?.syncStatus != 'PENDING' &&
+      _details?.assignment?.syncStatus != 'REJECTED' &&
       _details?.assignment?.isPending == true &&
       _details?.assignment?.collaborativeSessionId == null &&
       (quest.type == 'ACTIVITIES' || quest.type == 'DAILY_QUEST');
@@ -313,6 +328,15 @@ class QuestDetailsViewModel extends ChangeNotifier {
 
   Future<void> _finish(QuestAssignment assignment) => _run(() async {
     await completeQuest.execute(assignment.id);
+    // A locally queued completion is still awaiting server confirmation.
+    if (_details?.assignment?.syncStatus != null) {
+      _assignmentId = assignment.id;
+      await _load();
+      if (_details?.assignment?.syncStatus == 'PENDING' ||
+          _details?.assignment?.syncStatus == 'REJECTED') {
+        return;
+      }
+    }
     if (isActive) _update(() => _stage = QuestStage.finished);
   });
 
@@ -321,6 +345,7 @@ class QuestDetailsViewModel extends ChangeNotifier {
     if (isActive &&
         _stage == QuestStage.activities &&
         _details?.assignment?.status == 'COMPLETED' &&
+        _details?.assignment?.syncStatus != 'PENDING' &&
         _details?.assignment?.id == _assignmentId) {
       _update(() => _stage = QuestStage.finished);
     }

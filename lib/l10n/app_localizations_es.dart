@@ -1362,9 +1362,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String minigameConfirmedReward(int count) {
     return '+$count ecopuntos';
   }
+
+  @override
+  String get questsOfflineRejected =>
+      'El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.';
+
+  @override
+  String get questsOfflinePending =>
+      'Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
 class AppLocalizationsEs419 extends AppLocalizationsEs {
   AppLocalizationsEs419() : super('es_419');
+
+  @override
+  String get questsOfflineRejected =>
+      'El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.';
+
+  @override
+  String get questsOfflinePending =>
+      'Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión.';
 }

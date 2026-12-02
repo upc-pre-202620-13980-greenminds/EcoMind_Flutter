@@ -168,7 +168,10 @@ void main() {
         (404, QuestError.notFound),
         (409, QuestError.conflict),
         (422, QuestError.invalidState),
-        (500, QuestError.unknown),
+        (400, QuestError.invalidState),
+        (410, QuestError.invalidState),
+        (500, QuestError.connection),
+        (503, QuestError.connection),
       ]) {
         await http.runWithClient(
           () => expectLater(

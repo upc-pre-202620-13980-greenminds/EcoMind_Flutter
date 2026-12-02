@@ -620,5 +620,8 @@
   "minigameCancelError": "Couldn’t cancel the round.",
   "minigameSessionExpired": "Your session expired. Sign in again.",
   "minigameConfirmedReward": "+{count} ecoPoints",
-  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}}
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}},
+  "questsOfflineRejected": "The server could not accept these changes. Your saved answers remain on this device.",
+  "questsOfflinePending": "Completion pending sync. Rewards will be available after server confirmation.",
+  "questsOfflineEdited": "Changes saved on this device. They will sync when a connection is available."
 }
