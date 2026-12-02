@@ -20,6 +20,7 @@ class _NotificationPreferencesPageState
   void initState() {
     super.initState();
     widget.viewModel.loadPreferences();
+    widget.viewModel.requestPermission();
   }
 
   @override

@@ -13,9 +13,28 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 // Frame 65; the empty and error states take the look of frames 66 and 67
-class NotificationsPage extends StatelessWidget {
+class NotificationsPage extends StatefulWidget {
   final NotificationsViewModel viewModel;
   const new({super.key, required this.viewModel});
+
+  @override
+  State<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends State<NotificationsPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Asks for the alerts of the phone, and what is listed here is not shown as an alert
+    widget.viewModel.openInbox();
+  }
+
+  @override
+  void dispose() {
+    // The view model is shared with the bell, so it is not disposed here
+    widget.viewModel.closeInbox();
+    super.dispose();
+  }
 
   Future<void> openPreferences(BuildContext context) async {
     await Navigator.push(
@@ -27,12 +46,13 @@ class NotificationsPage extends StatelessWidget {
       ),
     );
     // The categories may have changed, so the inbox is filtered again
-    viewModel.reload();
+    widget.viewModel.reload();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final viewModel = widget.viewModel;
 
     return SecondaryScaffold(
       title: l10n.notificationsTitle,

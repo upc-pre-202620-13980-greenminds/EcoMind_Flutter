@@ -1,6 +1,9 @@
 import 'package:ecomind_parents/features/users/application/get_visible_notifications_use_case.dart';
 import 'package:ecomind_parents/features/users/application/mark_all_notifications_read_use_case.dart';
 import 'package:ecomind_parents/features/users/application/mark_notification_read_use_case.dart';
+import 'package:ecomind_parents/features/users/application/mark_notifications_shown_use_case.dart';
+import 'package:ecomind_parents/features/users/application/request_notification_permission_use_case.dart';
+import 'package:ecomind_parents/features/users/application/show_new_notifications_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/app_notification.dart';
 import 'package:ecomind_parents/features/users/domain/users_exception.dart';
 import 'package:ecomind_parents/features/users/presentation/notifications/notification_tab.dart';
@@ -12,12 +15,21 @@ class NotificationsViewModel extends ChangeNotifier {
   final GetVisibleNotificationsUseCase getVisibleNotifications;
   final MarkNotificationReadUseCase markNotificationRead;
   final MarkAllNotificationsReadUseCase markAllNotificationsRead;
+  final ShowNewNotificationsUseCase showNewNotifications;
+  final MarkNotificationsShownUseCase markNotificationsShown;
+  final RequestNotificationPermissionUseCase requestNotificationPermission;
 
   new({
     required this.getVisibleNotifications,
     required this.markNotificationRead,
     required this.markAllNotificationsRead,
+    required this.showNewNotifications,
+    required this.markNotificationsShown,
+    required this.requestNotificationPermission,
   });
+
+  // True while the inbox is on screen: then nothing is shown as an alert
+  bool _isInboxOpen = false;
 
   NotificationsState _state = NotificationsState();
   NotificationsState get state => _state;
@@ -58,10 +70,21 @@ class NotificationsViewModel extends ChangeNotifier {
     await _fetch();
   }
 
+  void openInbox() {
+    _isInboxOpen = true;
+    _updateAlerts(_state.notifications);
+    _requestPermission();
+  }
+
+  void closeInbox() {
+    _isInboxOpen = false;
+  }
+
   Future<void> _fetch() async {
     try {
       final notifications = await getVisibleNotifications.execute(_languageTag);
       _state = _state.copyWith(notifications: notifications, isLoading: false);
+      _updateAlerts(notifications);
     } on UsersException catch (e) {
       _state = _state.copyWith(isLoading: false, errorMessage: e.error);
     } catch (e) {
@@ -71,6 +94,29 @@ class NotificationsViewModel extends ChangeNotifier {
       );
     }
     notifyListeners();
+  }
+
+  // As in the student app: new notifications become alerts of the phone,
+  // except the ones the parent is already seeing in the inbox. An alert that
+  // fails never changes the bell or the inbox.
+  Future<void> _updateAlerts(List<AppNotification> notifications) async {
+    try {
+      if (_isInboxOpen) {
+        await markNotificationsShown.execute(notifications);
+      } else {
+        await showNewNotifications.execute(notifications, _languageTag);
+      }
+    } catch (e) {
+      // The alerts are optional
+    }
+  }
+
+  Future<void> _requestPermission() async {
+    try {
+      await requestNotificationPermission.execute();
+    } catch (e) {
+      // Without the permission the application works the same, without alerts
+    }
   }
 
   Future<void> markAsRead(AppNotification notification) async {

@@ -2269,4 +2269,133 @@ class AppLocalizationsEn extends AppLocalizations {
   String profileShareCode(String code) {
     return 'Add me as a friend with my invitation code $code.';
   }
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsNotificationPreferences => 'Notification preferences';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsHelp => 'Help';
+
+  @override
+  String get settingsLanguageDescription => 'Choose the language of the app.';
+
+  @override
+  String get settingsThemeDescription => 'Choose how EcoMind looks.';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSpanish => 'Español (Latinoamérica)';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeSystem => 'System default';
+
+  @override
+  String get settingsSaveFailed => 'Couldn’t save your preference. Try again.';
+
+  @override
+  String get settingsSigningOut => 'Signing out…';
+
+  @override
+  String get settingsSignOutFailed =>
+      'Your session could not be removed from this device. Please try again.';
+
+  @override
+  String get settingsHelpSupport => 'Help & support';
+
+  @override
+  String get helpSupportTitle => 'Help & support';
+
+  @override
+  String get helpSupportQuestion => 'How can we help you?';
+
+  @override
+  String get faqTitle => 'Frequently asked questions';
+
+  @override
+  String get faqSubtitle => 'Answers organized by category';
+
+  @override
+  String get faqEmpty => 'No frequently asked questions available';
+
+  @override
+  String get faqBackToQuestions => 'Back to the questions';
+
+  @override
+  String get faqCategoryGettingStarted => 'Getting started';
+
+  @override
+  String get faqCategoryEcopointsRanking => 'EcoPoints and ranking';
+
+  @override
+  String get faqCategoryGemsStore => 'Gems and store';
+
+  @override
+  String get faqCategoryFamilyCommunity => 'Family and community';
+
+  @override
+  String get faqWhatIsEcoMindQuestion => 'What is EcoMind?';
+
+  @override
+  String get faqWhatIsEcoMindAnswer =>
+      'EcoMind turns sustainable habits into quests, learning and rewards to help you take care of the planet.';
+
+  @override
+  String get faqCompleteQuestQuestion => 'How do I complete a quest?';
+
+  @override
+  String get faqCompleteQuestAnswer =>
+      'Go to Quests, select an activity, read its instructions and complete each goal. When you finish, confirm the quest to receive your EcoPoints.';
+
+  @override
+  String get faqEarnEcopointsQuestion => 'How do I earn EcoPoints?';
+
+  @override
+  String get faqEarnEcopointsAnswer =>
+      'You earn EcoPoints by completing quests, learning activities and minigames. Try different activities to keep increasing your score.';
+
+  @override
+  String get faqRankingQuestion => 'Who appears in the ranking?';
+
+  @override
+  String get faqRankingAnswer =>
+      'The ranking shows participants by the chosen scope and period: local, global, friends or families; daily, weekly, monthly or all time.';
+
+  @override
+  String get faqGetGemsQuestion => 'How do I get gems?';
+
+  @override
+  String get faqGetGemsAnswer =>
+      'You can get gems through rewards and the packs available in the store. They are used to buy avatars, cosmetics and boosters.';
+
+  @override
+  String get faqCommunityEventQuestion =>
+      'How do I take part in a community event?';
+
+  @override
+  String get faqCommunityEventAnswer =>
+      'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.';
+
+  @override
+  String get notificationsChannelName => 'EcoMind notifications';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Quests, materials, achievements and community activity.';
 }

@@ -12,7 +12,9 @@ class AppDatabase {
     return openDatabase(
       path,
       // Version 5 stores in-flight achievement shares alongside offline quests.
-      version: 5,
+      // Version 6 adds the language and the theme chosen in Settings.
+      // Version 7 keeps the last notification shown as an alert of the phone.
+      version: 7,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -37,6 +39,8 @@ class AppDatabase {
         await _createLearningTables(db);
         await _createQuestTables(db);
         await _createAchievementShareTable(db);
+        await _createAppPreferencesTable(db);
+        await _createShownNotificationTable(db);
       },
       // A phone that already had version 1 keeps its session and preferences
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -59,6 +63,12 @@ class AppDatabase {
           await _createQuestTables(db);
           await _createAchievementShareTable(db);
         }
+        if (oldVersion < 6) {
+          await _createAppPreferencesTable(db);
+        }
+        if (oldVersion < 7) {
+          await _createShownNotificationTable(db);
+        }
       },
     );
   }
@@ -70,6 +80,25 @@ class AppDatabase {
       'create table personal_commitment ('
       'id integer primary key, '
       'text text not null)',
+    );
+  }
+
+  // Null language follows the phone; the theme starts as "system"
+  Future<void> _createAppPreferencesTable(Database db) async {
+    await db.execute(
+      'create table if not exists app_preferences ('
+      'id integer primary key, '
+      'language text, '
+      "theme text not null default 'system')",
+    );
+  }
+
+  // One row per account with the id of the last notification shown as an alert
+  Future<void> _createShownNotificationTable(Database db) async {
+    await db.execute(
+      'create table if not exists shown_notification ('
+      'account_id integer primary key, '
+      'last_shown_id integer not null)',
     );
   }
 

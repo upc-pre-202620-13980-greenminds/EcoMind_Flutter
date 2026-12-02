@@ -1,6 +1,10 @@
 import 'package:ecomind_parents/core/service_locator.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
 import 'package:ecomind_parents/core/widgets/eco_top_bar.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/settings_page.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/settings_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/notification_preferences/notification_preferences_page.dart';
+import 'package:ecomind_parents/features/users/presentation/notification_preferences/notification_preferences_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/notifications/notifications_page.dart';
 import 'package:ecomind_parents/features/users/presentation/notifications/notifications_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
@@ -25,11 +29,37 @@ class MainTopBar extends StatelessWidget {
     );
   }
 
-  void openComingSoon(BuildContext context) {
+  void openSettings(
+    BuildContext context,
+    NotificationsViewModel notificationsViewModel,
+  ) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const ComingSoonPage()),
+      MaterialPageRoute(
+        builder: (context) => SettingsPage(
+          viewModel: getIt<SettingsViewModel>(),
+          preferences: getIt<AppPreferencesViewModel>(),
+          onOpenNotificationPreferences: (context) =>
+              openNotificationPreferences(context, notificationsViewModel),
+        ),
+      ),
     );
+  }
+
+  Future<void> openNotificationPreferences(
+    BuildContext context,
+    NotificationsViewModel notificationsViewModel,
+  ) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => NotificationPreferencesPage(
+          viewModel: getIt<NotificationPreferencesViewModel>(),
+        ),
+      ),
+    );
+    // The categories may have changed, so the bell counts again
+    notificationsViewModel.reload();
   }
 
   @override
@@ -49,8 +79,7 @@ class MainTopBar extends StatelessWidget {
           onNotificationsTap: isInsideInbox
               ? null
               : () => openNotifications(context, notificationsViewModel),
-          // Settings belongs to another member
-          onSettingsTap: () => openComingSoon(context),
+          onSettingsTap: () => openSettings(context, notificationsViewModel),
         );
       },
     );
