@@ -1000,6 +1000,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get questsFilterOver60 => 'More than 60 min';
 
   @override
+  String get communityFormTitle => 'New Community';
+
+  @override
+  String get communityFormName => 'Community name';
+
+  @override
+  String get communityFormDescription => 'Description';
+
+  @override
+  String get communityFormTopic => 'Topic';
+
+  @override
+  String get communityFormLimit => 'Limit';
+
+  @override
+  String get communityFormIcon => 'Icon';
+
+  @override
+  String get communityFormIconHint => 'Optional. JPG or PNG, up to 5 MiB.';
+
+  @override
+  String get communityFormChooseIcon => 'Choose icon';
+
+  @override
+  String get communityFormRemoveIcon => 'Remove icon';
+
+  @override
+  String get communityFormImageError => 'The image could not be displayed.';
+
+  @override
+  String get communityFormParentOnly =>
+      'Only users with the parent role can create communities.';
+
+  @override
+  String get communityFormSaving => 'Creating…';
+
+  @override
+  String get communityFormCancel => 'Cancel';
+
+  @override
   String get communityLocal => 'Local Community';
 
   @override

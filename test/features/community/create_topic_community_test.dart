@@ -89,14 +89,20 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Crear comunidad'));
     await tester.pumpAndSettle();
+    expect(find.text('Nueva comunidad'), findsOneWidget);
+    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Cancelar'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Cancelar'));
+    await tester.pumpAndSettle();
+    expect(home.creations, 0);
+    expect(find.text('Nueva comunidad'), findsNothing);
+    await tester.tap(find.text('Crear comunidad'));
+    await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'Agua');
     await tester.enterText(fields.at(2), 'Ahorro');
     await tester.enterText(fields.at(3), '10');
-    await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'Crear comunidad'),
-    );
-    await tester.tap(find.widgetWithText(FilledButton, 'Crear comunidad'));
+    await tester.ensureVisible(find.widgetWithText(FilledButton, '+ Crear'));
+    await tester.tap(find.widgetWithText(FilledButton, '+ Crear'));
     await tester.pumpAndSettle();
     expect(find.text('Agua'), findsNWidgets(2));
     expect(

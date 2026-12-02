@@ -27,6 +27,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   bool _more = false;
   bool _membersOnly = true;
   Community? _selected;
+  bool _isCreating = false;
+  CreateCommunityViewModel? _createViewModel;
   late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
 
   late Future<CommunityDirectory> _directory = _loadInitialDirectory();
@@ -55,6 +57,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   @override
   void dispose() {
     _search.dispose();
+    _createViewModel?.dispose();
     super.dispose();
   }
 
@@ -85,8 +88,10 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     _reload();
   }
 
-  Future<void> _createCommunity() async {
-    final viewModel = CreateCommunityViewModel(
+  void _createCommunity() {
+    if (_isCreating) return;
+    _createViewModel?.dispose();
+    _createViewModel = CreateCommunityViewModel(
       checkPermission: CanCreateTopicCommunityUseCase(
         repository: widget.repository,
       ),
@@ -95,15 +100,18 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
       ),
       uploadIcon: UploadCommunityIconUseCase(repository: widget.repository),
     );
-    final community = await Navigator.push<Community>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => CreateCommunityPage(viewModel: viewModel),
-      ),
-    );
-    viewModel.dispose();
-    if (!mounted || community == null) return;
+    setState(() => _isCreating = true);
+  }
+
+  void _closeCreation({bool local = false}) {
+    if (_createViewModel?.state.isSubmitting == true) return;
+    setState(() => _isCreating = false);
+    if (local) _showDirectory(false);
+  }
+
+  void _onCommunityCreated(Community community) {
     setState(() {
+      _isCreating = false;
       _more = true;
       _membersOnly = true;
       _query = '';
@@ -228,11 +236,23 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     final selected = _selected;
 
     return PopScope(
-      canPop: selected == null,
+      canPop: selected == null && !_isCreating,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _selected != null) _backToDirectory();
+        if (didPop) return;
+        if (_isCreating) {
+          _closeCreation();
+        } else if (_selected != null) {
+          _backToDirectory();
+        }
       },
-      child: selected != null
+      child: _isCreating
+          ? CreateCommunityPage(
+              viewModel: _createViewModel!,
+              onCancel: _closeCreation,
+              onLocal: () => _closeCreation(local: true),
+              onCreated: _onCommunityCreated,
+            )
+          : selected != null
           ? LocalCommunityPage(
               key: ValueKey(selected.id),
               community: selected,

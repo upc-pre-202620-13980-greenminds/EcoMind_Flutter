@@ -1813,6 +1813,84 @@ abstract class AppLocalizations {
   /// **'More than 60 min'**
   String get questsFilterOver60;
 
+  /// No description provided for @communityFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Community'**
+  String get communityFormTitle;
+
+  /// No description provided for @communityFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Community name'**
+  String get communityFormName;
+
+  /// No description provided for @communityFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get communityFormDescription;
+
+  /// No description provided for @communityFormTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get communityFormTopic;
+
+  /// No description provided for @communityFormLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get communityFormLimit;
+
+  /// No description provided for @communityFormIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get communityFormIcon;
+
+  /// No description provided for @communityFormIconHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. JPG or PNG, up to 5 MiB.'**
+  String get communityFormIconHint;
+
+  /// No description provided for @communityFormChooseIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose icon'**
+  String get communityFormChooseIcon;
+
+  /// No description provided for @communityFormRemoveIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove icon'**
+  String get communityFormRemoveIcon;
+
+  /// No description provided for @communityFormImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be displayed.'**
+  String get communityFormImageError;
+
+  /// No description provided for @communityFormParentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only users with the parent role can create communities.'**
+  String get communityFormParentOnly;
+
+  /// No description provided for @communityFormSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get communityFormSaving;
+
+  /// No description provided for @communityFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get communityFormCancel;
+
   /// No description provided for @communityLocal.
   ///
   /// In en, this message translates to:
