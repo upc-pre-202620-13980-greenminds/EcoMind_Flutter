@@ -2391,4 +2391,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get faqCommunityEventAnswer =>
       'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.';
+
+  @override
+  String get notificationsChannelName => 'EcoMind notifications';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Quests, materials, achievements and community activity.';
 }

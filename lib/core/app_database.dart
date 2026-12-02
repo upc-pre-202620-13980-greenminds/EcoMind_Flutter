@@ -13,7 +13,8 @@ class AppDatabase {
       path,
       // Version 5 stores in-flight achievement shares alongside offline quests.
       // Version 6 adds the language and the theme chosen in Settings.
-      version: 6,
+      // Version 7 keeps the last notification shown as an alert of the phone.
+      version: 7,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -39,6 +40,7 @@ class AppDatabase {
         await _createQuestTables(db);
         await _createAchievementShareTable(db);
         await _createAppPreferencesTable(db);
+        await _createShownNotificationTable(db);
       },
       // A phone that already had version 1 keeps its session and preferences
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -64,6 +66,9 @@ class AppDatabase {
         if (oldVersion < 6) {
           await _createAppPreferencesTable(db);
         }
+        if (oldVersion < 7) {
+          await _createShownNotificationTable(db);
+        }
       },
     );
   }
@@ -85,6 +90,15 @@ class AppDatabase {
       'id integer primary key, '
       'language text, '
       "theme text not null default 'system')",
+    );
+  }
+
+  // One row per account with the id of the last notification shown as an alert
+  Future<void> _createShownNotificationTable(Database db) async {
+    await db.execute(
+      'create table if not exists shown_notification ('
+      'account_id integer primary key, '
+      'last_shown_id integer not null)',
     );
   }
 

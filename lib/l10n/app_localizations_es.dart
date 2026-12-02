@@ -2417,6 +2417,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get faqCommunityEventAnswer =>
       'Abre Comunidad, entra en Eventos, selecciona uno disponible y presiona Unirme. Allí podrás revisar sus detalles y participantes.';
+
+  @override
+  String get notificationsChannelName => 'Notificaciones de EcoMind';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Retos, materiales, logros y actividad de la comunidad.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

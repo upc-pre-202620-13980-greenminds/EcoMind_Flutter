@@ -117,6 +117,15 @@ import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_dao.
 import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_repository_impl.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/settings_view_model.dart';
+import 'package:ecomind_parents/features/users/application/mark_notifications_shown_use_case.dart';
+import 'package:ecomind_parents/features/users/application/request_notification_permission_use_case.dart';
+import 'package:ecomind_parents/features/users/application/show_new_notifications_use_case.dart';
+import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
+import 'package:ecomind_parents/features/users/domain/shown_notification_repository.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/local_push_notifier.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/shown_notification_dao.dart';
+import 'package:ecomind_parents/features/users/infrastructure/shown_notification_repository_impl.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -516,6 +525,40 @@ void setupDependencies() {
     ),
   );
 
+  // Alerts of the phone (flutter_local_notifications)
+  getIt.registerLazySingleton<PushNotifier>(
+    () => LocalPushNotifier(plugin: FlutterLocalNotificationsPlugin()),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationDao>(
+    () => ShownNotificationDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationRepository>(
+    () => ShownNotificationRepositoryImpl(dao: getIt<ShownNotificationDao>()),
+  );
+
+  getIt.registerLazySingleton<ShowNewNotificationsUseCase>(
+    () => ShowNewNotificationsUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<MarkNotificationsShownUseCase>(
+    () => MarkNotificationsShownUseCase(
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<RequestNotificationPermissionUseCase>(
+    () => RequestNotificationPermissionUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+    ),
+  );
+
   getIt.registerLazySingleton<GetVisibleNotificationsUseCase>(
     () => GetVisibleNotificationsUseCase(
       notificationRepository: getIt<NotificationRepository>(),
@@ -554,6 +597,10 @@ void setupDependencies() {
       getVisibleNotifications: getIt<GetVisibleNotificationsUseCase>(),
       markNotificationRead: getIt<MarkNotificationReadUseCase>(),
       markAllNotificationsRead: getIt<MarkAllNotificationsReadUseCase>(),
+      showNewNotifications: getIt<ShowNewNotificationsUseCase>(),
+      markNotificationsShown: getIt<MarkNotificationsShownUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
     ),
   );
 
@@ -562,6 +609,8 @@ void setupDependencies() {
       getPreferences: getIt<GetNotificationPreferencesUseCase>(),
       updatePreferences: getIt<UpdateNotificationPreferencesUseCase>(),
       getCurrentProfile: getIt<GetCurrentProfileUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
     ),
   );
 

@@ -4182,6 +4182,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.'**
   String get faqCommunityEventAnswer;
+
+  /// No description provided for @notificationsChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoMind notifications'**
+  String get notificationsChannelName;
+
+  /// No description provided for @notificationsChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests, materials, achievements and community activity.'**
+  String get notificationsChannelDescription;
 }
 
 class _AppLocalizationsDelegate

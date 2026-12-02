@@ -736,5 +736,7 @@
   "faqGetGemsQuestion": "¿Cómo consigo gemas?",
   "faqGetGemsAnswer": "Puedes obtener gemas mediante recompensas y paquetes disponibles en la tienda. Sirven para adquirir avatares, cosméticos y potenciadores.",
   "faqCommunityEventQuestion": "¿Cómo participo en un evento comunitario?",
-  "faqCommunityEventAnswer": "Abre Comunidad, entra en Eventos, selecciona uno disponible y presiona Unirme. Allí podrás revisar sus detalles y participantes."
+  "faqCommunityEventAnswer": "Abre Comunidad, entra en Eventos, selecciona uno disponible y presiona Unirme. Allí podrás revisar sus detalles y participantes.",
+  "notificationsChannelName": "Notificaciones de EcoMind",
+  "notificationsChannelDescription": "Retos, materiales, logros y actividad de la comunidad."
 }
