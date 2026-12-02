@@ -17,6 +17,7 @@ extension UserProfileDtoMapper on UserProfileDto {
       ecopoints: ecopoints,
       gemBalance: gemBalance,
       avatarImageReference: avatarImageReference,
+      invitationCode: invitationCode,
     );
   }
 }

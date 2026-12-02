@@ -858,5 +858,230 @@
       }
     }
   },
-  "gamificationWeeklyBonusPending": "Awaiting streak update"
+  "gamificationWeeklyBonusPending": "Awaiting streak update",
+  "friendsCount": "{count, plural, =1{1 friend} other{{count} friends}}",
+  "@friendsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsEmptyTitle": "No friends yet",
+  "friendsEmptyMessage": "Find a friend or send an invitation.",
+  "findFriendsTitle": "Find friends",
+  "findFriendsSearchLabel": "Search by name",
+  "findFriendsSearchHint": "Enter a name",
+  "findFriendsFriends": "Friends",
+  "findFriendsSent": "Sent",
+  "findFriendsReply": "Reply",
+  "findFriendsAdd": "Add",
+  "findFriendsReplyDescription": "Reply to the request of {name}",
+  "@findFriendsReplyDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsAddDescription": "Send a friend request to {name}",
+  "@findFriendsAddDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsEmptyTitle": "No users found",
+  "findFriendsEmptyMessage": "Try another name.",
+  "friendRequestsTitle": "Friend requests",
+  "friendRequestsRowDescription": "Friend requests, {count} pending",
+  "@friendRequestsRowDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceived": "Received · {count}",
+  "@friendRequestsReceived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsSent": "Sent · {count}",
+  "@friendRequestsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceivedEmpty": "No new requests.",
+  "friendRequestsSentEmpty": "No pending invitations.",
+  "friendRequestsAccept": "Accept",
+  "friendRequestsDecline": "Decline",
+  "friendRequestsAcceptDescription": "Accept the request of {name}",
+  "@friendRequestsAcceptDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsDeclineDescription": "Decline the request of {name}",
+  "@friendRequestsDeclineDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsStatusPending": "Pending",
+  "friendRequestsStatusDeclined": "Declined",
+  "friendRequestsDeclinedNotice": "This request was declined.",
+  "friendRequestsRetryNotice": "A new invitation is available after 7 days.",
+  "friendErrorAlreadyExists": "There is already a friend request between you and this user.",
+  "friendErrorAlreadyAnswered": "This request was already answered.",
+  "friendErrorFailed": "Couldn’t complete the request. Try again.",
+  "friendErrorUnansweredRecently": "Your last request was not answered. You can send a new one 7 days after it expired.",
+  "friendErrorExpired": "This request expired because it was not answered within 48 hours.",
+  "friendErrorCodeInvalid": "The code has 8 letters or numbers, without 0, O, 1 and I.",
+  "friendErrorCodeNotFound": "Nobody has this invitation code.",
+  "friendErrorOwnCode": "This is your own invitation code.",
+  "friendErrorForbidden": "Only the two friends can remove this friendship.",
+  "friendErrorWaitingPeriod": "This request cannot be removed until its 7-day waiting period ends.",
+  "friendProfileTitle": "Profile",
+  "friendProfileYouAreFriends": "You are friends",
+  "friendProfileRemove": "Remove friend",
+  "friendProfileRemoveTitle": "Remove {name}?",
+  "@friendProfileRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveDescription": "Remove {name} from your friends",
+  "@friendProfileRemoveDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveMessage": "You will no longer appear in each other’s friends list.",
+  "friendProfileRemoveFailed": "Couldn’t remove your friend. Try again.",
+  "friendProfileRemoved": "{name} is no longer your friend.",
+  "@friendProfileRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFriendsTitle": "Invite friends",
+  "inviteFriendsSubtitle": "Choose how to invite a friend.",
+  "inviteFriendsContacts": "Choose contacts",
+  "inviteFriendsContactsHint": "Select a friend to invite",
+  "inviteFriendsCode": "Generate invitation code",
+  "inviteFriendsCodeHint": "Share a code with your friend",
+  "inviteCodeRedeemTitle": "Have a code? Enter it here",
+  "inviteCodeRedeemLabel": "Invitation code",
+  "inviteCodeRedeemHint": "Write the code of your friend",
+  "inviteCodeRedeemSend": "Send friend request",
+  "chooseContactsTitle": "Choose contacts",
+  "chooseContactsSearchLabel": "Search",
+  "chooseContactsSearchHint": "Write search",
+  "chooseContactsSelected": "Selected · {count}",
+  "@chooseContactsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseContactsSelectedContact": "Selected contact",
+  "chooseContactsContact": "Contact",
+  "chooseContactsSelect": "Select",
+  "chooseContactsSelectedAction": "Selected",
+  "chooseContactsSelectDescription": "Select {name}",
+  "@chooseContactsSelectDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseContactsUnselectDescription": "Remove {name} from the selection",
+  "@chooseContactsUnselectDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseContactsSend": "Send invitation",
+  "invitationCodeTitle": "Invitation code",
+  "invitationCodeSubtitle": "Share this invitation with your friend.",
+  "invitationCodeLabel": "Invitation code",
+  "invitationCodeCopy": "Copy invitation",
+  "invitationCodeCopied": "Invitation copied",
+  "invitationCodeShare": "Send to…",
+  "invitationCodeShareText": "Join me on EcoMind! My invitation code is {code}.",
+  "@invitationCodeShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationCodeDescription": "Your invitation code is {code}",
+  "@invitationCodeDescription": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationStatusSentTitle": "Invitation sent",
+  "invitationStatusTitle": "Invitation status",
+  "invitationStatusAwaiting": "Awaiting response",
+  "invitationStatusSentBox": "Invitation sent",
+  "invitationStatusWaiting": "Waiting for your friend to respond.",
+  "invitationStatusExpires": "An unanswered invitation expires in 48 hours.",
+  "invitationStatusNoResponseSubtitle": "No response after 48 hours",
+  "invitationStatusNoResponseTitle": "No response",
+  "invitationStatusNoResponseMessage": "You can send a new invitation\nafter the 7-day waiting period.",
+  "invitationStatusJoinedSubtitle": "Joined EcoMind",
+  "invitationStatusFriend": "Friend",
+  "invitationStatusJoined": "Your friend joined!",
+  "profileShareSubject": "My EcoMind profile",
+  "profileShareText": "{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}",
+  "@profileShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "ecopoints": {
+        "type": "int"
+      }
+    }
+  },
+  "profileShareCode": "Add me as a friend with my invitation code {code}.",
+  "@profileShareCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

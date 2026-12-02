@@ -3288,6 +3288,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Awaiting streak update'**
   String get gamificationWeeklyBonusPending;
+
+  /// No description provided for @friendsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend} other{{count} friends}}'**
+  String friendsCount(int count);
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a friend or send an invitation.'**
+  String get friendsEmptyMessage;
+
+  /// No description provided for @findFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends'**
+  String get findFriendsTitle;
+
+  /// No description provided for @findFriendsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get findFriendsSearchLabel;
+
+  /// No description provided for @findFriendsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get findFriendsSearchHint;
+
+  /// No description provided for @findFriendsFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get findFriendsFriends;
+
+  /// No description provided for @findFriendsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get findFriendsSent;
+
+  /// No description provided for @findFriendsReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get findFriendsReply;
+
+  /// No description provided for @findFriendsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get findFriendsAdd;
+
+  /// No description provided for @findFriendsReplyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to the request of {name}'**
+  String findFriendsReplyDescription(String name);
+
+  /// No description provided for @findFriendsAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a friend request to {name}'**
+  String findFriendsAddDescription(String name);
+
+  /// No description provided for @findFriendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get findFriendsEmptyTitle;
+
+  /// No description provided for @findFriendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name.'**
+  String get findFriendsEmptyMessage;
+
+  /// No description provided for @friendRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get friendRequestsTitle;
+
+  /// No description provided for @friendRequestsRowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests, {count} pending'**
+  String friendRequestsRowDescription(int count);
+
+  /// No description provided for @friendRequestsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received · {count}'**
+  String friendRequestsReceived(int count);
+
+  /// No description provided for @friendRequestsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent · {count}'**
+  String friendRequestsSent(int count);
+
+  /// No description provided for @friendRequestsReceivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests.'**
+  String get friendRequestsReceivedEmpty;
+
+  /// No description provided for @friendRequestsSentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending invitations.'**
+  String get friendRequestsSentEmpty;
+
+  /// No description provided for @friendRequestsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendRequestsAccept;
+
+  /// No description provided for @friendRequestsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendRequestsDecline;
+
+  /// No description provided for @friendRequestsAcceptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the request of {name}'**
+  String friendRequestsAcceptDescription(String name);
+
+  /// No description provided for @friendRequestsDeclineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request of {name}'**
+  String friendRequestsDeclineDescription(String name);
+
+  /// No description provided for @friendRequestsStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get friendRequestsStatusPending;
+
+  /// No description provided for @friendRequestsStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get friendRequestsStatusDeclined;
+
+  /// No description provided for @friendRequestsDeclinedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was declined.'**
+  String get friendRequestsDeclinedNotice;
+
+  /// No description provided for @friendRequestsRetryNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'A new invitation is available after 7 days.'**
+  String get friendRequestsRetryNotice;
+
+  /// No description provided for @friendErrorAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a friend request between you and this user.'**
+  String get friendErrorAlreadyExists;
+
+  /// No description provided for @friendErrorAlreadyAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered.'**
+  String get friendErrorAlreadyAnswered;
+
+  /// No description provided for @friendErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t complete the request. Try again.'**
+  String get friendErrorFailed;
+
+  /// No description provided for @friendErrorUnansweredRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last request was not answered. You can send a new one 7 days after it expired.'**
+  String get friendErrorUnansweredRecently;
+
+  /// No description provided for @friendErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request expired because it was not answered within 48 hours.'**
+  String get friendErrorExpired;
+
+  /// No description provided for @friendErrorCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has 8 letters or numbers, without 0, O, 1 and I.'**
+  String get friendErrorCodeInvalid;
+
+  /// No description provided for @friendErrorCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this invitation code.'**
+  String get friendErrorCodeNotFound;
+
+  /// No description provided for @friendErrorOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invitation code.'**
+  String get friendErrorOwnCode;
+
+  /// No description provided for @friendErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the two friends can remove this friendship.'**
+  String get friendErrorForbidden;
+
+  /// No description provided for @friendErrorWaitingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'This request cannot be removed until its 7-day waiting period ends.'**
+  String get friendErrorWaitingPeriod;
+
+  /// No description provided for @friendProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get friendProfileTitle;
+
+  /// No description provided for @friendProfileYouAreFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You are friends'**
+  String get friendProfileYouAreFriends;
+
+  /// No description provided for @friendProfileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendProfileRemove;
+
+  /// No description provided for @friendProfileRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String friendProfileRemoveTitle(String name);
+
+  /// No description provided for @friendProfileRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from your friends'**
+  String friendProfileRemoveDescription(String name);
+
+  /// No description provided for @friendProfileRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer appear in each other’s friends list.'**
+  String get friendProfileRemoveMessage;
+
+  /// No description provided for @friendProfileRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove your friend. Try again.'**
+  String get friendProfileRemoveFailed;
+
+  /// No description provided for @friendProfileRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer your friend.'**
+  String friendProfileRemoved(String name);
+
+  /// No description provided for @inviteFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get inviteFriendsTitle;
+
+  /// No description provided for @inviteFriendsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to invite a friend.'**
+  String get inviteFriendsSubtitle;
+
+  /// No description provided for @inviteFriendsContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose contacts'**
+  String get inviteFriendsContacts;
+
+  /// No description provided for @inviteFriendsContactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a friend to invite'**
+  String get inviteFriendsContactsHint;
+
+  /// No description provided for @inviteFriendsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate invitation code'**
+  String get inviteFriendsCode;
+
+  /// No description provided for @inviteFriendsCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a code with your friend'**
+  String get inviteFriendsCodeHint;
+
+  /// No description provided for @inviteCodeRedeemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code? Enter it here'**
+  String get inviteCodeRedeemTitle;
+
+  /// No description provided for @inviteCodeRedeemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get inviteCodeRedeemLabel;
+
+  /// No description provided for @inviteCodeRedeemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the code of your friend'**
+  String get inviteCodeRedeemHint;
+
+  /// No description provided for @inviteCodeRedeemSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send friend request'**
+  String get inviteCodeRedeemSend;
+
+  /// No description provided for @chooseContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose contacts'**
+  String get chooseContactsTitle;
+
+  /// No description provided for @chooseContactsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get chooseContactsSearchLabel;
+
+  /// No description provided for @chooseContactsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write search'**
+  String get chooseContactsSearchHint;
+
+  /// No description provided for @chooseContactsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected · {count}'**
+  String chooseContactsSelected(int count);
+
+  /// No description provided for @chooseContactsSelectedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected contact'**
+  String get chooseContactsSelectedContact;
+
+  /// No description provided for @chooseContactsContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get chooseContactsContact;
+
+  /// No description provided for @chooseContactsSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get chooseContactsSelect;
+
+  /// No description provided for @chooseContactsSelectedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get chooseContactsSelectedAction;
+
+  /// No description provided for @chooseContactsSelectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String chooseContactsSelectDescription(String name);
+
+  /// No description provided for @chooseContactsUnselectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the selection'**
+  String chooseContactsUnselectDescription(String name);
+
+  /// No description provided for @chooseContactsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get chooseContactsSend;
+
+  /// No description provided for @invitationCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get invitationCodeTitle;
+
+  /// No description provided for @invitationCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this invitation with your friend.'**
+  String get invitationCodeSubtitle;
+
+  /// No description provided for @invitationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get invitationCodeLabel;
+
+  /// No description provided for @invitationCodeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invitation'**
+  String get invitationCodeCopy;
+
+  /// No description provided for @invitationCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation copied'**
+  String get invitationCodeCopied;
+
+  /// No description provided for @invitationCodeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to…'**
+  String get invitationCodeShare;
+
+  /// No description provided for @invitationCodeShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on EcoMind! My invitation code is {code}.'**
+  String invitationCodeShareText(String code);
+
+  /// No description provided for @invitationCodeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invitation code is {code}'**
+  String invitationCodeDescription(String code);
+
+  /// No description provided for @invitationStatusSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get invitationStatusSentTitle;
+
+  /// No description provided for @invitationStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation status'**
+  String get invitationStatusTitle;
+
+  /// No description provided for @invitationStatusAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting response'**
+  String get invitationStatusAwaiting;
+
+  /// No description provided for @invitationStatusSentBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get invitationStatusSentBox;
+
+  /// No description provided for @invitationStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your friend to respond.'**
+  String get invitationStatusWaiting;
+
+  /// No description provided for @invitationStatusExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'An unanswered invitation expires in 48 hours.'**
+  String get invitationStatusExpires;
+
+  /// No description provided for @invitationStatusNoResponseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No response after 48 hours'**
+  String get invitationStatusNoResponseSubtitle;
+
+  /// No description provided for @invitationStatusNoResponseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get invitationStatusNoResponseTitle;
+
+  /// No description provided for @invitationStatusNoResponseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send a new invitation\nafter the 7-day waiting period.'**
+  String get invitationStatusNoResponseMessage;
+
+  /// No description provided for @invitationStatusJoinedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined EcoMind'**
+  String get invitationStatusJoinedSubtitle;
+
+  /// No description provided for @invitationStatusFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get invitationStatusFriend;
+
+  /// No description provided for @invitationStatusJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend joined!'**
+  String get invitationStatusJoined;
+
+  /// No description provided for @profileShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My EcoMind profile'**
+  String get profileShareSubject;
+
+  /// No description provided for @profileShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}'**
+  String profileShareText(String name, String role, int streak, int ecopoints);
+
+  /// No description provided for @profileShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend with my invitation code {code}.'**
+  String profileShareCode(String code);
 }
 
 class _AppLocalizationsDelegate

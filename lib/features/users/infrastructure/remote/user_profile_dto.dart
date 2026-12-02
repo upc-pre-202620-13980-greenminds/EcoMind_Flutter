@@ -8,6 +8,8 @@ class UserProfileDto {
   final int gemBalance;
   // Image of the avatar equipped in Store; null when the user has none
   final String? avatarImageReference;
+  // Only sent when the profile is the one of the signed-in user
+  final String? invitationCode;
 
   const new({
     required this.id,
@@ -18,6 +20,7 @@ class UserProfileDto {
     required this.ecopoints,
     required this.gemBalance,
     this.avatarImageReference,
+    this.invitationCode,
   });
 
   factory UserProfileDto.fromJson(Map<String, dynamic> json) {
@@ -30,6 +33,7 @@ class UserProfileDto {
       ecopoints: json['ecopoints'],
       gemBalance: json['gemBalance'],
       avatarImageReference: json['avatarImageReference'],
+      invitationCode: json['invitationCode'],
     );
   }
 

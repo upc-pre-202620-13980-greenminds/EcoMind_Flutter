@@ -4,8 +4,6 @@ import 'dart:async';
 
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
 import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 import 'package:ecomind_parents/features/monetization/presentation/equipped_avatar.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
@@ -15,6 +13,7 @@ import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_page.d
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/terms/terms_page.dart';
 import 'package:ecomind_parents/features/users/domain/achievement.dart';
+import 'package:ecomind_parents/features/users/domain/invitation_code.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile.dart';
 import 'package:ecomind_parents/features/users/domain/users_exception.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_page.dart';
@@ -31,6 +30,7 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_stat
 import 'package:ecomind_parents/features/users/presentation/profile/profile_stat.dart';
 import 'package:ecomind_parents/features/users/presentation/family/create_family/create_family_page.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_tab_content.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friends_tab_content.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_card.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_page.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_view_model.dart';
@@ -38,6 +38,7 @@ import 'package:ecomind_parents/features/users/presentation/family/family_view_m
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ProfilePage extends StatefulWidget {
   final ProfileViewModel viewModel;
@@ -189,10 +190,36 @@ class _ProfileContent extends StatelessWidget {
     );
   }
 
-  void openComingSoon(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ComingSoonPage()),
+  // Opens the share sheet of the system with the data shown in the header.
+  // The gems are left out, as in the profile a friend sees.
+  Future<void> shareProfile(
+    BuildContext buttonContext,
+    UserProfile profile,
+  ) async {
+    final l10n = AppLocalizations.of(buttonContext);
+    final role = profile.socialRole == SocialRole.parent
+        ? l10n.roleParent
+        : l10n.roleStudent;
+    final code = profile.invitationCode;
+    final lines = [
+      l10n.profileShareText(
+        profile.name,
+        role,
+        profile.streak,
+        profile.ecopoints,
+      ),
+      // Without a code the profile is still shared, only without the invitation
+      if (code != null) l10n.profileShareCode(InvitationCode.display(code)),
+    ];
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    await SharePlus.instance.share(
+      ShareParams(
+        text: lines.join('\n'),
+        subject: l10n.profileShareSubject,
+        sharePositionOrigin: box == null
+            ? null
+            : box.localToGlobal(Offset.zero) & box.size,
+      ),
     );
   }
 
@@ -257,7 +284,8 @@ class _ProfileContent extends StatelessWidget {
                 profile: profile,
                 equippedCosmetics: state.equippedCosmetics,
                 onEdit: () => openEditProfile(context, profile),
-                onShare: () => openComingSoon(context),
+                onShare: (buttonContext) =>
+                    shareProfile(buttonContext, profile),
                 onFavorites: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const LearningPage(favoritesOnly: true),
@@ -309,8 +337,7 @@ class _ProfileContent extends StatelessWidget {
                     _SignOutButton(onPressed: onSignOut),
                   ],
                 ),
-                // Friends belongs to another member
-                ProfileTab.friends => const ComingSoonView(),
+                ProfileTab.friends => const FriendsTabContent(),
                 ProfileTab.family => FamilyTabContent(
                   viewModel: familyViewModel,
                   canManage: profile.socialRole == SocialRole.parent,
@@ -337,7 +364,8 @@ class _ProfileHeader extends StatelessWidget {
   final UserProfile profile;
   final EquippedCosmetics equippedCosmetics;
   final VoidCallback onEdit;
-  final VoidCallback onShare;
+  // Gets the context of the button, so the share sheet opens next to it on tablets
+  final ValueChanged<BuildContext> onShare;
   final VoidCallback onFavorites;
 
   @override
@@ -437,7 +465,12 @@ class _ProfileHeader extends StatelessWidget {
             spacing: 8,
             children: [
               Expanded(
-                child: PillButton(text: l10n.profileShare, onPressed: onShare),
+                child: Builder(
+                  builder: (buttonContext) => PillButton(
+                    text: l10n.profileShare,
+                    onPressed: () => onShare(buttonContext),
+                  ),
+                ),
               ),
               Expanded(
                 child: PillButton(

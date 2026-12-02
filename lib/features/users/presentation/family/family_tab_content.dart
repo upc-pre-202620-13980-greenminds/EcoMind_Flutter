@@ -1,6 +1,7 @@
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/core/widgets/empty_state_message.dart';
 import 'package:ecomind_parents/core/widgets/person_row.dart';
+import 'package:ecomind_parents/core/widgets/tab_error.dart';
 import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/users/domain/family.dart';
 import 'package:ecomind_parents/features/users/presentation/family/create_family/create_family_page.dart';
@@ -56,7 +57,7 @@ class FamilyTabContent extends StatelessWidget {
           );
         }
         if (state.errorMessage != null && !state.hasLoaded) {
-          return _TabError(onRetry: viewModel.loadFamily);
+          return TabError(onRetry: viewModel.loadFamily);
         }
         if (family == null) {
           return Column(
@@ -179,38 +180,6 @@ class _FamilyContent extends StatelessWidget {
                 : null,
           ),
       ],
-    );
-  }
-}
-
-// The design has no error state for a single tab, so this one is kept minimal
-class _TabError extends StatelessWidget {
-  const new({required this.onRetry});
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 32),
-      child: Column(
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              l10n.tabError,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 13,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          TextLink(text: l10n.profileTryAgain, onPressed: onRetry),
-        ],
-      ),
     );
   }
 }

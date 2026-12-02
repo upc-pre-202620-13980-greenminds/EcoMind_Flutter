@@ -38,6 +38,23 @@ UsersError _errorFor(ApiException e) {
       return UsersError.membershipConflict;
     case 'FAMILY_PARENT_SELF_REMOVAL':
       return UsersError.parentSelfRemoval;
+    case 'FRIENDSHIP_CONFLICT':
+      return UsersError.friendshipConflict;
+    case 'FRIEND_REQUEST_REJECTED_RECENTLY':
+      return UsersError.requestRejectedRecently;
+    case 'FRIEND_REQUEST_UNANSWERED_RECENTLY':
+      return UsersError.requestUnansweredRecently;
+    case 'FRIEND_REQUEST_EXPIRED':
+      return UsersError.requestExpired;
+    case 'FRIEND_REQUEST_ALREADY_ANSWERED':
+      return UsersError.requestAlreadyAnswered;
+    case 'FRIEND_REQUEST_TO_SELF':
+      return UsersError.requestToSelf;
+    // Answered with 404, so it is checked before the status code
+    case 'INVITATION_CODE_NOT_FOUND':
+      return UsersError.invitationCodeNotFound;
+    case 'FRIENDSHIP_IN_WAITING_PERIOD':
+      return UsersError.friendshipInWaitingPeriod;
   }
   return switch (e.statusCode) {
     HttpStatus.unauthorized => UsersError.sessionExpired,
