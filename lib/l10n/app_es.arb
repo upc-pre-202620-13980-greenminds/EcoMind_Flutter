@@ -283,5 +283,119 @@
   "questsFilterActivities": "Actividades",
   "questsFilterAgeRange": "{range} años",
   "questsFilterUpTo15": "Hasta 15 min",
-  "questsFilterOver60": "Más de 60 min"
-}
+  "questsFilterOver60": "Más de 60 min",
+"partyInvitations": "Invitaciones a misiones",
+  "partyEmptyInvitations": "No tienes invitaciones pendientes.",
+  "partyParticipants": "Participantes",
+  "partyInviteFriends": "Invitar amigos",
+  "partyAccept": "Aceptar",
+  "partyDecline": "Rechazar",
+  "partyInvite": "Invitar",
+  "partyInvited": "Invitado",
+  "partyJoined": "Participando",
+  "partyUnavailable": "No disponible",
+  "partyNoFriends": "No tienes amigos disponibles para invitar.",
+  "partySearch": "Buscar amigos",
+  "partyNoMatches": "No se encontraron amigos.",
+  "partyStart": "Iniciar misión",
+  "partyLeave": "Abandonar sesión",
+  "partyRemove": "Retirar",
+  "partyCancelSession": "Cancelar sesión",
+  "partyOwner": "Organizador",
+  "partyPending": "Pendiente",
+  "partyAccepted": "Aceptado",
+  "partyUser": "Usuario {id}",
+  "partyError": "No se pudo actualizar la sesión. Vuelve a intentarlo.",
+  "partyWaiting": "El organizador debe iniciar la sesión.",
+  "partyAcceptBlocked": "Ya tienes una sesión o misión activa. No puedes aceptar otra invitación para esta misión.",
+  "partyConfirmTitle": "¿Deseas continuar?",
+  "partyConfirm": "Continuar",
+  "partyDismiss": "Volver",
+  "partyLeaveWarning": "Abandonarás la sesión colaborativa.",
+  "partyRemoveWarning": "Se retirará a este participante de la sesión.",
+  "partyCancelWarning": "Se cancelará la sesión para todos los participantes.",
+  "partyStartWarning": "Al iniciar, las invitaciones pendientes dejarán de estar disponibles.",
+  "partyReceivedWarning": "Tus invitaciones pendientes para esta misión dejarán de estar disponibles.",
+  "@partyUser": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+"questsSessionExpired":"Tu sesión venció. Vuelve a iniciar sesión.",
+"familyPlansTitle": "Planes familiares",
+  "familyPlanTitle": "Plan familiar #{id}",
+  "familyPlanCreate": "Crear plan",
+  "familyPlanLoad": "Cargar",
+  "familyPlanSave": "Guardar",
+  "familyPlanActivate": "Activar plan",
+  "familyPlanComplete": "Completar plan",
+  "familyPlanEdit": "Editar plan",
+  "familyPlanDelete": "Eliminar plan",
+  "familyPlanCancel": "Cancelar plan",
+  "familyPlanAddTab": "Agregar retos",
+  "familyPlanManageTab": "Gestionar plan",
+  "familyPlanAdd": "Agregar",
+  "familyPlanAdded": "Agregada",
+  "familyPlanRemove": "Quitar",
+  "familyPlanMoveUp": "Subir misión",
+  "familyPlanMoveDown": "Bajar misión",
+  "familyPlanSelection": "Misiones seleccionadas: {count}",
+  "familyPlanEmptySelection": "Agrega al menos una misión para activar el plan.",
+  "familyPlanEmpty": "Todavía no hay planes familiares.",
+  "familyPlanNoFamily": "Únete a una familia o crea una desde la pestaña Familia para acceder a sus planes.",
+  "familyPlanParentOnly": "Solo un padre o madre de la familia puede crear planes.",
+  "familyPlanOwnerOnly": "Solo el responsable puede modificar este plan.",
+  "familyPlanUnavailable": "Esta misión ya no está disponible.",
+  "familyPlanInactive": "Este plan ya no está activo. Puedes consultar su progreso.",
+  "familyPlanSaved": "Plan guardado.",
+  "familyPlanDraft": "Borrador",
+  "familyPlanActive": "Activo",
+  "familyPlanCompleted": "Completado",
+  "familyPlanCancelled": "Cancelado",
+  "familyPlanDeleteWarning": "Se eliminará este borrador y su selección de misiones.",
+  "familyPlanCancelWarning": "Se cancelará el plan activo para toda la familia. Se conservará el progreso registrado.",
+  "familyPlanCompletedTitle": "¡Plan completado!",
+  "familyPlanCompletedMessage": "La familia ha completado todas las misiones de este plan.",
+  "familyPlanReturn": "Volver al plan",
+  "familyPlanViewActivities": "Ver actividades",
+  "familyPlanProgress": "{completed} de {total} misiones completadas",
+  "familyPlanSearch": "Buscar misiones familiares",
+  "familyPlanNoResults": "No se encontraron misiones familiares.",
+  "familyPlanError": "No se pudo cargar o actualizar el plan. Desliza para volver a intentarlo.",
+  "familyPlanList": "Mis planes familiares",
+  "@familyPlanTitle": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanProgress": {
+    "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
+    }
+  },
+"familyPlanViewQuest": "Ver reto",
+  "familyPlanQuestCount": "{count} retos planificados",
+  "familyPlanStart": "Iniciar",
+  "familyPlanLoadTitle": "Planes familiares guardados",
+  "@familyPlanQuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+"familyPlanNo": "No",
+  "familyPlanYes": "Sí",
+  "familyPlanView": "Ver plan familiar",
+  "familyPlanContinue": "Continuar plan",
+"familyPlanStarted":"¡Reto familiar iniciado!"}

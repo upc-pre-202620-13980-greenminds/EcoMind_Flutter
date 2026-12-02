@@ -998,4 +998,274 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'More than 60 min';
+
+  @override
+  String get partyInvitations => 'Quest invitations';
+
+  @override
+  String get partyEmptyInvitations => 'You have no pending invitations.';
+
+  @override
+  String get partyParticipants => 'Participants';
+
+  @override
+  String get partyInviteFriends => 'Invite friends';
+
+  @override
+  String get partyAccept => 'Accept';
+
+  @override
+  String get partyDecline => 'Decline';
+
+  @override
+  String get partyInvite => 'Invite';
+
+  @override
+  String get partyInvited => 'Invited';
+
+  @override
+  String get partyJoined => 'Joined';
+
+  @override
+  String get partyUnavailable => 'Unavailable';
+
+  @override
+  String get partyNoFriends => 'You have no friends available to invite.';
+
+  @override
+  String get partySearch => 'Search friends';
+
+  @override
+  String get partyNoMatches => 'No friends found.';
+
+  @override
+  String get partyStart => 'Start quest';
+
+  @override
+  String get partyLeave => 'Leave session';
+
+  @override
+  String get partyRemove => 'Remove';
+
+  @override
+  String get partyCancelSession => 'Cancel session';
+
+  @override
+  String get partyOwner => 'Organizer';
+
+  @override
+  String get partyPending => 'Pending';
+
+  @override
+  String get partyAccepted => 'Accepted';
+
+  @override
+  String partyUser(int id) {
+    return 'User $id';
+  }
+
+  @override
+  String get partyError => 'Could not update the session. Try again.';
+
+  @override
+  String get partyWaiting => 'The organizer must start the session.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'You already have an active session or quest. You cannot accept another invitation for this quest.';
+
+  @override
+  String get partyConfirmTitle => 'Do you want to continue?';
+
+  @override
+  String get partyConfirm => 'Continue';
+
+  @override
+  String get partyDismiss => 'Go back';
+
+  @override
+  String get partyLeaveWarning => 'You will leave the collaborative session.';
+
+  @override
+  String get partyRemoveWarning =>
+      'This participant will be removed from the session.';
+
+  @override
+  String get partyCancelWarning =>
+      'The session will be canceled for all participants.';
+
+  @override
+  String get partyStartWarning => 'Starting will close pending invitations.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Your pending invitations for this quest will become unavailable.';
+
+  @override
+  String get questsSessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get familyPlansTitle => 'Family plans';
+
+  @override
+  String familyPlanTitle(int id) {
+    return 'Family plan #$id';
+  }
+
+  @override
+  String get familyPlanCreate => 'Create plan';
+
+  @override
+  String get familyPlanLoad => 'Load';
+
+  @override
+  String get familyPlanSave => 'Save';
+
+  @override
+  String get familyPlanActivate => 'Activate plan';
+
+  @override
+  String get familyPlanComplete => 'Complete plan';
+
+  @override
+  String get familyPlanEdit => 'Edit plan';
+
+  @override
+  String get familyPlanDelete => 'Delete plan';
+
+  @override
+  String get familyPlanCancel => 'Cancel plan';
+
+  @override
+  String get familyPlanAddTab => 'Add quests';
+
+  @override
+  String get familyPlanManageTab => 'Manage plan';
+
+  @override
+  String get familyPlanAdd => 'Add';
+
+  @override
+  String get familyPlanAdded => 'Added';
+
+  @override
+  String get familyPlanRemove => 'Remove';
+
+  @override
+  String get familyPlanMoveUp => 'Move quest up';
+
+  @override
+  String get familyPlanMoveDown => 'Move quest down';
+
+  @override
+  String familyPlanSelection(int count) {
+    return 'Selected quests: $count';
+  }
+
+  @override
+  String get familyPlanEmptySelection =>
+      'Add at least one quest to activate the plan.';
+
+  @override
+  String get familyPlanEmpty => 'There are no family plans yet.';
+
+  @override
+  String get familyPlanNoFamily =>
+      'Join or create a family from the Family tab to access its plans.';
+
+  @override
+  String get familyPlanParentOnly => 'Only a family parent can create plans.';
+
+  @override
+  String get familyPlanOwnerOnly => 'Only the plan owner can make changes.';
+
+  @override
+  String get familyPlanUnavailable => 'This quest is no longer available.';
+
+  @override
+  String get familyPlanInactive =>
+      'This plan is no longer active. You can view its progress.';
+
+  @override
+  String get familyPlanSaved => 'Plan saved.';
+
+  @override
+  String get familyPlanDraft => 'Draft';
+
+  @override
+  String get familyPlanActive => 'Active';
+
+  @override
+  String get familyPlanCompleted => 'Completed';
+
+  @override
+  String get familyPlanCancelled => 'Canceled';
+
+  @override
+  String get familyPlanDeleteWarning =>
+      'This draft and its quest selection will be deleted.';
+
+  @override
+  String get familyPlanCancelWarning =>
+      'The active plan will be canceled for the whole family. Recorded progress will be preserved.';
+
+  @override
+  String get familyPlanCompletedTitle => 'Plan completed!';
+
+  @override
+  String get familyPlanCompletedMessage =>
+      'Your family has completed all the quests in this plan.';
+
+  @override
+  String get familyPlanReturn => 'Return to plan';
+
+  @override
+  String get familyPlanViewActivities => 'View activities';
+
+  @override
+  String familyPlanProgress(int completed, int total) {
+    return '$completed of $total quests completed';
+  }
+
+  @override
+  String get familyPlanSearch => 'Search family quests';
+
+  @override
+  String get familyPlanNoResults => 'No family quests found.';
+
+  @override
+  String get familyPlanError =>
+      'Could not load or update the plan. Swipe to try again.';
+
+  @override
+  String get familyPlanList => 'My family plans';
+
+  @override
+  String get familyPlanViewQuest => 'View Quest';
+
+  @override
+  String familyPlanQuestCount(int count) {
+    return '$count planned quests';
+  }
+
+  @override
+  String get familyPlanStart => 'Start';
+
+  @override
+  String get familyPlanLoadTitle => 'Saved family plans';
+
+  @override
+  String get familyPlanNo => 'No';
+
+  @override
+  String get familyPlanYes => 'Yes';
+
+  @override
+  String get familyPlanView => 'View family plan';
+
+  @override
+  String get familyPlanContinue => 'Continue plan';
+
+  @override
+  String get familyPlanStarted => 'Family quest started!';
 }

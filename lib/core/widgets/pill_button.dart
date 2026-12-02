@@ -11,6 +11,7 @@ class PillButton extends StatelessWidget {
     this.faceColor,
     this.shadowColor,
     this.buttonHeight = height,
+    this.textStyle,
   });
   final String text;
   final VoidCallback onPressed;
@@ -19,6 +20,7 @@ class PillButton extends StatelessWidget {
   final Color? faceColor;
   final Color? shadowColor;
   final double buttonHeight;
+  final TextStyle? textStyle;
 
   // Same height in the design and in the minimum touch target
   static const double height = 48;
@@ -105,7 +107,7 @@ class PillButton extends StatelessWidget {
                                     blurRadius: 1.5,
                                   ),
                                 ],
-                              ),
+                              ).merge(textStyle),
                             ),
                     ),
                   ),

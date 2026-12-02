@@ -108,6 +108,7 @@ class _MainPageState extends State<MainPage> {
   // The report depends on the members, so it is asked again when the family changes
   void onFamilyChanged() {
     if (!familyViewModel.state.isLoading) {
+      questRepository.familyPlans.invalidateViews();
       weeklyReportViewModel.loadReport(familyViewModel.state.family);
     }
   }

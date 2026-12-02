@@ -57,8 +57,7 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
 
     if (_state.profile != null) {
-      await _loadEquippedCosmetics();
-      await _loadAchievements();
+      await Future.wait<void>([_loadEquippedCosmetics(), _loadAchievements()]);
     }
   }
 

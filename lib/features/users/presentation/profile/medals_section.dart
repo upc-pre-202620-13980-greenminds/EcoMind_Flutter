@@ -43,9 +43,9 @@ class MedalsSection extends StatelessWidget {
             ),
           ),
         ),
-        if (isLoading)
+        if (isLoading && achievements.isEmpty)
           Center(child: CircularProgressIndicator(semanticsLabel: l10n.loading))
-        else if (failed)
+        else if (failed && achievements.isEmpty)
           const SizedBox.shrink()
         else if (achievements.isEmpty)
           Text(
