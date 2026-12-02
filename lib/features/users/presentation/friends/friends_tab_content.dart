@@ -9,8 +9,7 @@ import 'package:ecomind_parents/features/users/presentation/friends/find_friends
 import 'package:ecomind_parents/features/users/presentation/friends/friend_messages.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_page.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_view_model.dart';
-import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_page.dart';
-import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_routes.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -39,24 +38,14 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
     super.dispose();
   }
 
-  // Also used from the search, to answer the request of a user
-  static Future<void> openRequests(BuildContext context) {
-    return Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) =>
-            FriendRequestsPage(viewModel: getIt<FriendRequestsViewModel>()),
-      ),
-    );
-  }
-
   Future<void> openFindFriends() async {
     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => FindFriendsPage(
           viewModel: getIt<FindFriendsViewModel>(),
-          onOpenRequests: openRequests,
+          // From the search, to answer the request of a user
+          onOpenRequests: openFriendRequests,
         ),
       ),
     );
@@ -82,8 +71,16 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
     }
   }
 
-  Future<void> openFriendRequests() async {
-    await openRequests(context);
+  Future<void> openRequests() async {
+    await openFriendRequests(context);
+    if (mounted) {
+      viewModel.loadFriends();
+    }
+  }
+
+  Future<void> openInvite() async {
+    await openInviteFriends(context);
+    // The invitations sent there may have been accepted meanwhile
     if (mounted) {
       viewModel.loadFriends();
     }
@@ -111,7 +108,8 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
         return _FriendsContent(
           overview: overview,
           onFindFriends: openFindFriends,
-          onOpenRequests: openFriendRequests,
+          onInviteFriends: openInvite,
+          onOpenRequests: openRequests,
           onOpenFriend: openFriendProfile,
         );
       },
@@ -123,11 +121,13 @@ class _FriendsContent extends StatelessWidget {
   const new({
     required this.overview,
     required this.onFindFriends,
+    required this.onInviteFriends,
     required this.onOpenRequests,
     required this.onOpenFriend,
   });
   final FriendsOverview overview;
   final VoidCallback onFindFriends;
+  final VoidCallback onInviteFriends;
   final VoidCallback onOpenRequests;
   final ValueChanged<int> onOpenFriend;
 
@@ -156,6 +156,7 @@ class _FriendsContent extends StatelessWidget {
                 ),
               ),
             ),
+            TextLink(text: l10n.inviteFriendsTitle, onPressed: onInviteFriends),
             TextLink(text: l10n.findFriendsTitle, onPressed: onFindFriends),
           ],
         ),

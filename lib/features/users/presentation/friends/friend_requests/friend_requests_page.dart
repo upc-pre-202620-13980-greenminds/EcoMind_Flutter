@@ -6,6 +6,7 @@ import 'package:ecomind_parents/features/users/domain/friend_request.dart';
 import 'package:ecomind_parents/features/users/domain/friendship.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_messages.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_routes.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +30,14 @@ class _FriendRequestsPageState extends State<FriendRequestsPage> {
   void dispose() {
     widget.viewModel.dispose();
     super.dispose();
+  }
+
+  Future<void> openStatus(int friendshipId) async {
+    await openInvitationStatus(context, friendshipId);
+    // The friend may have answered meanwhile
+    if (mounted) {
+      widget.viewModel.loadRequests();
+    }
   }
 
   @override
@@ -80,7 +89,10 @@ class _FriendRequestsPageState extends State<FriendRequestsPage> {
                 _EmptySectionText(text: l10n.friendRequestsSentEmpty)
               else
                 for (final request in requests.sent)
-                  _SentRequestRow(request: request),
+                  _SentRequestRow(
+                    request: request,
+                    onOpen: () => openStatus(request.friendshipId),
+                  ),
               const SizedBox(height: 24),
             ],
           );
@@ -223,8 +235,10 @@ class _ReceivedRequestRow extends StatelessWidget {
 
 // Frame 34 shows a pending request and frame 35 a declined one
 class _SentRequestRow extends StatelessWidget {
-  const new({required this.request});
+  const new({required this.request, required this.onOpen});
   final FriendRequest request;
+  // Opens the invitation status
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -239,6 +253,7 @@ class _SentRequestRow extends StatelessWidget {
           subtitle: isDeclined
               ? l10n.friendRequestsStatusDeclined
               : l10n.friendRequestsStatusPending,
+          onTap: onOpen,
           trailing: isDeclined
               ? null
               : Padding(

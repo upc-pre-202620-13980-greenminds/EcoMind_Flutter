@@ -4,7 +4,6 @@ import 'dart:async';
 
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
 import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 import 'package:ecomind_parents/features/monetization/presentation/equipped_avatar.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
@@ -30,6 +29,7 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_stat
 import 'package:ecomind_parents/features/users/presentation/profile/profile_stat.dart';
 import 'package:ecomind_parents/features/users/presentation/family/create_family/create_family_page.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_tab_content.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_routes.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friends_tab_content.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_card.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_page.dart';
@@ -189,13 +189,6 @@ class _ProfileContent extends StatelessWidget {
     );
   }
 
-  void openComingSoon(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ComingSoonPage()),
-    );
-  }
-
   Future<void> openEditProfile(
     BuildContext context,
     UserProfile profile,
@@ -257,7 +250,8 @@ class _ProfileContent extends StatelessWidget {
                 profile: profile,
                 equippedCosmetics: state.equippedCosmetics,
                 onEdit: () => openEditProfile(context, profile),
-                onShare: () => openComingSoon(context),
+                // The profile is shared with the invitation code of the user
+                onShare: () => openInvitationCode(context),
                 onFavorites: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const LearningPage(favoritesOnly: true),

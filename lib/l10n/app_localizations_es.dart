@@ -2070,6 +2070,143 @@ class AppLocalizationsEs extends AppLocalizations {
   String friendProfileRemoved(String name) {
     return '$name ya no es tu amigo.';
   }
+
+  @override
+  String get inviteFriendsTitle => 'Invitar amigos';
+
+  @override
+  String get inviteFriendsSubtitle => 'Elige cómo invitar a un amigo.';
+
+  @override
+  String get inviteFriendsContacts => 'Elegir contactos';
+
+  @override
+  String get inviteFriendsContactsHint =>
+      'Selecciona a un amigo para invitarlo';
+
+  @override
+  String get inviteFriendsCode => 'Generar código de invitación';
+
+  @override
+  String get inviteFriendsCodeHint => 'Comparte un código con tu amigo';
+
+  @override
+  String get inviteCodeRedeemTitle => '¿Tienes un código? Escríbelo aquí';
+
+  @override
+  String get inviteCodeRedeemLabel => 'Código de invitación';
+
+  @override
+  String get inviteCodeRedeemHint => 'Escribe el código de tu amigo';
+
+  @override
+  String get inviteCodeRedeemSend => 'Enviar solicitud de amistad';
+
+  @override
+  String get chooseContactsTitle => 'Elegir contactos';
+
+  @override
+  String get chooseContactsSearchLabel => 'Buscar';
+
+  @override
+  String get chooseContactsSearchHint => 'Escribe para buscar';
+
+  @override
+  String chooseContactsSelected(int count) {
+    return 'Seleccionados · $count';
+  }
+
+  @override
+  String get chooseContactsSelectedContact => 'Contacto seleccionado';
+
+  @override
+  String get chooseContactsContact => 'Contacto';
+
+  @override
+  String get chooseContactsSelect => 'Seleccionar';
+
+  @override
+  String get chooseContactsSelectedAction => 'Seleccionado';
+
+  @override
+  String chooseContactsSelectDescription(String name) {
+    return 'Seleccionar a $name';
+  }
+
+  @override
+  String chooseContactsUnselectDescription(String name) {
+    return 'Quitar a $name de la selección';
+  }
+
+  @override
+  String get chooseContactsSend => 'Enviar invitación';
+
+  @override
+  String get invitationCodeTitle => 'Código de invitación';
+
+  @override
+  String get invitationCodeSubtitle => 'Comparte esta invitación con tu amigo.';
+
+  @override
+  String get invitationCodeLabel => 'Código de invitación';
+
+  @override
+  String get invitationCodeCopy => 'Copiar invitación';
+
+  @override
+  String get invitationCodeCopied => 'Invitación copiada';
+
+  @override
+  String get invitationCodeShare => 'Enviar a…';
+
+  @override
+  String invitationCodeShareText(String code) {
+    return '¡Únete a EcoMind conmigo! Mi código de invitación es $code.';
+  }
+
+  @override
+  String invitationCodeDescription(String code) {
+    return 'Tu código de invitación es $code';
+  }
+
+  @override
+  String get invitationStatusSentTitle => 'Invitación enviada';
+
+  @override
+  String get invitationStatusTitle => 'Estado de la invitación';
+
+  @override
+  String get invitationStatusAwaiting => 'Esperando respuesta';
+
+  @override
+  String get invitationStatusSentBox => 'Invitación enviada';
+
+  @override
+  String get invitationStatusWaiting => 'Esperando a que tu amigo responda.';
+
+  @override
+  String get invitationStatusExpires =>
+      'Una invitación sin respuesta vence en 48 horas.';
+
+  @override
+  String get invitationStatusNoResponseSubtitle =>
+      'Sin respuesta después de 48 horas';
+
+  @override
+  String get invitationStatusNoResponseTitle => 'Sin respuesta';
+
+  @override
+  String get invitationStatusNoResponseMessage =>
+      'Podrás enviar una nueva invitación\ndespués del periodo de espera de 7 días.';
+
+  @override
+  String get invitationStatusJoinedSubtitle => 'Se unió a EcoMind';
+
+  @override
+  String get invitationStatusFriend => 'Amigo';
+
+  @override
+  String get invitationStatusJoined => '¡Tu amigo se unió!';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

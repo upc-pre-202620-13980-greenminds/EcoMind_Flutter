@@ -85,6 +85,10 @@ import 'package:ecomind_parents/features/users/presentation/friends/friends_view
 import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/choose_contacts/choose_contacts_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invitation_code/invitation_code_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invitation_status/invitation_status_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invite_friends/invite_friends_view_model.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -397,6 +401,31 @@ void setupDependencies() {
     () => FriendRequestsViewModel(
       getFriendRequests: getIt<GetFriendRequestsUseCase>(),
       respondFriendRequest: getIt<RespondFriendRequestUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InviteFriendsViewModel>(
+    () => InviteFriendsViewModel(
+      redeemInvitationCode: getIt<RedeemInvitationCodeUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<ChooseContactsViewModel>(
+    () => ChooseContactsViewModel(
+      searchUsers: getIt<SearchUsersUseCase>(),
+      sendInvitations: getIt<SendInvitationsUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InvitationCodeViewModel>(
+    () => InvitationCodeViewModel(
+      getMyInvitationCode: getIt<GetMyInvitationCodeUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InvitationStatusViewModel>(
+    () => InvitationStatusViewModel(
+      getInvitationStatus: getIt<GetInvitationStatusUseCase>(),
     ),
   );
 
