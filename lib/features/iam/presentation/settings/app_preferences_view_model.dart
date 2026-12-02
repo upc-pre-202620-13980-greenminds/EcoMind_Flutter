@@ -20,6 +20,8 @@ class AppPreferencesViewModel extends ChangeNotifier {
 
   AppPreferencesState _state = AppPreferencesState();
   AppPreferencesState get state => _state;
+  Future<void> _pendingSave = Future<void>.value();
+  int _saveRevision = 0;
 
   // Called once in main(), before the first screen
   Future<void> load() async {
@@ -40,27 +42,30 @@ class AppPreferencesViewModel extends ChangeNotifier {
   }
 
   // The change is shown at once; then it is stored for the next start
-  Future<void> selectLanguage(AppLanguage language) async {
+  Future<void> selectLanguage(AppLanguage language) {
     _state = _state.copyWith(language: language);
-    notifyListeners();
-
-    try {
-      await setLanguage.execute(language);
-    } catch (e) {
-      _state = _state.copyWith(saveFailed: true);
-      notifyListeners();
-    }
+    return _save(() => setLanguage.execute(language));
   }
 
-  Future<void> selectTheme(AppTheme theme) async {
+  Future<void> selectTheme(AppTheme theme) {
     _state = _state.copyWith(theme: theme);
-    notifyListeners();
+    return _save(() => setTheme.execute(theme));
+  }
 
-    try {
-      await setTheme.execute(theme);
-    } catch (e) {
-      _state = _state.copyWith(saveFailed: true);
-      notifyListeners();
-    }
+  Future<void> _save(Future<void> Function() write) {
+    final revision = ++_saveRevision;
+    // A slow write from an earlier selection must finish before the next one.
+    final saving = _pendingSave.then((_) async {
+      try {
+        await write();
+      } catch (_) {
+        if (revision != _saveRevision) return;
+        _state = _state.copyWith(saveFailed: true);
+        notifyListeners();
+      }
+    });
+    _pendingSave = saving;
+    notifyListeners();
+    return saving;
   }
 }

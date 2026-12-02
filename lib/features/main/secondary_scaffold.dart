@@ -10,12 +10,14 @@ class SecondaryScaffold extends StatelessWidget {
     required this.body,
     this.headerAction,
     this.isInsideInbox = false,
+    this.isInsideSettings = false,
   });
   final String title;
   final Widget body;
   final Widget? headerAction;
   // True for the inbox and its preferences, so the bell has no action there
   final bool isInsideInbox;
+  final bool isInsideSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,10 @@ class SecondaryScaffold extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            MainTopBar(isInsideInbox: isInsideInbox),
+            MainTopBar(
+              isInsideInbox: isInsideInbox,
+              isInsideSettings: isInsideSettings,
+            ),
             ScreenHeader(title: title, action: headerAction),
             Expanded(child: body),
           ],

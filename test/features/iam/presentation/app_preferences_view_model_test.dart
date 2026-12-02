@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ecomind_parents/features/iam/application/get_app_preferences_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/set_language_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/set_theme_use_case.dart';
@@ -60,12 +62,39 @@ void main() {
       expect(viewModel.state.themeMode, ThemeMode.light);
       expect(viewModel.state.saveFailed, isTrue);
     });
+
+    test(
+      'saves rapid selections in order and ignores stale failures',
+      () async {
+        final olderWrite = Completer<void>();
+        final writes = <AppTheme>[];
+        final fake = _AppPreferencesRepositoryFake()
+          ..beforeSaveTheme = (theme) async {
+            writes.add(theme);
+            if (theme == AppTheme.dark) await olderWrite.future;
+          };
+        final viewModel = buildViewModel(fake);
+        final older = viewModel.selectTheme(AppTheme.dark);
+        final newer = viewModel.selectTheme(AppTheme.light);
+
+        await Future<void>.delayed(Duration.zero);
+        expect(writes, [AppTheme.dark]);
+        expect(viewModel.state.themeMode, ThemeMode.light);
+        olderWrite.completeError(Exception('earlier write failed'));
+        await older;
+        expect(viewModel.state.saveFailed, isFalse);
+        await newer;
+        expect(writes, [AppTheme.dark, AppTheme.light]);
+        expect(fake.stored.theme, AppTheme.light);
+      },
+    );
   });
 }
 
 class _AppPreferencesRepositoryFake implements AppPreferencesRepository {
   AppPreferences stored = const AppPreferences();
   bool failSave = false;
+  Future<void> Function(AppTheme)? beforeSaveTheme;
 
   @override
   Future<AppPreferences> getPreferences() async => stored;
@@ -80,6 +109,7 @@ class _AppPreferencesRepositoryFake implements AppPreferencesRepository {
 
   @override
   Future<void> saveTheme(AppTheme theme) async {
+    await beforeSaveTheme?.call(theme);
     if (failSave) {
       throw Exception('database');
     }
