@@ -60,12 +60,18 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
   }
 
   void _reloadPending() => unawaited(viewModel.loadPending());
+  Future<void> _reloadAfterActivity() async {
+    if (!mounted) return;
+    await Future.wait([viewModel.loadPending(), widget.profile.loadProfile()]);
+  }
+
   void _reloadCatalog() => unawaited(viewModel.loadCatalog());
   Future<void> _refresh() async {
     viewModel.feature?.invalidateCatalog();
     await Future.wait([
       viewModel.refresh(),
       widget.familyViewModel.loadFamily(preserveCurrent: true),
+      widget.profile.loadProfile(),
     ]);
   }
 
@@ -80,7 +86,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
         ),
       ),
     );
-    if (mounted) _reloadPending();
+    await _reloadAfterActivity();
   }
 
   Future<void> _search() async {
@@ -89,7 +95,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
         builder: (_) => QuestSearchPage(viewModel: viewModel.feature!.search()),
       ),
     );
-    if (mounted) _reloadPending();
+    await _reloadAfterActivity();
   }
 
   @override
@@ -273,7 +279,7 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
                           QuestInvitationsPage(repository: viewModel.feature!),
                     ),
                   );
-                  if (mounted) _reloadPending();
+                  await _reloadAfterActivity();
                 },
               ),
             ),

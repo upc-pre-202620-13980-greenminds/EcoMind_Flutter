@@ -64,6 +64,7 @@ class _MainPageState extends State<MainPage> {
     ),
     QuestProgressPage(
       viewModel: questProgressViewModel,
+      onRewardsChanged: profileViewModel.loadProfile,
       isActive: selectedIndex == 3,
     ),
     CommunityHomePage(repository: communityRepository),

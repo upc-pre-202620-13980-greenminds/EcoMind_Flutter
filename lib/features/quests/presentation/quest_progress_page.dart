@@ -9,10 +9,16 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestProgressPage extends StatefulWidget {
-  const new({super.key, required this.viewModel, this.isActive = true});
+  const new({
+    super.key,
+    required this.viewModel,
+    this.isActive = true,
+    this.onRewardsChanged,
+  });
 
   final QuestProgressViewModel viewModel;
   final bool isActive;
+  final Future<void> Function()? onRewardsChanged;
 
   @override
   State<QuestProgressPage> createState() => _QuestProgressPageState();
@@ -43,7 +49,13 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
     if (!oldWidget.isActive && widget.isActive) viewModel.load();
   }
 
-  Future<void> _refresh({bool force = false}) => viewModel.load(force: force);
+  Future<void> _refresh({bool force = false}) async {
+    await Future.wait([
+      viewModel.load(force: force),
+      if (widget.onRewardsChanged != null) widget.onRewardsChanged!(),
+    ]);
+  }
+
   Future<void> _openPlans({int? planId, bool create = false}) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(

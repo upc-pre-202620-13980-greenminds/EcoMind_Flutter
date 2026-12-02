@@ -69,6 +69,7 @@ void main() {
   testWidgets(
     'shows progress, grouped history and opens the family plan builder',
     (tester) async {
+      var rewardRefreshes = 0;
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -82,6 +83,9 @@ void main() {
           home: Scaffold(
             body: QuestProgressPage(
               viewModel: progressModel(_Quests(hasPending: true)),
+              onRewardsChanged: () async {
+                rewardRefreshes++;
+              },
             ),
           ),
         ),
@@ -102,6 +106,7 @@ void main() {
       expect(find.text('Add quests'), findsOneWidget);
       await tester.tap(find.byIcon(Icons.chevron_left));
       await tester.pumpAndSettle();
+      expect(rewardRefreshes, 1);
 
       final history = find.text('View history');
       await tester.scrollUntilVisible(history, 150);
@@ -361,6 +366,10 @@ void main() {
     expect(find.text('¡Reto completado!\n¡Buen trabajo!'), findsOneWidget);
     expect(find.text('+20 EcoPoints'), findsOneWidget);
     expect(find.text('+3 gemas'), findsOneWidget);
+    final previousProfileLoads = profile.loads;
+    await tester.tap(find.text('¡Genial!'));
+    await tester.pumpAndSettle();
+    expect(profile.loads, previousProfileLoads + 1);
   });
 }
 
@@ -376,6 +385,12 @@ class _FamilyViewModel extends ChangeNotifier implements FamilyViewModel {
 }
 
 class _Profile extends ChangeNotifier implements ProfileViewModel {
+  int loads = 0;
+  @override
+  Future<void> loadProfile() async {
+    loads++;
+  }
+
   @override
   final state = const ProfileState(
     profile: UserProfile(
