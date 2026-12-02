@@ -51,7 +51,6 @@ class _MainPageState extends State<MainPage> {
   final NotificationsViewModel notificationsViewModel =
       getIt<NotificationsViewModel>();
   final StoreViewModel storeViewModel = getIt<StoreViewModel>();
-  // Language used to load the inbox; it is loaded again if the language changes
   String? loadedLanguageTag;
 
   late final questsHomeViewModel = getIt<QuestsHomeViewModel>();
@@ -104,13 +103,10 @@ class _MainPageState extends State<MainPage> {
     profileViewModel.addListener(onProfileChanged);
     familyViewModel.addListener(onFamilyChanged);
     notificationsViewModel.addListener(onNotificationsChanged);
-    // The top bar needs the balances even when another tab is open
     profileViewModel.loadProfile();
-    // Loaded on every start, so a new parent never sees the previous family
     familyViewModel.loadFamily();
   }
 
-  // The inbox needs the language of the application, which initState cannot read yet
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -131,7 +127,6 @@ class _MainPageState extends State<MainPage> {
     super.dispose();
   }
 
-  // The report depends on the members, so it is asked again when the family changes
   void onFamilyChanged() {
     if (!familyViewModel.state.isLoading) {
       questsHomeViewModel.feature?.familyPlans.invalidateViews();
@@ -139,7 +134,6 @@ class _MainPageState extends State<MainPage> {
     }
   }
 
-  // A tapped notification opens the tab that shows what it talks about
   void onNotificationsChanged() {
     final tab = notificationsViewModel.takeRequestedTab();
     if (tab != null && mounted) {
@@ -154,7 +148,6 @@ class _MainPageState extends State<MainPage> {
     });
   }
 
-  // An expired token sends the parent back to Sign in
   void onProfileChanged() {
     if (profileViewModel.state.isSessionExpired && mounted) {
       _openSignIn();
@@ -252,7 +245,6 @@ class _MainPageState extends State<MainPage> {
                 selectedIndex: selectedIndex,
                 onDestinationSelected: _selectTab,
                 height: 62,
-                // The design only shows the icons; the label is still read by the screen reader
                 labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
                 indicatorColor: Colors.transparent,
                 backgroundColor: Theme.of(context).colorScheme.surface,
@@ -273,7 +265,6 @@ class _MainPageState extends State<MainPage> {
     );
   }
 
-  // The inactive images already come faded from the design
   NavigationDestination navDestination(
     String name,
     String label,
