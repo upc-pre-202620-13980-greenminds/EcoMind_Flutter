@@ -109,6 +109,13 @@ import 'package:ecomind_parents/features/users/infrastructure/local/commitment_d
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
+import 'package:ecomind_parents/features/iam/application/get_app_preferences_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_language_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_theme_use_case.dart';
+import 'package:ecomind_parents/features/iam/domain/app_preferences_repository.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_dao.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_repository_impl.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -122,6 +129,36 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesDao>(
+    () => AppPreferencesDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesRepository>(
+    () => AppPreferencesRepositoryImpl(dao: getIt<AppPreferencesDao>()),
+  );
+
+  getIt.registerLazySingleton<GetAppPreferencesUseCase>(
+    () =>
+        GetAppPreferencesUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetLanguageUseCase>(
+    () => SetLanguageUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetThemeUseCase>(
+    () => SetThemeUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  // A single one: MaterialApp and the Settings screens share it
+  getIt.registerLazySingleton<AppPreferencesViewModel>(
+    () => AppPreferencesViewModel(
+      getAppPreferences: getIt<GetAppPreferencesUseCase>(),
+      setLanguage: getIt<SetLanguageUseCase>(),
+      setTheme: getIt<SetThemeUseCase>(),
+    ),
   );
 
   registerQuestsDependencies(getIt);
