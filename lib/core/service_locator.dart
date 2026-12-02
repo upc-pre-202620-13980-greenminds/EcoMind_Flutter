@@ -67,6 +67,20 @@ import 'package:ecomind_parents/features/users/presentation/family/create_family
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/family/invite_friend/invite_friend_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/family/remove_member/remove_member_view_model.dart';
+import 'package:ecomind_parents/features/users/application/get_friend_profile_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_friend_requests_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_friends_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_invitation_status_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_my_invitation_code_use_case.dart';
+import 'package:ecomind_parents/features/users/application/redeem_invitation_code_use_case.dart';
+import 'package:ecomind_parents/features/users/application/remove_friend_use_case.dart';
+import 'package:ecomind_parents/features/users/application/respond_friend_request_use_case.dart';
+import 'package:ecomind_parents/features/users/application/search_users_use_case.dart';
+import 'package:ecomind_parents/features/users/application/send_friend_request_use_case.dart';
+import 'package:ecomind_parents/features/users/application/send_invitations_use_case.dart';
+import 'package:ecomind_parents/features/users/domain/friend_repository.dart';
+import 'package:ecomind_parents/features/users/infrastructure/friend_repository_impl.dart';
+import 'package:ecomind_parents/features/users/infrastructure/remote/friend_api.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -299,6 +313,60 @@ void setupDependencies() {
     () => RemoveMemberViewModel(
       removeFamilyMember: getIt<RemoveFamilyMemberUseCase>(),
     ),
+  );
+
+  getIt.registerLazySingleton<FriendApi>(() => FriendApi());
+
+  getIt.registerLazySingleton<FriendRepository>(
+    () => FriendRepositoryImpl(
+      friendApi: getIt<FriendApi>(),
+      userApi: getIt<UserApi>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<GetFriendsUseCase>(
+    () => GetFriendsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SearchUsersUseCase>(
+    () => SearchUsersUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetFriendRequestsUseCase>(
+    () => GetFriendRequestsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RespondFriendRequestUseCase>(
+    () => RespondFriendRequestUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SendFriendRequestUseCase>(
+    () => SendFriendRequestUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SendInvitationsUseCase>(
+    () => SendInvitationsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetFriendProfileUseCase>(
+    () => GetFriendProfileUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RemoveFriendUseCase>(
+    () => RemoveFriendUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetMyInvitationCodeUseCase>(
+    () => GetMyInvitationCodeUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RedeemInvitationCodeUseCase>(
+    () => RedeemInvitationCodeUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetInvitationStatusUseCase>(
+    () => GetInvitationStatusUseCase(repository: getIt<FriendRepository>()),
   );
 
   getIt.registerLazySingleton<WeeklyQuestsLocalDataSource>(
