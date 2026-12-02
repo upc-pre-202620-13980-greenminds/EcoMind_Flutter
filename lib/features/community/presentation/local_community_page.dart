@@ -7,6 +7,7 @@ import '../domain/community_post.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_feed_cards.dart';
 import 'community_goal_card.dart';
+import 'community_goal_view_model.dart';
 import 'community_widgets.dart';
 import 'post_reactions_dialog.dart';
 
@@ -22,6 +23,7 @@ class LocalCommunityPage extends StatefulWidget {
     this.onMore,
     this.onLeave,
     this.isLeaving = false,
+    this.isActive = true,
   });
 
   final Community community;
@@ -31,26 +33,48 @@ class LocalCommunityPage extends StatefulWidget {
   final VoidCallback? onMore;
   final VoidCallback? onLeave;
   final bool isLeaving;
+  final bool isActive;
 
   @override
   State<LocalCommunityPage> createState() => _LocalCommunityPageState();
 }
 
-class _LocalCommunityPageState extends State<LocalCommunityPage> {
+class _LocalCommunityPageState extends State<LocalCommunityPage>
+    with WidgetsBindingObserver {
   final _search = TextEditingController();
   String _query = '';
   _CommunitySection _section = _CommunitySection.events;
   late Future<List<CommunityEvent>> _events = widget.repository.getEvents(
     widget.community.id,
   );
-  late Future<CommunityGoal?> _goal = widget.repository.getGoal(
-    widget.community.id,
+  late final CommunityGoalViewModel _goal = CommunityGoalViewModel(
+    communityId: widget.community.id,
+    isTopicCommunity: widget.community.isTopic,
+    repository: widget.repository,
   );
   late final Future<bool> _permission = widget.repository
       .canCreateTopicCommunity();
   Future<List<CommunityAchievement>>? _awards;
   Future<List<CommunityPost>>? _news;
   final _reactionCounts = <int, int>{};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _goal.refresh();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.isActive) _goal.refresh();
+  }
+
+  @override
+  void didUpdateWidget(covariant LocalCommunityPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isActive && widget.isActive) _goal.refresh();
+  }
 
   Future<void> _openReactions(int postId) async {
     final communityId = widget.community.id;
@@ -70,6 +94,8 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _goal.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -107,16 +133,9 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
     } catch (_) {}
   }
 
-  void _reloadGoal() {
-    setState(() {
-      _goal = widget.repository.getGoal(widget.community.id);
-    });
-  }
-
   Future<void> _refresh() async {
-    _reloadGoal();
     try {
-      await Future.wait<Object?>([_goal, _reloadSection()]);
+      await Future.wait<Object?>([_goal.refresh(), _reloadSection()]);
     } catch (_) {}
   }
 
@@ -209,33 +228,7 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
                   ],
                 ),
                 const SizedBox(height: 2),
-                FutureBuilder<CommunityGoal?>(
-                  future: _goal,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done &&
-                        !snapshot.hasData) {
-                      return const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 32),
-                        child: Center(
-                          child: SizedBox.square(
-                            dimension: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: communityPrimary,
-                            ),
-                          ),
-                        ),
-                      );
-                    }
-                    if (snapshot.hasError) {
-                      return CommunityFailure(
-                        error: snapshot.error,
-                        onRetry: _reloadGoal,
-                      );
-                    }
-                    return CommunityGoalCard(goal: snapshot.data);
-                  },
-                ),
+                CommunityGoalCard(viewModel: _goal),
               ],
             ),
           ),

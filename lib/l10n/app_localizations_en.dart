@@ -1351,6 +1351,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityNoEvents => 'No events to show.';
 
   @override
+  String goalFlowTitle(int target, String topic) {
+    return 'Community Goal: Complete $target $topic Quests';
+  }
+
+  @override
+  String get goalFlowLoading => 'Loading community goal...';
+
+  @override
+  String get goalFlowProgress => 'Progress';
+
+  @override
+  String goalFlowCount(int progress, int target) {
+    return '$progress out of $target';
+  }
+
+  @override
+  String goalFlowParticipants(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get goalFlowExpand => 'Show goal details';
+
+  @override
+  String get goalFlowCollapse => 'Hide goal details';
+
+  @override
+  String get goalFlowCreate => 'Create';
+
+  @override
+  String get goalFlowJoin => 'Join';
+
+  @override
+  String get goalFlowJoined => 'You joined this goal';
+
+  @override
+  String get goalFlowOtherActive =>
+      'You already participate in another active goal.';
+
+  @override
+  String get goalFlowRefresh => 'Refresh';
+
+  @override
+  String get goalFlowCreateTitle => 'Create community goal';
+
+  @override
+  String get goalFlowChooseTopic => 'Choose a topic';
+
+  @override
+  String goalFlowTargetPreview(int members, int target) {
+    return '$members members × 10 = $target Quests. The final target is calculated when the goal is created.';
+  }
+
+  @override
+  String get goalFlowAutoJoin =>
+      'You will join automatically. The target stays fixed after creation.';
+
+  @override
+  String get goalFlowError =>
+      'Could not update the goal. Refresh to check its current state.';
+
+  @override
+  String get goalFlowWater => 'Water';
+
+  @override
+  String get goalFlowEnergy => 'Energy';
+
+  @override
+  String get goalFlowRecycle => 'Recycling';
+
+  @override
+  String get goalFlowCancel => 'Cancel';
+
+  @override
   String get communityNoGoal => 'No active community goal.';
 
   @override
