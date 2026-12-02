@@ -716,6 +716,8 @@
   "settingsSignOutFailed": "No se pudo eliminar tu sesión de este dispositivo. Inténtalo de nuevo.",
   "settingsHelpSupport": "Ayuda y soporte",
   "helpSupportTitle": "Ayuda y soporte",
+  "helpContactTitle": "Contactar con soporte",
+  "helpContactDetails": "Contacta al coordinador de EcoMind por el canal donde recibiste la aplicación. Indica en qué pantalla ocurrió el problema y qué pasos seguiste. Mantén en privado tu contraseña y tus códigos de verificación.",
   "helpSupportQuestion": "¿Cómo podemos ayudarte?",
   "faqTitle": "Preguntas frecuentes",
   "faqSubtitle": "Respuestas organizadas por categoría",

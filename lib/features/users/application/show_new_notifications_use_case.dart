@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/domain/app_notification.dart';
 import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
@@ -18,18 +19,29 @@ class ShowNewNotificationsUseCase {
 
   Future<void> execute(
     List<AppNotification> notifications,
-    String languageTag,
-  ) async {
+    String languageTag, {
+    Session? expectedSession,
+  }) async {
     final session = await sessionRepository.getSession();
-    if (session == null || notifications.isEmpty) {
+    if (session == null ||
+        (expectedSession != null &&
+            (session.accountId != expectedSession.accountId ||
+                session.accessToken != expectedSession.accessToken))) {
       return;
     }
-    final newest = notifications
-        .map((notification) => notification.id)
-        .reduce((a, b) => a > b ? a : b);
+    final newest = notifications.fold(
+      0,
+      (latest, notification) =>
+          notification.id > latest ? notification.id : latest,
+    );
     final lastShown = await shownRepository.getLastShownId(session.accountId);
+    final current = await sessionRepository.getSession();
+    if (current?.accountId != session.accountId ||
+        current?.accessToken != session.accessToken) {
+      return;
+    }
 
-    // The first time nothing is shown, so an old inbox does not fill the phone with alerts
+    // An empty inbox also establishes a baseline so the first new alert can arrive.
     if (lastShown != null) {
       for (final notification in notifications) {
         if (!notification.isRead && notification.id > lastShown) {

@@ -2323,6 +2323,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpSupportTitle => 'Help & support';
 
   @override
+  String get helpContactTitle => 'Contact support';
+
+  @override
+  String get helpContactDetails =>
+      'Contact the EcoMind project coordinator through the channel where you received the app. Share the screen where the problem occurred and the steps to reproduce it. Keep your password and verification codes private.';
+
+  @override
   String get helpSupportQuestion => 'How can we help you?';
 
   @override

@@ -3,8 +3,6 @@ import 'package:ecomind_parents/features/iam/presentation/settings/settings_widg
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-// Help & support of the student app: for now it only leads to the frequently
-// asked questions; the Kotlin application has no contact data either
 class HelpSupportPage extends StatelessWidget {
   const new({super.key});
 
@@ -24,6 +22,21 @@ class HelpSupportPage extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const FaqPage()),
+              ),
+            ),
+            SettingsNavigationRow(
+              title: l10n.helpContactTitle,
+              onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SettingsScaffold(
+                    title: l10n.helpContactTitle,
+                    children: [
+                      const SizedBox(height: 16),
+                      SettingsDescription(text: l10n.helpContactDetails),
+                    ],
+                  ),
+                ),
               ),
             ),
           ],

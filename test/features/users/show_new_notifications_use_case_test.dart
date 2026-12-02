@@ -31,6 +31,15 @@ void main() {
       expect(shown.lastShown[7], 5);
     });
 
+    test('an empty inbox still allows the first new alert', () async {
+      await useCase.execute([], 'en');
+      expect(shown.lastShown[7], 0);
+
+      await useCase.execute([_notification(1)], 'en');
+
+      expect(notifier.shownIds, [1]);
+    });
+
     test('shows only the unread ones newer than the last alert', () async {
       shown.lastShown[7] = 5;
 

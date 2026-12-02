@@ -2349,6 +2349,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpSupportTitle => 'Ayuda y soporte';
 
   @override
+  String get helpContactTitle => 'Contactar con soporte';
+
+  @override
+  String get helpContactDetails =>
+      'Contacta al coordinador de EcoMind por el canal donde recibiste la aplicación. Indica en qué pantalla ocurrió el problema y qué pasos seguiste. Mantén en privado tu contraseña y tus códigos de verificación.';
+
+  @override
   String get helpSupportQuestion => '¿Cómo podemos ayudarte?';
 
   @override

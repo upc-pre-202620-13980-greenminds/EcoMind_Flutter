@@ -4057,6 +4057,18 @@ abstract class AppLocalizations {
   /// **'Help & support'**
   String get helpSupportTitle;
 
+  /// No description provided for @helpContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get helpContactTitle;
+
+  /// No description provided for @helpContactDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the EcoMind project coordinator through the channel where you received the app. Share the screen where the problem occurred and the steps to reproduce it. Keep your password and verification codes private.'**
+  String get helpContactDetails;
+
   /// No description provided for @helpSupportQuestion.
   ///
   /// In en, this message translates to:

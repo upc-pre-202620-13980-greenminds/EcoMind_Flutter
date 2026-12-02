@@ -86,7 +86,7 @@ class EcoTopBar extends StatelessWidget {
                     tooltip: unreadNotifications > 0
                         ? l10n.topBarNotificationsUnread(unreadNotifications)
                         : l10n.topBarNotifications,
-                    icon: bell(context),
+                    icon: ExcludeSemantics(child: bell(context)),
                   )
                 else
                   // Inside the inbox the bell has no action, so it is not a button

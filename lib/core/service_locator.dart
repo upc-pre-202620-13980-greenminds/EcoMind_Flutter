@@ -601,6 +601,7 @@ void setupDependencies() {
       markNotificationsShown: getIt<MarkNotificationsShownUseCase>(),
       requestNotificationPermission:
           getIt<RequestNotificationPermissionUseCase>(),
+      sessions: getIt<SessionRepository>(),
     ),
   );
 

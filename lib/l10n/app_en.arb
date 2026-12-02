@@ -1126,6 +1126,8 @@
   "settingsSignOutFailed": "Your session could not be removed from this device. Please try again.",
   "settingsHelpSupport": "Help & support",
   "helpSupportTitle": "Help & support",
+  "helpContactTitle": "Contact support",
+  "helpContactDetails": "Contact the EcoMind project coordinator through the channel where you received the app. Share the screen where the problem occurred and the steps to reproduce it. Keep your password and verification codes private.",
   "helpSupportQuestion": "How can we help you?",
   "faqTitle": "Frequently asked questions",
   "faqSubtitle": "Answers organized by category",

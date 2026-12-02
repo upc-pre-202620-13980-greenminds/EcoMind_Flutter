@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/domain/app_notification.dart';
 import 'package:ecomind_parents/features/users/domain/shown_notification_repository.dart';
@@ -9,9 +10,16 @@ class MarkNotificationsShownUseCase {
 
   const new({required this.shownRepository, required this.sessionRepository});
 
-  Future<void> execute(List<AppNotification> notifications) async {
+  Future<void> execute(
+    List<AppNotification> notifications, {
+    Session? expectedSession,
+  }) async {
     final session = await sessionRepository.getSession();
-    if (session == null || notifications.isEmpty) {
+    if (session == null ||
+        notifications.isEmpty ||
+        (expectedSession != null &&
+            (session.accountId != expectedSession.accountId ||
+                session.accessToken != expectedSession.accessToken))) {
       return;
     }
     final newest = notifications

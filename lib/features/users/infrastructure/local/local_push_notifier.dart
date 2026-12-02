@@ -38,11 +38,23 @@ class LocalPushNotifier implements PushNotifier {
     }
     await _initialize();
     // Android shows the dialog only from version 13 and until the parent answers
-    await plugin
+    final android = plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
+        >();
+    if (android != null) {
+      final locale = WidgetsBinding.instance.platformDispatcher.locale;
+      final l10n = lookupAppLocalizations(_localeOf(locale.languageCode));
+      await android.createNotificationChannel(
+        AndroidNotificationChannel(
+          _channelId,
+          l10n.notificationsChannelName,
+          description: l10n.notificationsChannelDescription,
+          importance: Importance.defaultImportance,
+        ),
+      );
+      await android.requestNotificationsPermission();
+    }
     await plugin
         .resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin
@@ -82,6 +94,8 @@ class LocalPushNotifier implements PushNotifier {
             priority: Priority.defaultPriority,
             styleInformation: BigTextStyleInformation(notification.message),
             autoCancel: true,
+            onlyAlertOnce: true,
+            visibility: NotificationVisibility.private,
           ),
           iOS: const DarwinNotificationDetails(),
         ),
