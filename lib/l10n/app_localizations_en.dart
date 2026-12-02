@@ -1040,6 +1040,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityFormCancel => 'Cancel';
 
   @override
+  String communityDirectoryLocality(String locality) {
+    return 'Locality: $locality';
+  }
+
+  @override
+  String get communityChangeLocality => 'Change';
+
+  @override
+  String get communityJoin => 'Join';
+
+  @override
+  String get communityEnter => 'Enter';
+
+  @override
+  String get communityDirectoryCommunities => 'Communities';
+
+  @override
+  String get communityDirectoryDiscover => 'Discover';
+
+  @override
+  String get communityDirectoryLocalEmpty =>
+      'No communities found. Try another search or change the locality.';
+
+  @override
+  String get communityDirectoryTopicEmpty =>
+      'No communities found in this view.';
+
+  @override
   String get communityLocal => 'Local Community';
 
   @override

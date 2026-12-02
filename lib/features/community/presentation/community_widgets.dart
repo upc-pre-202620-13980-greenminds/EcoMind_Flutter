@@ -152,27 +152,52 @@ class CommunitySearch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      textInputAction: TextInputAction.search,
-      onSubmitted: (_) => onSearch(),
-      decoration: InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-        prefixIcon: const Icon(Icons.search),
-        suffixIcon: IconButton(
-          tooltip: 'Buscar',
-          onPressed: onSearch,
-          icon: const Icon(Icons.arrow_forward),
+    return SizedBox(
+      height: 42,
+      child: TextField(
+        controller: controller,
+        style: const TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
         ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 12,
+        textInputAction: TextInputAction.search,
+        onSubmitted: (_) => onSearch(),
+        decoration: InputDecoration(
+          hintText: hint,
+          filled: true,
+          fillColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          isDense: true,
+          prefixIcon: Icon(
+            Icons.menu,
+            size: 22,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 42,
+            minHeight: 42,
+          ),
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 40,
+            minHeight: 42,
+          ),
+          suffixIcon: IconButton(
+            tooltip: AppLocalizations.of(context).communitySearch,
+            onPressed: onSearch,
+            icon: Icon(
+              Icons.search,
+              size: 24,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
         ),
       ),
     );

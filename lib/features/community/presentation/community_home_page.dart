@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ecomind_parents/l10n/app_localizations.dart';
 
 import '../application/can_create_topic_community_use_case.dart';
 import '../application/create_topic_community_use_case.dart';
@@ -6,6 +7,7 @@ import '../application/upload_community_icon_use_case.dart';
 import '../domain/community.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
+import 'community_directory_card.dart';
 import 'local_community_page.dart';
 import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
@@ -265,20 +267,43 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     );
   }
 
+  void _searchDirectory() {
+    setState(() => _query = _search.text.trim().toLowerCase());
+  }
+
   Widget _buildDirectory() {
+    final l10n = AppLocalizations.of(context);
     return RefreshIndicator(
       onRefresh: _reload,
+      color: communityPrimary,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => communityComingSoon(context),
-              child: const Text('Mis eventos'),
+          if (!_more) ...[
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => communityComingSoon(context),
+                style: TextButton.styleFrom(
+                  foregroundColor: communityPrimary,
+                  minimumSize: const Size(0, 30),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 0,
+                    vertical: 4,
+                  ),
+                  textStyle: const TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                child: Text(l10n.communityMyEvents),
+              ),
             ),
-          ),
+            const SizedBox(height: 12),
+          ],
           FutureBuilder<CommunityDirectory>(
             future: _directory,
             builder: (context, snapshot) => CommunitySelector(
@@ -288,88 +313,150 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
               moreEnabled: snapshot.data?.membershipIds.isNotEmpty ?? false,
             ),
           ),
-          const SizedBox(height: 16),
-          CommunitySearch(
-            controller: _search,
-            hint: 'Buscar comunidad',
-            onSearch: () {
-              setState(() => _query = _search.text.trim().toLowerCase());
-            },
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: CommunitySearch(
+                  controller: _search,
+                  hint: l10n.communitySearch,
+                  onSearch: _searchDirectory,
+                ),
+              ),
+              const SizedBox(width: 7),
+              if (_more)
+                SizedBox(
+                  width: 84,
+                  child: Column(
+                    children: [
+                      FutureBuilder<bool>(
+                        future: _permission,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState !=
+                              ConnectionState.done) {
+                            return const SizedBox(
+                              height: 20,
+                              child: Center(
+                                child: SizedBox(
+                                  height: 14,
+                                  width: 14,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                          if (snapshot.data != true) {
+                            return const SizedBox.shrink();
+                          }
+                          return _directoryButton(
+                            l10n.communityCreate,
+                            _joining ? null : _createCommunity,
+                            height: 20,
+                            fontSize: 11,
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      _directoryButton(
+                        _membersOnly
+                            ? l10n.communityDirectoryDiscover
+                            : l10n.communityDirectoryCommunities,
+                        () => setState(() => _membersOnly = !_membersOnly),
+                        height: 20,
+                        fontSize: 10.5,
+                      ),
+                    ],
+                  ),
+                )
+              else
+                SizedBox(
+                  width: 76,
+                  child: _directoryButton(
+                    l10n.communitySearch,
+                    _searchDirectory,
+                    height: 36,
+                    fontSize: 14,
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 12),
           if (_more) ...[
-            const SizedBox(height: 12),
-            SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, label: Text('Descubrir')),
-                ButtonSegment(value: true, label: Text('Mis comunidades')),
-              ],
-              selected: {_membersOnly},
-              onSelectionChanged: (value) =>
-                  setState(() => _membersOnly = value.single),
-            ),
             FutureBuilder<bool>(
               future: _permission,
               builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done) {
-                  return const LinearProgressIndicator();
-                }
-                if (snapshot.hasError) {
-                  return CommunityFailure(
-                    error: snapshot.error,
-                    onRetry: () {
-                      setState(() {
-                        _permission = widget.repository
-                            .canCreateTopicCommunity();
-                      });
-                    },
-                  );
-                }
-                if (snapshot.data != true) return const SizedBox.shrink();
-                return Align(
-                  alignment: Alignment.centerRight,
-                  child: FilledButton.icon(
-                    onPressed: _joining ? null : _createCommunity,
-                    icon: const Icon(Icons.add),
-                    label: const Text('Crear comunidad'),
-                  ),
+                if (!snapshot.hasError) return const SizedBox.shrink();
+                return CommunityFailure(
+                  error: snapshot.error,
+                  onRetry: () {
+                    setState(() {
+                      _permission = widget.repository.canCreateTopicCommunity();
+                    });
+                  },
                 );
               },
             ),
-          ],
-          if (!_more)
-            Align(
-              alignment: Alignment.centerRight,
+            const SizedBox(height: 14),
+          ] else ...[
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('Localidad: $_locality'),
+                  Text(
+                    l10n.communityDirectoryLocality(_locality),
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF73806A),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   TextButton(
                     onPressed: _joining ? null : _changeLocality,
-                    child: const Text('Cambiar'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: communityPrimary,
+                      minimumSize: const Size(0, 28),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 2,
+                      ),
+                      textStyle: const TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                    child: Text(l10n.communityChangeLocality),
                   ),
                 ],
               ),
             ),
-          if (_joining) const LinearProgressIndicator(),
-          const SizedBox(height: 12),
+            const SizedBox(height: 8),
+          ],
+          if (_joining) const LinearProgressIndicator(color: communityPrimary),
           FutureBuilder<CommunityDirectory>(
             future: _directory,
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) {
                 return const Padding(
                   padding: EdgeInsets.all(32),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(
+                    child: CircularProgressIndicator(color: communityPrimary),
+                  ),
                 );
               }
-
               if (snapshot.hasError) {
                 return CommunityFailure(
                   error: snapshot.error,
                   onRetry: _reload,
                 );
               }
-
               final directory = snapshot.data!;
               final communities = directory.communities
                   .where(
@@ -384,58 +471,35 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                                 _membersOnly),
                   )
                   .toList();
-
               if (communities.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
                     _more
-                        ? 'No se encontraron comunidades para esta vista.'
-                        : 'No se encontraron comunidades. '
-                              'Prueba otra búsqueda o cambia la localidad.',
+                        ? l10n.communityDirectoryTopicEmpty
+                        : l10n.communityDirectoryLocalEmpty,
                     textAlign: TextAlign.center,
                   ),
                 );
               }
-
               return Column(
                 children: [
                   for (final community in communities)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: CommunityCard(
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Row(
-                            children: [
-                              CommunityImage(url: community.iconUrl),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  community.name,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              FilledButton(
-                                onPressed: _joining
-                                    ? null
-                                    : () => _open(
-                                        community,
-                                        directory.membershipIds.contains(
-                                          community.id,
-                                        ),
-                                      ),
-                                child: Text(
-                                  directory.membershipIds.contains(community.id)
-                                      ? 'Entrar'
-                                      : 'Unirme',
-                                ),
-                              ),
-                            ],
-                          ),
+                      padding: EdgeInsets.only(
+                        left: _more ? 0 : 10,
+                        right: _more ? 0 : 10,
+                        bottom: 8,
+                      ),
+                      child: CommunityDirectoryCard(
+                        community: community,
+                        isMember: directory.membershipIds.contains(
+                          community.id,
+                        ),
+                        enabled: !_joining,
+                        onOpen: () => _open(
+                          community,
+                          directory.membershipIds.contains(community.id),
                         ),
                       ),
                     ),
@@ -447,4 +511,31 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
       ),
     );
   }
+
+  Widget _directoryButton(
+    String label,
+    VoidCallback? onPressed, {
+    required double height,
+    required double fontSize,
+  }) => SizedBox(
+    width: double.infinity,
+    height: height,
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: communityPrimary,
+        foregroundColor: Colors.white,
+        minimumSize: Size.zero,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: const StadiumBorder(),
+        textStyle: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: fontSize,
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+    ),
+  );
 }

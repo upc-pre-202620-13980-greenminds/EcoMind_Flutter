@@ -1891,6 +1891,54 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get communityFormCancel;
 
+  /// No description provided for @communityDirectoryLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality: {locality}'**
+  String communityDirectoryLocality(String locality);
+
+  /// No description provided for @communityChangeLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get communityChangeLocality;
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get communityJoin;
+
+  /// No description provided for @communityEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get communityEnter;
+
+  /// No description provided for @communityDirectoryCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get communityDirectoryCommunities;
+
+  /// No description provided for @communityDirectoryDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get communityDirectoryDiscover;
+
+  /// No description provided for @communityDirectoryLocalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found. Try another search or change the locality.'**
+  String get communityDirectoryLocalEmpty;
+
+  /// No description provided for @communityDirectoryTopicEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found in this view.'**
+  String get communityDirectoryTopicEmpty;
+
   /// No description provided for @communityLocal.
   ///
   /// In en, this message translates to:

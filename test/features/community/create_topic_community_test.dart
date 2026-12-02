@@ -68,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Más comunidades'));
     await tester.pumpAndSettle();
-    expect(find.text('Crear comunidad'), findsNothing);
+    expect(find.text('+ Crear'), findsNothing);
     expect(home.topicLoads, 0);
   });
 
@@ -87,7 +87,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Más comunidades'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Crear comunidad'));
+    await tester.tap(find.text('+ Crear'));
     await tester.pumpAndSettle();
     expect(find.text('Nueva comunidad'), findsOneWidget);
     await tester.ensureVisible(find.widgetWithText(FilledButton, 'Cancelar'));
@@ -95,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(home.creations, 0);
     expect(find.text('Nueva comunidad'), findsNothing);
-    await tester.tap(find.text('Crear comunidad'));
+    await tester.tap(find.text('+ Crear'));
     await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'Agua');
