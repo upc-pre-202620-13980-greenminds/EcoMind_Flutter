@@ -120,14 +120,6 @@
       }
     }
   },
-  "topBarEcopoints": "{count} ecopoints",
-  "@topBarEcopoints": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "profileTitle": "Your profile",
   "profileEdit": "Edit",
   "roleParent": "Parent",
@@ -507,5 +499,174 @@
   "communitySystemAuthor": "Community",
   "communityMemberAuthor": "Community member",
   "communityReactions": "{count} reactions",
-  "@communityReactions": {"placeholders":{"count":{"type":"int"}}}
+  "@communityReactions": {"placeholders":{"count":{"type":"int"}}},
+  "topBarStreak": "Streak: {count} days",
+  "@topBarStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partyInvitations": "Quest invitations",
+  "partyEmptyInvitations": "You have no pending invitations.",
+  "partyParticipants": "Participants",
+  "partyInviteFriends": "Invite friends",
+  "partyAccept": "Accept",
+  "partyDecline": "Decline",
+  "partyInvite": "Invite",
+  "partyInvited": "Invited",
+  "partyJoined": "Joined",
+  "partyUnavailable": "Unavailable",
+  "partyNoFriends": "You have no friends available to invite.",
+  "partySearch": "Search friends",
+  "partyNoMatches": "No friends found.",
+  "partyStart": "Start quest",
+  "partyLeave": "Leave session",
+  "partyRemove": "Remove",
+  "partyCancelSession": "Cancel session",
+  "partyOwner": "Organizer",
+  "partyPending": "Pending",
+  "partyAccepted": "Accepted",
+  "partyUser": "User {id}",
+  "partyError": "Could not update the session. Try again.",
+  "partyWaiting": "The organizer must start the session.",
+  "partyAcceptBlocked": "You already have an active session or quest. You cannot accept another invitation for this quest.",
+  "partyConfirmTitle": "Do you want to continue?",
+  "partyConfirm": "Continue",
+  "partyDismiss": "Go back",
+  "partyLeaveWarning": "You will leave the collaborative session.",
+  "partyRemoveWarning": "This participant will be removed from the session.",
+  "partyCancelWarning": "The session will be canceled for all participants.",
+  "partyStartWarning": "Starting will close pending invitations.",
+  "partyReceivedWarning": "Your pending invitations for this quest will become unavailable.",
+  "@partyUser": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "questsSessionExpired":"Your session has expired. Sign in again.",
+  "familyPlansTitle": "Family plans",
+  "familyPlanTitle": "Family plan #{id}",
+  "familyPlanCreate": "Create plan",
+  "familyPlanLoad": "Load",
+  "familyPlanSave": "Save",
+  "familyPlanActivate": "Activate plan",
+  "familyPlanComplete": "Complete plan",
+  "familyPlanEdit": "Edit plan",
+  "familyPlanDelete": "Delete plan",
+  "familyPlanCancel": "Cancel plan",
+  "familyPlanAddTab": "Add quests",
+  "familyPlanManageTab": "Manage plan",
+  "familyPlanAdd": "Add",
+  "familyPlanAdded": "Added",
+  "familyPlanRemove": "Remove",
+  "familyPlanMoveUp": "Move quest up",
+  "familyPlanMoveDown": "Move quest down",
+  "familyPlanSelection": "Selected quests: {count}",
+  "familyPlanEmptySelection": "Add at least one quest to activate the plan.",
+  "familyPlanEmpty": "There are no family plans yet.",
+  "familyPlanNoFamily": "Join or create a family from the Family tab to access its plans.",
+  "familyPlanParentOnly": "Only a family parent can create plans.",
+  "familyPlanOwnerOnly": "Only the plan owner can make changes.",
+  "familyPlanUnavailable": "This quest is no longer available.",
+  "familyPlanInactive": "This plan is no longer active. You can view its progress.",
+  "familyPlanSaved": "Plan saved.",
+  "familyPlanDraft": "Draft",
+  "familyPlanActive": "Active",
+  "familyPlanCompleted": "Completed",
+  "familyPlanCancelled": "Canceled",
+  "familyPlanDeleteWarning": "This draft and its quest selection will be deleted.",
+  "familyPlanCancelWarning": "The active plan will be canceled for the whole family. Recorded progress will be preserved.",
+  "familyPlanCompletedTitle": "Plan completed!",
+  "familyPlanCompletedMessage": "Your family has completed all the quests in this plan.",
+  "familyPlanReturn": "Return to plan",
+  "familyPlanViewActivities": "View activities",
+  "familyPlanProgress": "{completed} of {total} quests completed",
+  "familyPlanSearch": "Search family quests",
+  "familyPlanNoResults": "No family quests found.",
+  "familyPlanError": "Could not load or update the plan. Swipe to try again.",
+  "familyPlanList": "My family plans",
+  "@familyPlanTitle": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanProgress": {
+    "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
+    }
+  },
+  "familyPlanViewQuest": "View Quest",
+  "familyPlanQuestCount": "{count} planned quests",
+  "familyPlanStart": "Start",
+  "familyPlanLoadTitle": "Saved family plans",
+  "@familyPlanQuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyPlanNo": "No",
+  "familyPlanYes": "Yes",
+  "familyPlanView": "View family plan",
+  "familyPlanContinue": "Continue plan",
+  "familyPlanStarted":"Family quest started!",
+  "minigameTitle": "Collect waste",
+  "minigamePlay": "Start Minigame",
+  "minigameReplay": "Play again",
+  "minigameInstructions": "Tap the waste as it appears. Target score: {minScore}.",
+  "@minigameInstructions": {
+    "placeholders": {
+      "minScore": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameUnavailable": "This minigame is currently unavailable.",
+  "minigameTime": "{seconds} s remaining",
+  "@minigameTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameScore": "Game score: {score}",
+  "@minigameScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameBottle": "Collect bottle",
+  "minigameCan": "Collect can",
+  "minigamePaper": "Collect newspaper",
+  "minigameResult": "Round result",
+  "minigameZeroReward": "Try other minigames to keep earning ecopoints.",
+  "minigameUnsuccessful": "You missed the target score. No reward was awarded for this round.",
+  "minigameRewardPending": "Your score was recorded. The ecopoints are awaiting confirmation.",
+  "minigameCheckReward": "Check reward again",
+  "minigameStartError": "Couldn’t start the round.",
+  "minigameActiveAttempt": "You already have an active round. Open that challenge to play or cancel it.",
+  "minigameFinishError": "Couldn’t confirm the round result.",
+  "minigameCancelError": "Couldn’t cancel the round.",
+  "minigameSessionExpired": "Your session expired. Sign in again.",
+  "minigameConfirmedReward": "+{count} ecoPoints",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}},
+  "questsOfflineRejected": "The server could not accept these changes. Your saved answers remain on this device.",
+  "questsOfflinePending": "Completion pending sync. Rewards will be available after server confirmation.",
+  "questsOfflineEdited": "Changes saved on this device. They will sync when a connection is available."
 }

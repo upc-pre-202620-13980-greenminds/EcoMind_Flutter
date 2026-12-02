@@ -4,8 +4,9 @@ import 'package:ecomind_parents/core/widgets/primary_button.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quests_home_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_invitations_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_search_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_tile.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
@@ -18,13 +19,13 @@ class QuestsHomePage extends StatefulWidget {
     super.key,
     required this.profile,
     required this.familyViewModel,
-    required this.repository,
+    required this.viewModel,
     this.isActive = true,
   });
 
   final ProfileViewModel profile;
   final FamilyViewModel familyViewModel;
-  final QuestRepository repository;
+  final QuestsHomeViewModel viewModel;
   final bool isActive;
 
   @override
@@ -32,62 +33,69 @@ class QuestsHomePage extends StatefulWidget {
 }
 
 class _QuestsHomePageState extends State<QuestsHomePage> {
-  late Future<List<PendingQuest>> _pending = widget.repository.getPending();
-  late Future<List<Quest>> _catalog = widget.repository.getCatalog();
+  late final viewModel = widget.viewModel;
+  @override
+  void initState() {
+    super.initState();
+    viewModel.addListener(_changed);
+    unawaited(viewModel.refresh());
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    viewModel.removeListener(_changed);
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(QuestsHomePage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!oldWidget.isActive && widget.isActive) {
-      _pending = widget.repository.getPending();
+      unawaited(viewModel.loadPending());
     }
   }
 
-  void _reloadPending() {
-    setState(() {
-      _pending = widget.repository.getPending();
-    });
+  void _reloadPending() => unawaited(viewModel.loadPending());
+  Future<void> _reloadAfterActivity() async {
+    if (!mounted) return;
+    await Future.wait([viewModel.loadPending(), widget.profile.loadProfile()]);
   }
 
-  void _reloadCatalog() {
-    setState(() {
-      _catalog = widget.repository.getCatalog();
-    });
-  }
-
+  void _reloadCatalog() => unawaited(viewModel.loadCatalog());
   Future<void> _refresh() async {
-    setState(() {
-      _pending = widget.repository.getPending();
-      _catalog = widget.repository.getCatalog();
-    });
-    // The builders render each request's own error state.
-    await Future.wait<Object?>([
-      _pending,
-      _catalog,
-      widget.familyViewModel.loadFamily(),
-    ]).then<void>((_) {}, onError: (Object _) {});
+    viewModel.feature?.invalidateCatalog();
+    await Future.wait([
+      viewModel.refresh(),
+      widget.familyViewModel.loadFamily(preserveCurrent: true),
+      widget.profile.loadProfile(),
+    ]);
   }
 
   Future<void> _openQuest(Quest quest, {int? assignmentId}) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => QuestDetailsPage(
-          quest: quest,
-          repository: widget.repository,
-          assignmentId: assignmentId,
+          viewModel: viewModel.feature!.details(
+            quest,
+            assignmentId: assignmentId,
+          ),
         ),
       ),
     );
-    if (mounted) _reloadPending();
+    await _reloadAfterActivity();
   }
 
   Future<void> _search() async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) => QuestSearchPage(repository: widget.repository),
+        builder: (_) => QuestSearchPage(viewModel: viewModel.feature!.search()),
       ),
     );
-    if (mounted) _reloadPending();
+    await _reloadAfterActivity();
   }
 
   @override
@@ -105,28 +113,12 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
         padding: const EdgeInsets.symmetric(vertical: 26),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.menu_book),
-                title: const Text('Aprendizaje'),
-                subtitle: const Text('Explora materiales sobre sostenibilidad'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const LearningPage()),
-                ),
-              ),
-            ),
-          ),
-          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListenableBuilder(
               listenable: widget.profile,
               builder: (context, _) {
                 final state = widget.profile.state;
-                final name = state.isLoading
-                    ? null
-                    : state.profile?.name.trim();
+                final name = state.profile?.name.trim();
                 return Semantics(
                   header: true,
                   child: Text(
@@ -143,9 +135,9 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
               },
             ),
           ),
-          FutureBuilder<List<PendingQuest>>(
-            future: _pending,
-            builder: (context, snapshot) {
+          Builder(
+            builder: (context) {
+              final snapshot = viewModel.state.pending;
               final pending = snapshot.data ?? const <PendingQuest>[];
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -207,9 +199,9 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
                       ],
                     ),
                   ),
-                  FutureBuilder<List<Quest>>(
-                    future: _catalog,
-                    builder: (context, catalog) {
+                  Builder(
+                    builder: (context) {
+                      final catalog = viewModel.state.catalog;
                       if (catalog.hasError) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -253,58 +245,58 @@ class _QuestsHomePageState extends State<QuestsHomePage> {
               );
             },
           ),
-          ListenableBuilder(
-            listenable: widget.familyViewModel,
-            builder: (context, _) {
-              final members = widget.familyViewModel.state.family?.otherMembers;
-              if (members == null || members.isEmpty) {
-                return const SizedBox.shrink();
-              }
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 20,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        'My family activity',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: green,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 19,
-                        ),
-                      ),
-                    ),
-                    for (final member in members)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              member.name,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: green,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 19,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            'No registred activity',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+            child: _QuestCard(
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
                 ),
-              );
-            },
+                leading: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xff33aaff).withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(
+                    Icons.group_add_outlined,
+                    color: Color(0xff1682c4),
+                  ),
+                ),
+                title: Text(
+                  l10n.partyInvitations,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: green,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  await Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          QuestInvitationsPage(repository: viewModel.feature!),
+                    ),
+                  );
+                  await _reloadAfterActivity();
+                },
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.menu_book),
+                title: const Text('Aprendizaje'),
+                subtitle: const Text('Explora materiales sobre sostenibilidad'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const LearningPage()),
+                ),
+              ),
+            ),
           ),
         ],
       ),

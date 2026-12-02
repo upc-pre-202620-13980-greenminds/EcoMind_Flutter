@@ -326,11 +326,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String topBarEcopoints(int count) {
-    return '$count ecopoints';
-  }
-
-  @override
   String get profileTitle => 'Tu perfil';
 
   @override
@@ -1146,6 +1141,376 @@ class AppLocalizationsEs extends AppLocalizations {
   String communityReactions(int count) {
     return '$count reacciones';
   }
+
+  @override
+  String topBarStreak(int count) {
+    return 'Racha: $count días';
+  }
+
+  @override
+  String get partyInvitations => 'Invitaciones a misiones';
+
+  @override
+  String get partyEmptyInvitations => 'No tienes invitaciones pendientes.';
+
+  @override
+  String get partyParticipants => 'Participantes';
+
+  @override
+  String get partyInviteFriends => 'Invitar amigos';
+
+  @override
+  String get partyAccept => 'Aceptar';
+
+  @override
+  String get partyDecline => 'Rechazar';
+
+  @override
+  String get partyInvite => 'Invitar';
+
+  @override
+  String get partyInvited => 'Invitado';
+
+  @override
+  String get partyJoined => 'Participando';
+
+  @override
+  String get partyUnavailable => 'No disponible';
+
+  @override
+  String get partyNoFriends => 'No tienes amigos disponibles para invitar.';
+
+  @override
+  String get partySearch => 'Buscar amigos';
+
+  @override
+  String get partyNoMatches => 'No se encontraron amigos.';
+
+  @override
+  String get partyStart => 'Iniciar misión';
+
+  @override
+  String get partyLeave => 'Abandonar sesión';
+
+  @override
+  String get partyRemove => 'Retirar';
+
+  @override
+  String get partyCancelSession => 'Cancelar sesión';
+
+  @override
+  String get partyOwner => 'Organizador';
+
+  @override
+  String get partyPending => 'Pendiente';
+
+  @override
+  String get partyAccepted => 'Aceptado';
+
+  @override
+  String partyUser(int id) {
+    return 'Usuario $id';
+  }
+
+  @override
+  String get partyError =>
+      'No se pudo actualizar la sesión. Vuelve a intentarlo.';
+
+  @override
+  String get partyWaiting => 'El organizador debe iniciar la sesión.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'Ya tienes una sesión o misión activa. No puedes aceptar otra invitación para esta misión.';
+
+  @override
+  String get partyConfirmTitle => '¿Deseas continuar?';
+
+  @override
+  String get partyConfirm => 'Continuar';
+
+  @override
+  String get partyDismiss => 'Volver';
+
+  @override
+  String get partyLeaveWarning => 'Abandonarás la sesión colaborativa.';
+
+  @override
+  String get partyRemoveWarning =>
+      'Se retirará a este participante de la sesión.';
+
+  @override
+  String get partyCancelWarning =>
+      'Se cancelará la sesión para todos los participantes.';
+
+  @override
+  String get partyStartWarning =>
+      'Al iniciar, las invitaciones pendientes dejarán de estar disponibles.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Tus invitaciones pendientes para esta misión dejarán de estar disponibles.';
+
+  @override
+  String get questsSessionExpired =>
+      'Tu sesión venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get familyPlansTitle => 'Planes familiares';
+
+  @override
+  String familyPlanTitle(int id) {
+    return 'Plan familiar #$id';
+  }
+
+  @override
+  String get familyPlanCreate => 'Crear plan';
+
+  @override
+  String get familyPlanLoad => 'Cargar';
+
+  @override
+  String get familyPlanSave => 'Guardar';
+
+  @override
+  String get familyPlanActivate => 'Activar plan';
+
+  @override
+  String get familyPlanComplete => 'Completar plan';
+
+  @override
+  String get familyPlanEdit => 'Editar plan';
+
+  @override
+  String get familyPlanDelete => 'Eliminar plan';
+
+  @override
+  String get familyPlanCancel => 'Cancelar plan';
+
+  @override
+  String get familyPlanAddTab => 'Agregar retos';
+
+  @override
+  String get familyPlanManageTab => 'Gestionar plan';
+
+  @override
+  String get familyPlanAdd => 'Agregar';
+
+  @override
+  String get familyPlanAdded => 'Agregada';
+
+  @override
+  String get familyPlanRemove => 'Quitar';
+
+  @override
+  String get familyPlanMoveUp => 'Subir misión';
+
+  @override
+  String get familyPlanMoveDown => 'Bajar misión';
+
+  @override
+  String familyPlanSelection(int count) {
+    return 'Misiones seleccionadas: $count';
+  }
+
+  @override
+  String get familyPlanEmptySelection =>
+      'Agrega al menos una misión para activar el plan.';
+
+  @override
+  String get familyPlanEmpty => 'Todavía no hay planes familiares.';
+
+  @override
+  String get familyPlanNoFamily =>
+      'Únete a una familia o crea una desde la pestaña Familia para acceder a sus planes.';
+
+  @override
+  String get familyPlanParentOnly =>
+      'Solo un padre o madre de la familia puede crear planes.';
+
+  @override
+  String get familyPlanOwnerOnly =>
+      'Solo el responsable puede modificar este plan.';
+
+  @override
+  String get familyPlanUnavailable => 'Esta misión ya no está disponible.';
+
+  @override
+  String get familyPlanInactive =>
+      'Este plan ya no está activo. Puedes consultar su progreso.';
+
+  @override
+  String get familyPlanSaved => 'Plan guardado.';
+
+  @override
+  String get familyPlanDraft => 'Borrador';
+
+  @override
+  String get familyPlanActive => 'Activo';
+
+  @override
+  String get familyPlanCompleted => 'Completado';
+
+  @override
+  String get familyPlanCancelled => 'Cancelado';
+
+  @override
+  String get familyPlanDeleteWarning =>
+      'Se eliminará este borrador y su selección de misiones.';
+
+  @override
+  String get familyPlanCancelWarning =>
+      'Se cancelará el plan activo para toda la familia. Se conservará el progreso registrado.';
+
+  @override
+  String get familyPlanCompletedTitle => '¡Plan completado!';
+
+  @override
+  String get familyPlanCompletedMessage =>
+      'La familia ha completado todas las misiones de este plan.';
+
+  @override
+  String get familyPlanReturn => 'Volver al plan';
+
+  @override
+  String get familyPlanViewActivities => 'Ver actividades';
+
+  @override
+  String familyPlanProgress(int completed, int total) {
+    return '$completed de $total misiones completadas';
+  }
+
+  @override
+  String get familyPlanSearch => 'Buscar misiones familiares';
+
+  @override
+  String get familyPlanNoResults => 'No se encontraron misiones familiares.';
+
+  @override
+  String get familyPlanError =>
+      'No se pudo cargar o actualizar el plan. Desliza para volver a intentarlo.';
+
+  @override
+  String get familyPlanList => 'Mis planes familiares';
+
+  @override
+  String get familyPlanViewQuest => 'Ver reto';
+
+  @override
+  String familyPlanQuestCount(int count) {
+    return '$count retos planificados';
+  }
+
+  @override
+  String get familyPlanStart => 'Iniciar';
+
+  @override
+  String get familyPlanLoadTitle => 'Planes familiares guardados';
+
+  @override
+  String get familyPlanNo => 'No';
+
+  @override
+  String get familyPlanYes => 'Sí';
+
+  @override
+  String get familyPlanView => 'Ver plan familiar';
+
+  @override
+  String get familyPlanContinue => 'Continuar plan';
+
+  @override
+  String get familyPlanStarted => '¡Reto familiar iniciado!';
+
+  @override
+  String get minigameTitle => 'Recoge residuos';
+
+  @override
+  String get minigamePlay => 'Iniciar minijuego';
+
+  @override
+  String get minigameReplay => 'Volver a jugar';
+
+  @override
+  String minigameInstructions(int minScore) {
+    return 'Toca los residuos cuando aparezcan. Puntaje objetivo: $minScore.';
+  }
+
+  @override
+  String get minigameUnavailable =>
+      'Este minijuego no está disponible en este momento.';
+
+  @override
+  String minigameTime(int seconds) {
+    return 'Quedan $seconds s';
+  }
+
+  @override
+  String minigameScore(int score) {
+    return 'Puntaje de la partida: $score';
+  }
+
+  @override
+  String get minigameBottle => 'Recoger botella';
+
+  @override
+  String get minigameCan => 'Recoger lata';
+
+  @override
+  String get minigamePaper => 'Recoger periódico';
+
+  @override
+  String get minigameResult => 'Resultado de la partida';
+
+  @override
+  String get minigameZeroReward =>
+      'Prueba otros minijuegos para seguir sumando ecopuntos.';
+
+  @override
+  String get minigameUnsuccessful =>
+      'No alcanzaste el puntaje objetivo. Esta partida terminó sin recompensa.';
+
+  @override
+  String get minigameRewardPending =>
+      'Tu puntaje quedó registrado. Los ecopuntos están pendientes de confirmación.';
+
+  @override
+  String get minigameCheckReward => 'Consultar recompensa de nuevo';
+
+  @override
+  String get minigameStartError => 'No se pudo iniciar la partida.';
+
+  @override
+  String get minigameActiveAttempt =>
+      'Ya tienes una partida activa. Abre ese reto para jugarla o cancelarla.';
+
+  @override
+  String get minigameFinishError =>
+      'No se pudo confirmar el resultado de la partida.';
+
+  @override
+  String get minigameCancelError => 'No se pudo cancelar la partida.';
+
+  @override
+  String get minigameSessionExpired =>
+      'Tu sesión venció. Vuelve a iniciar sesión.';
+
+  @override
+  String minigameConfirmedReward(int count) {
+    return '+$count ecopuntos';
+  }
+
+  @override
+  String get questsOfflineRejected =>
+      'El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.';
+
+  @override
+  String get questsOfflinePending =>
+      'Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -1153,8 +1518,14 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   AppLocalizationsEs419() : super('es_419');
 
   @override
-  String get notificationsLabelQuests => 'MISIONES';
+  String get questsOfflineRejected =>
+      'El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.';
 
   @override
-  String get notificationsLabelLearning => 'APRENDIZAJE';
+  String get questsOfflinePending =>
+      'Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión.';
 }

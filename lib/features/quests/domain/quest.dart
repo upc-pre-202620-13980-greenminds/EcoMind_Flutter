@@ -11,6 +11,7 @@ class Quest {
     this.imageUrl,
     this.ecopoints = 0,
     this.gems = 0,
+    this.minigameId,
   });
 
   final int id;
@@ -24,6 +25,7 @@ class Quest {
   final String? imageUrl;
   final int ecopoints;
   final int gems;
+  final int? minigameId;
 
   bool get isDaily => type == 'DAILY_QUEST';
 
@@ -39,6 +41,10 @@ class QuestAssignment {
     this.progress = 0,
     this.collaborativeSessionId,
     this.endDate,
+    this.userId,
+    this.syncStatus,
+    this.confirmedEcopoints,
+    this.confirmedGems,
   });
 
   final int id;
@@ -47,6 +53,10 @@ class QuestAssignment {
   final double progress;
   final int? collaborativeSessionId;
   final DateTime? endDate;
+  final int? userId;
+  final String? syncStatus;
+  final int? confirmedEcopoints;
+  final int? confirmedGems;
 
   bool get isPending =>
       status == 'IN_PROGRESS' || status == 'READY_TO_COMPLETE';
@@ -77,4 +87,10 @@ class QuestActivity {
 typedef QuestDetails = ({
   QuestAssignment? assignment,
   List<QuestActivity> activities,
+});
+
+typedef QuestActivitySubmission = ({
+  QuestAssignment assignment,
+  bool isComplete,
+  String? response,
 });

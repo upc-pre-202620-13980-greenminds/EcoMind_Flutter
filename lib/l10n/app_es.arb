@@ -96,7 +96,6 @@
   "errorConnection": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
   "errorUnknown": "Ocurrió un problema. Inténtalo de nuevo.",
   "topBarGems": "{count} gemas",
-  "topBarEcopoints": "{count} ecopoints",
   "profileTitle": "Tu perfil",
   "profileEdit": "Editar",
   "roleParent": "Madre o padre",
@@ -325,5 +324,167 @@
   "communityFiltersPending": "Los filtros de eventos aún no están disponibles.",
   "communitySystemAuthor": "Comunidad",
   "communityMemberAuthor": "Miembro de la comunidad",
-  "communityReactions": "{count} reacciones"
+  "communityReactions": "{count} reacciones",
+  "topBarStreak": "Racha: {count} días",
+  "partyInvitations": "Invitaciones a misiones",
+  "partyEmptyInvitations": "No tienes invitaciones pendientes.",
+  "partyParticipants": "Participantes",
+  "partyInviteFriends": "Invitar amigos",
+  "partyAccept": "Aceptar",
+  "partyDecline": "Rechazar",
+  "partyInvite": "Invitar",
+  "partyInvited": "Invitado",
+  "partyJoined": "Participando",
+  "partyUnavailable": "No disponible",
+  "partyNoFriends": "No tienes amigos disponibles para invitar.",
+  "partySearch": "Buscar amigos",
+  "partyNoMatches": "No se encontraron amigos.",
+  "partyStart": "Iniciar misión",
+  "partyLeave": "Abandonar sesión",
+  "partyRemove": "Retirar",
+  "partyCancelSession": "Cancelar sesión",
+  "partyOwner": "Organizador",
+  "partyPending": "Pendiente",
+  "partyAccepted": "Aceptado",
+  "partyUser": "Usuario {id}",
+  "partyError": "No se pudo actualizar la sesión. Vuelve a intentarlo.",
+  "partyWaiting": "El organizador debe iniciar la sesión.",
+  "partyAcceptBlocked": "Ya tienes una sesión o misión activa. No puedes aceptar otra invitación para esta misión.",
+  "partyConfirmTitle": "¿Deseas continuar?",
+  "partyConfirm": "Continuar",
+  "partyDismiss": "Volver",
+  "partyLeaveWarning": "Abandonarás la sesión colaborativa.",
+  "partyRemoveWarning": "Se retirará a este participante de la sesión.",
+  "partyCancelWarning": "Se cancelará la sesión para todos los participantes.",
+  "partyStartWarning": "Al iniciar, las invitaciones pendientes dejarán de estar disponibles.",
+  "partyReceivedWarning": "Tus invitaciones pendientes para esta misión dejarán de estar disponibles.",
+  "@partyUser": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "questsSessionExpired":"Tu sesión venció. Vuelve a iniciar sesión.",
+  "familyPlansTitle": "Planes familiares",
+  "familyPlanTitle": "Plan familiar #{id}",
+  "familyPlanCreate": "Crear plan",
+  "familyPlanLoad": "Cargar",
+  "familyPlanSave": "Guardar",
+  "familyPlanActivate": "Activar plan",
+  "familyPlanComplete": "Completar plan",
+  "familyPlanEdit": "Editar plan",
+  "familyPlanDelete": "Eliminar plan",
+  "familyPlanCancel": "Cancelar plan",
+  "familyPlanAddTab": "Agregar retos",
+  "familyPlanManageTab": "Gestionar plan",
+  "familyPlanAdd": "Agregar",
+  "familyPlanAdded": "Agregada",
+  "familyPlanRemove": "Quitar",
+  "familyPlanMoveUp": "Subir misión",
+  "familyPlanMoveDown": "Bajar misión",
+  "familyPlanSelection": "Misiones seleccionadas: {count}",
+  "familyPlanEmptySelection": "Agrega al menos una misión para activar el plan.",
+  "familyPlanEmpty": "Todavía no hay planes familiares.",
+  "familyPlanNoFamily": "Únete a una familia o crea una desde la pestaña Familia para acceder a sus planes.",
+  "familyPlanParentOnly": "Solo un padre o madre de la familia puede crear planes.",
+  "familyPlanOwnerOnly": "Solo el responsable puede modificar este plan.",
+  "familyPlanUnavailable": "Esta misión ya no está disponible.",
+  "familyPlanInactive": "Este plan ya no está activo. Puedes consultar su progreso.",
+  "familyPlanSaved": "Plan guardado.",
+  "familyPlanDraft": "Borrador",
+  "familyPlanActive": "Activo",
+  "familyPlanCompleted": "Completado",
+  "familyPlanCancelled": "Cancelado",
+  "familyPlanDeleteWarning": "Se eliminará este borrador y su selección de misiones.",
+  "familyPlanCancelWarning": "Se cancelará el plan activo para toda la familia. Se conservará el progreso registrado.",
+  "familyPlanCompletedTitle": "¡Plan completado!",
+  "familyPlanCompletedMessage": "La familia ha completado todas las misiones de este plan.",
+  "familyPlanReturn": "Volver al plan",
+  "familyPlanViewActivities": "Ver actividades",
+  "familyPlanProgress": "{completed} de {total} misiones completadas",
+  "familyPlanSearch": "Buscar misiones familiares",
+  "familyPlanNoResults": "No se encontraron misiones familiares.",
+  "familyPlanError": "No se pudo cargar o actualizar el plan. Desliza para volver a intentarlo.",
+  "familyPlanList": "Mis planes familiares",
+  "@familyPlanTitle": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanProgress": {
+    "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
+    }
+  },
+  "familyPlanViewQuest": "Ver reto",
+  "familyPlanQuestCount": "{count} retos planificados",
+  "familyPlanStart": "Iniciar",
+  "familyPlanLoadTitle": "Planes familiares guardados",
+  "@familyPlanQuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyPlanNo": "No",
+  "familyPlanYes": "Sí",
+  "familyPlanView": "Ver plan familiar",
+  "familyPlanContinue": "Continuar plan",
+  "familyPlanStarted":"¡Reto familiar iniciado!",
+  "minigameTitle": "Recoge residuos",
+  "minigamePlay": "Iniciar minijuego",
+  "minigameReplay": "Volver a jugar",
+  "minigameInstructions": "Toca los residuos cuando aparezcan. Puntaje objetivo: {minScore}.",
+  "@minigameInstructions": {
+    "placeholders": {
+      "minScore": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameUnavailable": "Este minijuego no está disponible en este momento.",
+  "minigameTime": "Quedan {seconds} s",
+  "@minigameTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameScore": "Puntaje de la partida: {score}",
+  "@minigameScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameBottle": "Recoger botella",
+  "minigameCan": "Recoger lata",
+  "minigamePaper": "Recoger periódico",
+  "minigameResult": "Resultado de la partida",
+  "minigameZeroReward": "Prueba otros minijuegos para seguir sumando ecopuntos.",
+  "minigameUnsuccessful": "No alcanzaste el puntaje objetivo. Esta partida terminó sin recompensa.",
+  "minigameRewardPending": "Tu puntaje quedó registrado. Los ecopuntos están pendientes de confirmación.",
+  "minigameCheckReward": "Consultar recompensa de nuevo",
+  "minigameStartError": "No se pudo iniciar la partida.",
+  "minigameActiveAttempt": "Ya tienes una partida activa. Abre ese reto para jugarla o cancelarla.",
+  "minigameFinishError": "No se pudo confirmar el resultado de la partida.",
+  "minigameCancelError": "No se pudo cancelar la partida.",
+  "minigameSessionExpired": "Tu sesión venció. Vuelve a iniciar sesión.",
+  "minigameConfirmedReward": "+{count} ecopuntos",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}},
+  "questsOfflineRejected": "El servidor no pudo aceptar estos cambios. Tus respuestas guardadas se conservan en este dispositivo.",
+  "questsOfflinePending": "Finalización pendiente de sincronización. Las recompensas estarán disponibles tras la confirmación del servidor.",
+  "questsOfflineEdited": "Cambios guardados en este dispositivo. Se sincronizarán cuando haya conexión."
 }

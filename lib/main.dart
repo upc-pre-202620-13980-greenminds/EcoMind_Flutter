@@ -11,13 +11,21 @@ import 'package:ecomind_parents/features/iam/presentation/splash/splash_view_mod
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
+import 'features/quests/application/quest_sync_coordinator.dart';
+import 'features/quests/presentation/quest_sync_lifecycle.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   // Created first so the link that opened the application is not lost;
   // the stream emits that link and every link received later
   final appLinks = AppLinks();
   setupDependencies();
-  runApp(MainApp(links: appLinks.uriLinkStream));
+  runApp(
+    QuestSyncLifecycle(
+      coordinator: getIt<QuestSyncCoordinator>(),
+      child: MainApp(links: appLinks.uriLinkStream),
+    ),
+  );
 }
 
 class MainApp extends StatefulWidget {

@@ -441,9 +441,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
           ],
           if (_joining) const LinearProgressIndicator(color: communityPrimary),
           FutureBuilder<CommunityDirectory>(
+            key: ValueKey((_more, _locality)),
             future: _directory,
             builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
+              if (snapshot.connectionState != ConnectionState.done &&
+                  !snapshot.hasData) {
                 return const Padding(
                   padding: EdgeInsets.all(32),
                   child: Center(
@@ -451,7 +453,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                   ),
                 );
               }
-              if (snapshot.hasError) {
+              if (snapshot.hasError && !snapshot.hasData) {
                 return CommunityFailure(
                   error: snapshot.error,
                   onRetry: _reload,

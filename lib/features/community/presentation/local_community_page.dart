@@ -174,10 +174,19 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
                 FutureBuilder<CommunityGoal?>(
                   future: _goal,
                   builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done) {
+                    if (snapshot.connectionState != ConnectionState.done &&
+                        !snapshot.hasData) {
                       return const Padding(
                         padding: EdgeInsets.symmetric(vertical: 32),
-                        child: LinearProgressIndicator(color: communityPrimary),
+                        child: Center(
+                          child: SizedBox.square(
+                            dimension: 24,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: communityPrimary,
+                            ),
+                          ),
+                        ),
                       );
                     }
                     if (snapshot.hasError) {
@@ -380,7 +389,8 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
   }) => FutureBuilder<List<T>>(
     future: future,
     builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
+      if (snapshot.connectionState != ConnectionState.done &&
+          !snapshot.hasData) {
         return const Padding(
           padding: EdgeInsets.all(24),
           child: Center(
