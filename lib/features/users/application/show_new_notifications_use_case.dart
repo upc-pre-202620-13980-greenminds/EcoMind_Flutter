@@ -29,11 +29,10 @@ class ShowNewNotificationsUseCase {
                 session.accessToken != expectedSession.accessToken))) {
       return;
     }
-    final newest = notifications.fold(
-      0,
-      (latest, notification) =>
-          notification.id > latest ? notification.id : latest,
-    );
+    var newest = 0;
+    for (final notification in notifications) {
+      if (notification.id > newest) newest = notification.id;
+    }
     final lastShown = await shownRepository.getLastShownId(session.accountId);
     final current = await sessionRepository.getSession();
     if (current?.accountId != session.accountId ||

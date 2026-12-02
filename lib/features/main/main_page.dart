@@ -117,7 +117,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
     final languageTag = Localizations.localeOf(context).toLanguageTag();
     if (languageTag != loadedLanguageTag) {
       loadedLanguageTag = languageTag;
-      unawaited(notificationsViewModel.loadNotifications(languageTag));
+      notificationsViewModel.loadNotifications(languageTag);
     }
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     if (lifecycle == null || lifecycle == AppLifecycleState.resumed) {
@@ -133,13 +133,13 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
       return;
     }
     if (loadedLanguageTag == null) return;
-    unawaited(notificationsViewModel.refresh());
+    notificationsViewModel.refresh();
     _startNotificationRefresh();
   }
 
   void _startNotificationRefresh() {
     _notificationRefresh ??= Timer.periodic(const Duration(seconds: 30), (_) {
-      unawaited(notificationsViewModel.refresh());
+      notificationsViewModel.refresh();
     });
   }
 

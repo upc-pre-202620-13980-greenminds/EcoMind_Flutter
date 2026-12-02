@@ -54,18 +54,25 @@ class AppPreferencesViewModel extends ChangeNotifier {
 
   Future<void> _save(Future<void> Function() write) {
     final revision = ++_saveRevision;
-    // A slow write from an earlier selection must finish before the next one.
-    final saving = _pendingSave.then((_) async {
-      try {
-        await write();
-      } catch (_) {
-        if (revision != _saveRevision) return;
-        _state = _state.copyWith(saveFailed: true);
-        notifyListeners();
-      }
-    });
+    final saving = _saveAfter(_pendingSave, write, revision);
     _pendingSave = saving;
     notifyListeners();
     return saving;
+  }
+
+  Future<void> _saveAfter(
+    Future<void> previous,
+    Future<void> Function() write,
+    int revision,
+  ) async {
+    // A slow write from an earlier selection must finish before the next one.
+    await previous;
+    try {
+      await write();
+    } catch (_) {
+      if (revision != _saveRevision) return;
+      _state = _state.copyWith(saveFailed: true);
+      notifyListeners();
+    }
   }
 }

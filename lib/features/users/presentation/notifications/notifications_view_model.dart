@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/application/get_visible_notifications_use_case.dart';
@@ -109,7 +107,7 @@ class NotificationsViewModel extends ChangeNotifier {
     _isInboxOpen = true;
     final session = _loadedSession;
     if (session != null) _queueAlerts(_state.notifications, session);
-    unawaited(_requestPermission());
+    _requestPermission();
   }
 
   void closeInbox() {
@@ -153,28 +151,28 @@ class NotificationsViewModel extends ChangeNotifier {
   // except the ones the parent is already seeing in the inbox. An alert that
   // fails never changes the bell or the inbox.
   void _queueAlerts(List<AppNotification> notifications, Session session) {
-    final scope = _scope;
-    final languageTag = _languageTag;
-    final seenInInbox = _isInboxOpen;
-    _alertUpdates = _alertUpdates.then((_) async {
-      if (scope != _scope) return;
-      await _updateAlerts(
-        notifications,
-        session,
-        languageTag,
-        seenInInbox || _isInboxOpen,
-      );
-    });
+    _alertUpdates = _updateAlerts(
+      _alertUpdates,
+      notifications,
+      session,
+      _languageTag,
+      _scope,
+      seenInInbox: _isInboxOpen,
+    );
   }
 
   Future<void> _updateAlerts(
+    Future<void> previous,
     List<AppNotification> notifications,
     Session session,
     String languageTag,
-    bool seenInInbox,
-  ) async {
+    int scope, {
+    required bool seenInInbox,
+  }) async {
+    await previous;
+    if (scope != _scope) return;
     try {
-      if (seenInInbox) {
+      if (seenInInbox || _isInboxOpen) {
         await markNotificationsShown.execute(
           notifications,
           expectedSession: session,
