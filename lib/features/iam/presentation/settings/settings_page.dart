@@ -1,4 +1,5 @@
 import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/iam/presentation/help/help_support_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/language_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/preference_names.dart';
@@ -105,6 +106,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsNavigationRow(
                   title: l10n.termsTitle,
                   onTap: () => openPage(const TermsPage()),
+                ),
+                SettingsNavigationRow(
+                  title: l10n.settingsHelpSupport,
+                  onTap: () => openPage(const HelpSupportPage()),
                 ),
               ],
             ),

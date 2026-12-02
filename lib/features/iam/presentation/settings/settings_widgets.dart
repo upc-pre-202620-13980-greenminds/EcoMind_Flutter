@@ -104,15 +104,24 @@ class SettingsGroup extends StatelessWidget {
 
 // Row that opens another screen: title, current value and an arrow (frame 69)
 class SettingsNavigationRow extends StatelessWidget {
-  const new({super.key, required this.title, required this.onTap, this.value});
+  const new({
+    super.key,
+    required this.title,
+    required this.onTap,
+    this.value,
+    this.subtitle,
+  });
   final String title;
   final VoidCallback onTap;
   final String? value;
+  // Gray line under the title, such as in Help & support
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final currentValue = value;
+    final description = subtitle;
 
     return Semantics(
       button: true,
@@ -125,13 +134,28 @@ class SettingsNavigationRow extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 14,
-                      color: colorScheme.onSurface,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 2,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 14,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                      if (description != null)
+                        Text(
+                          description,
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 12,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
                 if (currentValue != null)

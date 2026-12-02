@@ -4044,6 +4044,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session could not be removed from this device. Please try again.'**
   String get settingsSignOutFailed;
+
+  /// No description provided for @settingsHelpSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get settingsHelpSupport;
+
+  /// No description provided for @helpSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get helpSupportTitle;
+
+  /// No description provided for @helpSupportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help you?'**
+  String get helpSupportQuestion;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get faqTitle;
+
+  /// No description provided for @faqSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers organized by category'**
+  String get faqSubtitle;
+
+  /// No description provided for @faqEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No frequently asked questions available'**
+  String get faqEmpty;
+
+  /// No description provided for @faqBackToQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the questions'**
+  String get faqBackToQuestions;
+
+  /// No description provided for @faqCategoryGettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get faqCategoryGettingStarted;
+
+  /// No description provided for @faqCategoryEcopointsRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoPoints and ranking'**
+  String get faqCategoryEcopointsRanking;
+
+  /// No description provided for @faqCategoryGemsStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Gems and store'**
+  String get faqCategoryGemsStore;
+
+  /// No description provided for @faqCategoryFamilyCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and community'**
+  String get faqCategoryFamilyCommunity;
+
+  /// No description provided for @faqWhatIsEcoMindQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is EcoMind?'**
+  String get faqWhatIsEcoMindQuestion;
+
+  /// No description provided for @faqWhatIsEcoMindAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoMind turns sustainable habits into quests, learning and rewards to help you take care of the planet.'**
+  String get faqWhatIsEcoMindAnswer;
+
+  /// No description provided for @faqCompleteQuestQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I complete a quest?'**
+  String get faqCompleteQuestQuestion;
+
+  /// No description provided for @faqCompleteQuestAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Quests, select an activity, read its instructions and complete each goal. When you finish, confirm the quest to receive your EcoPoints.'**
+  String get faqCompleteQuestAnswer;
+
+  /// No description provided for @faqEarnEcopointsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I earn EcoPoints?'**
+  String get faqEarnEcopointsQuestion;
+
+  /// No description provided for @faqEarnEcopointsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn EcoPoints by completing quests, learning activities and minigames. Try different activities to keep increasing your score.'**
+  String get faqEarnEcopointsAnswer;
+
+  /// No description provided for @faqRankingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who appears in the ranking?'**
+  String get faqRankingQuestion;
+
+  /// No description provided for @faqRankingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The ranking shows participants by the chosen scope and period: local, global, friends or families; daily, weekly, monthly or all time.'**
+  String get faqRankingAnswer;
+
+  /// No description provided for @faqGetGemsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I get gems?'**
+  String get faqGetGemsQuestion;
+
+  /// No description provided for @faqGetGemsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get gems through rewards and the packs available in the store. They are used to buy avatars, cosmetics and boosters.'**
+  String get faqGetGemsAnswer;
+
+  /// No description provided for @faqCommunityEventQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I take part in a community event?'**
+  String get faqCommunityEventQuestion;
+
+  /// No description provided for @faqCommunityEventAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.'**
+  String get faqCommunityEventAnswer;
 }
 
 class _AppLocalizationsDelegate
