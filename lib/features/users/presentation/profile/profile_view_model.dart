@@ -1,4 +1,6 @@
 import 'package:ecomind_parents/features/iam/application/sign_out_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/get_equipped_cosmetics_use_case.dart';
+import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 import 'package:ecomind_parents/features/users/application/get_commitment_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_current_profile_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_my_achievements_use_case.dart';
@@ -13,18 +15,24 @@ class ProfileViewModel extends ChangeNotifier {
   final SignOutUseCase signOutUseCase;
   final GetCommitmentUseCase getCommitment;
   final GetMyAchievementsUseCase getMyAchievements;
+  final GetEquippedCosmeticsUseCase getEquippedCosmetics;
 
   new({
     required this.getCurrentProfile,
     required this.signOutUseCase,
     required this.getCommitment,
     required this.getMyAchievements,
+    required this.getEquippedCosmetics,
   });
 
   ProfileState _state = ProfileState();
   ProfileState get state => _state;
+  int _profileRequest = 0;
+  bool _signingOut = false;
 
   Future<void> loadProfile() async {
+    if (_signingOut) return;
+    final request = ++_profileRequest;
     _state = _state.copyWith(isLoading: true, isSessionExpired: false);
     notifyListeners();
 
@@ -32,19 +40,23 @@ class ProfileViewModel extends ChangeNotifier {
       final profile = await getCurrentProfile.execute();
       // The commitment is on the device, so it is read with the profile
       final commitment = await getCommitment.execute();
+      if (request != _profileRequest) return;
       _state = _state.copyWith(
         profile: profile,
         isLoading: false,
         commitment: commitment,
       );
     } on UsersException catch (e) {
+      if (request != _profileRequest) return;
       if (e.error == UsersError.sessionExpired) {
         await signOutUseCase.execute();
+        if (request != _profileRequest) return;
         _state = ProfileState(isSessionExpired: true);
       } else {
         _state = _state.copyWith(isLoading: false, errorMessage: e.error);
       }
     } catch (e) {
+      if (request != _profileRequest) return;
       _state = _state.copyWith(
         isLoading: false,
         errorMessage: UsersError.unknown,
@@ -53,12 +65,27 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
 
     if (_state.profile != null) {
-      await _loadAchievements();
+      await Future.wait<void>([
+        _loadEquippedCosmetics(request),
+        _loadAchievements(request),
+      ]);
     }
   }
 
+  Future<void> _loadEquippedCosmetics(int request) async {
+    EquippedCosmetics equipped;
+    try {
+      equipped = await getEquippedCosmetics.execute();
+    } catch (_) {
+      equipped = const EquippedCosmetics();
+    }
+    if (request != _profileRequest) return;
+    _state = _state.copyWith(equippedCosmetics: equipped);
+    notifyListeners();
+  }
+
   // A failure only hides the list of medals, the rest of the profile stays
-  Future<void> _loadAchievements() async {
+  Future<void> _loadAchievements(int request) async {
     _state = _state.copyWith(
       isLoadingAchievements: true,
       achievementsFailed: false,
@@ -67,11 +94,13 @@ class ProfileViewModel extends ChangeNotifier {
 
     try {
       final achievements = await getMyAchievements.execute();
+      if (request != _profileRequest) return;
       _state = _state.copyWith(
         isLoadingAchievements: false,
         achievements: achievements,
       );
     } catch (e) {
+      if (request != _profileRequest) return;
       _state = _state.copyWith(
         isLoadingAchievements: false,
         achievementsFailed: true,
@@ -98,9 +127,16 @@ class ProfileViewModel extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
-    await signOutUseCase.execute();
-    // This ViewModel lives for the whole application: the next user starts empty
+    if (_signingOut) return;
+    _signingOut = true;
+    // Ignore any refresh still running for this account.
+    _profileRequest++;
     _state = ProfileState();
     notifyListeners();
+    try {
+      await signOutUseCase.execute();
+    } finally {
+      _signingOut = false;
+    }
   }
 }

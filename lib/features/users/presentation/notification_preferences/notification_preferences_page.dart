@@ -7,7 +7,12 @@ import 'package:flutter/material.dart';
 // Frame 83 for a parent and frame 70 for a student
 class NotificationPreferencesPage extends StatefulWidget {
   final NotificationPreferencesViewModel viewModel;
-  const new({super.key, required this.viewModel});
+  final bool isInsideSettings;
+  const new({
+    super.key,
+    required this.viewModel,
+    this.isInsideSettings = false,
+  });
 
   @override
   State<NotificationPreferencesPage> createState() =>
@@ -20,6 +25,7 @@ class _NotificationPreferencesPageState
   void initState() {
     super.initState();
     widget.viewModel.loadPreferences();
+    widget.viewModel.requestPermission();
   }
 
   @override
@@ -30,6 +36,7 @@ class _NotificationPreferencesPageState
     return SecondaryScaffold(
       title: l10n.preferencesTitle,
       isInsideInbox: true,
+      isInsideSettings: widget.isInsideSettings,
       body: ListenableBuilder(
         listenable: viewModel,
         builder: (context, child) {

@@ -10,6 +10,8 @@ class UserProfile {
   final int gemBalance;
   // Avatar equipped in Store; null shows the initials
   final String? avatarImageReference;
+  // Code a friend uses to send a request; it goes in the shared profile
+  final String? invitationCode;
 
   const new({
     required this.id,
@@ -20,6 +22,7 @@ class UserProfile {
     required this.ecopoints,
     required this.gemBalance,
     this.avatarImageReference,
+    this.invitationCode,
   });
 
   // Only the name can be edited; the rest comes from other contexts
@@ -33,6 +36,7 @@ class UserProfile {
       ecopoints: ecopoints,
       gemBalance: gemBalance,
       avatarImageReference: avatarImageReference,
+      invitationCode: invitationCode,
     );
   }
 }

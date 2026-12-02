@@ -1,3 +1,5 @@
+import 'quest_test_dependencies.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/service_locator.dart';
@@ -21,6 +23,9 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_view
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'quest_party_panel_test.dart' show FakeParty;
+import 'family_plan_fakes.dart' show FakeFamilyPlans;
 
 void main() {
   final profile = _Profile();
@@ -52,7 +57,7 @@ void main() {
             child: QuestsHomePage(
               profile: profile,
               familyViewModel: familyViewModel,
-              repository: quests,
+              viewModel: homeModel(quests),
             ),
           ),
         ),
@@ -62,8 +67,9 @@ void main() {
   }
 
   testWidgets(
-    'shows progress, grouped history and the family plan placeholder',
+    'shows progress, grouped history and opens the family plan builder',
     (tester) async {
+      var rewardRefreshes = 0;
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -75,7 +81,12 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: QuestProgressPage(repository: _Quests(hasPending: true)),
+            body: QuestProgressPage(
+              viewModel: progressModel(_Quests(hasPending: true)),
+              onRewardsChanged: () async {
+                rewardRefreshes++;
+              },
+            ),
           ),
         ),
       );
@@ -92,9 +103,10 @@ void main() {
 
       await tester.tap(find.text('Create family plan'));
       await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
-      await tester.pageBack();
+      expect(find.text('Add quests'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.chevron_left));
       await tester.pumpAndSettle();
+      expect(rewardRefreshes, 1);
 
       final history = find.text('View history');
       await tester.scrollUntilVisible(history, 150);
@@ -123,8 +135,10 @@ void main() {
         home: Scaffold(
           body: ValueListenableBuilder(
             valueListenable: active,
-            builder: (context, isActive, _) =>
-                QuestProgressPage(repository: quests, isActive: isActive),
+            builder: (context, isActive, _) => QuestProgressPage(
+              isActive: isActive,
+              viewModel: progressModel(quests),
+            ),
           ),
         ),
       ),
@@ -170,6 +184,28 @@ void main() {
       find.byType(CheckboxListTile),
     );
     expect(activity.value, isTrue);
+  });
+
+  testWidgets('keeps invitations above learning and opens the restored inbox', (
+    tester,
+  ) async {
+    await openHome(tester, _Quests(hasPending: false));
+    final learning = find.text('Aprendizaje');
+    await tester.scrollUntilVisible(
+      learning,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final invitations = find.text('Invitaciones a misiones');
+    expect(invitations, findsOneWidget);
+    expect(
+      tester.getTopLeft(invitations).dy,
+      lessThan(tester.getTopLeft(learning).dy),
+    );
+    await tester.ensureVisible(invitations);
+    await tester.tap(invitations);
+    await tester.pumpAndSettle();
+    expect(find.text('No tienes invitaciones pendientes.'), findsOneWidget);
   });
 
   testWidgets('omits the pending section and opens title search', (
@@ -239,7 +275,7 @@ void main() {
     },
   );
 
-  testWidgets('shows each family member’s activity section inline', (
+  testWidgets('hides family activity when members have no activity records', (
     tester,
   ) async {
     await openHome(
@@ -278,19 +314,10 @@ void main() {
       ),
     );
 
-    await tester.scrollUntilVisible(
-      find.text('Mateo'),
-      150,
-      scrollable: find.byWidgetPredicate(
-        (widget) =>
-            widget is Scrollable && widget.axisDirection == AxisDirection.down,
-      ),
-    );
-    expect(find.text('My family activity'), findsOneWidget);
-    expect(find.text('Lucía'), findsOneWidget);
-    expect(find.text('Mateo'), findsOneWidget);
-    expect(find.text('Diego'), findsNothing);
-    expect(find.text('No registred activity'), findsNWidgets(2));
+    expect(find.text('My family activity'), findsNothing);
+    expect(find.text('Lucía'), findsNothing);
+    expect(find.text('Mateo'), findsNothing);
+    expect(find.text('No registred activity'), findsNothing);
   });
 
   testWidgets('shows detail, activities and rewards in separate stages', (
@@ -339,6 +366,10 @@ void main() {
     expect(find.text('¡Reto completado!\n¡Buen trabajo!'), findsOneWidget);
     expect(find.text('+20 EcoPoints'), findsOneWidget);
     expect(find.text('+3 gemas'), findsOneWidget);
+    final previousProfileLoads = profile.loads;
+    await tester.tap(find.text('¡Genial!'));
+    await tester.pumpAndSettle();
+    expect(profile.loads, previousProfileLoads + 1);
   });
 }
 
@@ -354,6 +385,12 @@ class _FamilyViewModel extends ChangeNotifier implements FamilyViewModel {
 }
 
 class _Profile extends ChangeNotifier implements ProfileViewModel {
+  int loads = 0;
+  @override
+  Future<void> loadProfile() async {
+    loads++;
+  }
+
   @override
   final state = const ProfileState(
     profile: UserProfile(
@@ -380,7 +417,14 @@ class _Notifications extends ChangeNotifier implements NotificationsViewModel {
 }
 
 class _Quests implements QuestRepository {
+  @override
+  void invalidateCatalog() {}
   _Quests({required this.hasPending, this.hasDaily = false});
+
+  @override
+  final collaborative = FakeParty();
+  @override
+  late final familyPlans = FakeFamilyPlans(this);
 
   Completer<void>? loadingProgress;
 
@@ -479,6 +523,7 @@ class _Quests implements QuestRepository {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async {
     detailsLoads++;
     await loadingDetails?.future;

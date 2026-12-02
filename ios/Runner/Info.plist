@@ -41,6 +41,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Selecciona una imagen para el ícono de tu comunidad.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Detecta tu localidad para encontrar comunidades de tu ciudad.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

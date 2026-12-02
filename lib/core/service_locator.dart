@@ -1,4 +1,11 @@
+import 'package:ecomind_parents/features/community/community_dependencies.dart';
+import 'package:ecomind_parents/features/gamification/gamification_dependencies.dart';
+import 'package:ecomind_parents/core/quests_dependencies.dart';
 import 'package:ecomind_parents/core/app_database.dart';
+import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/learning_repository_impl.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/local/learning_cache_dao.dart';
+import 'package:ecomind_parents/features/learning/infrastructure/remote/learning_api.dart';
 import 'package:ecomind_parents/features/iam/application/check_session_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/confirm_password_recovery_use_case.dart';
 import 'package:ecomind_parents/features/iam/application/request_password_recovery_use_case.dart';
@@ -22,6 +29,8 @@ import 'package:ecomind_parents/features/monetization/application/buy_store_item
 import 'package:ecomind_parents/features/monetization/application/get_gem_balance_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_inventory_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/get_store_catalog_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/get_equipped_cosmetics_use_case.dart';
+import 'package:ecomind_parents/features/monetization/application/purchase_gem_package_use_case.dart';
 import 'package:ecomind_parents/features/monetization/application/set_cosmetic_equipped_use_case.dart';
 import 'package:ecomind_parents/features/monetization/domain/monetization_repository.dart';
 import 'package:ecomind_parents/features/monetization/infrastructure/monetization_repository_impl.dart';
@@ -59,6 +68,28 @@ import 'package:ecomind_parents/features/users/presentation/family/create_family
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/family/invite_friend/invite_friend_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/family/remove_member/remove_member_view_model.dart';
+import 'package:ecomind_parents/features/users/application/get_friend_profile_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_friend_requests_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_friends_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_invitation_status_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_my_invitation_code_use_case.dart';
+import 'package:ecomind_parents/features/users/application/redeem_invitation_code_use_case.dart';
+import 'package:ecomind_parents/features/users/application/remove_friend_use_case.dart';
+import 'package:ecomind_parents/features/users/application/respond_friend_request_use_case.dart';
+import 'package:ecomind_parents/features/users/application/search_users_use_case.dart';
+import 'package:ecomind_parents/features/users/application/send_friend_request_use_case.dart';
+import 'package:ecomind_parents/features/users/application/send_invitations_use_case.dart';
+import 'package:ecomind_parents/features/users/domain/friend_repository.dart';
+import 'package:ecomind_parents/features/users/infrastructure/friend_repository_impl.dart';
+import 'package:ecomind_parents/features/users/infrastructure/remote/friend_api.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/choose_contacts/choose_contacts_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invitation_code/invitation_code_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invitation_status/invitation_status_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/invite_friends/invite_friends_view_model.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -66,14 +97,36 @@ import 'package:ecomind_parents/features/users/infrastructure/user_profile_repos
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
 import 'package:ecomind_parents/features/users/application/get_commitment_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_achievement_catalog_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_achievement_detail_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_my_achievements_use_case.dart';
 import 'package:ecomind_parents/features/users/application/save_commitment_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/achievement_repository.dart';
+import 'package:ecomind_parents/features/users/domain/achievement.dart';
 import 'package:ecomind_parents/features/users/domain/commitment_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/achievement_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/commitment_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/local/commitment_dao.dart';
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
+import 'package:ecomind_parents/features/iam/application/get_app_preferences_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_language_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_theme_use_case.dart';
+import 'package:ecomind_parents/features/iam/domain/app_preferences_repository.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_dao.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_repository_impl.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/settings_view_model.dart';
+import 'package:ecomind_parents/features/users/application/mark_notifications_shown_use_case.dart';
+import 'package:ecomind_parents/features/users/application/request_notification_permission_use_case.dart';
+import 'package:ecomind_parents/features/users/application/show_new_notifications_use_case.dart';
+import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
+import 'package:ecomind_parents/features/users/domain/shown_notification_repository.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/local_push_notifier.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/shown_notification_dao.dart';
+import 'package:ecomind_parents/features/users/infrastructure/shown_notification_repository_impl.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -87,6 +140,52 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesDao>(
+    () => AppPreferencesDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesRepository>(
+    () => AppPreferencesRepositoryImpl(dao: getIt<AppPreferencesDao>()),
+  );
+
+  getIt.registerLazySingleton<GetAppPreferencesUseCase>(
+    () =>
+        GetAppPreferencesUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetLanguageUseCase>(
+    () => SetLanguageUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetThemeUseCase>(
+    () => SetThemeUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  // A single one: MaterialApp and the Settings screens share it
+  getIt.registerLazySingleton<AppPreferencesViewModel>(
+    () => AppPreferencesViewModel(
+      getAppPreferences: getIt<GetAppPreferencesUseCase>(),
+      setLanguage: getIt<SetLanguageUseCase>(),
+      setTheme: getIt<SetThemeUseCase>(),
+    ),
+  );
+
+  registerQuestsDependencies(getIt);
+  registerCommunityDependencies(getIt);
+  registerGamificationDependencies(getIt);
+
+  getIt.registerLazySingleton<LearningApi>(() => LearningApi());
+  getIt.registerLazySingleton<LearningCacheDao>(
+    () => LearningCacheDao(database: getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<LearningRepository>(
+    () => LearningRepositoryImpl(
+      api: getIt<LearningApi>(),
+      cache: getIt<LearningCacheDao>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
   );
 
   getIt.registerLazySingleton<IamApi>(() => IamApi());
@@ -183,6 +282,27 @@ void setupDependencies() {
     () => GetMyAchievementsUseCase(repository: getIt<AchievementRepository>()),
   );
 
+  getIt.registerLazySingleton<GetAchievementCatalogUseCase>(
+    () => GetAchievementCatalogUseCase(
+      repository: getIt<AchievementRepository>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetAchievementDetailUseCase>(
+    () =>
+        GetAchievementDetailUseCase(repository: getIt<AchievementRepository>()),
+  );
+  getIt.registerFactory<AchievementCatalogViewModel>(
+    () => AchievementCatalogViewModel(
+      getCatalog: getIt<GetAchievementCatalogUseCase>(),
+    ),
+  );
+  getIt.registerFactoryParam<AchievementDetailViewModel, Achievement, void>(
+    (selected, _) => AchievementDetailViewModel(
+      getDetail: getIt<GetAchievementDetailUseCase>(),
+      selected: selected,
+    ),
+  );
+
   // Shared by MainPage, the top bar and the Profile tab
   getIt.registerLazySingleton<ProfileViewModel>(
     () => ProfileViewModel(
@@ -190,7 +310,13 @@ void setupDependencies() {
       signOutUseCase: getIt<SignOutUseCase>(),
       getCommitment: getIt<GetCommitmentUseCase>(),
       getMyAchievements: getIt<GetMyAchievementsUseCase>(),
+      getEquippedCosmetics: getIt<GetEquippedCosmeticsUseCase>(),
     ),
+  );
+
+  // Settings uses the sign out of the profile, which also clears its data
+  getIt.registerFactory<SettingsViewModel>(
+    () => SettingsViewModel(signOut: getIt<ProfileViewModel>().signOut),
   );
 
   getIt.registerFactory<EditProfileViewModel>(
@@ -251,6 +377,112 @@ void setupDependencies() {
     ),
   );
 
+  getIt.registerLazySingleton<FriendApi>(() => FriendApi());
+
+  getIt.registerLazySingleton<FriendRepository>(
+    () => FriendRepositoryImpl(
+      friendApi: getIt<FriendApi>(),
+      userApi: getIt<UserApi>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<GetFriendsUseCase>(
+    () => GetFriendsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SearchUsersUseCase>(
+    () => SearchUsersUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetFriendRequestsUseCase>(
+    () => GetFriendRequestsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RespondFriendRequestUseCase>(
+    () => RespondFriendRequestUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SendFriendRequestUseCase>(
+    () => SendFriendRequestUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<SendInvitationsUseCase>(
+    () => SendInvitationsUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetFriendProfileUseCase>(
+    () => GetFriendProfileUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RemoveFriendUseCase>(
+    () => RemoveFriendUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetMyInvitationCodeUseCase>(
+    () => GetMyInvitationCodeUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<RedeemInvitationCodeUseCase>(
+    () => RedeemInvitationCodeUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetInvitationStatusUseCase>(
+    () => GetInvitationStatusUseCase(repository: getIt<FriendRepository>()),
+  );
+
+  // A new one each time the Friends tab is opened; the tab disposes it
+  getIt.registerFactory<FriendsViewModel>(
+    () => FriendsViewModel(getFriends: getIt<GetFriendsUseCase>()),
+  );
+
+  // The friends screens dispose their ViewModel when they close
+  getIt.registerFactory<FindFriendsViewModel>(
+    () => FindFriendsViewModel(
+      searchUsers: getIt<SearchUsersUseCase>(),
+      sendFriendRequest: getIt<SendFriendRequestUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<FriendProfileViewModel>(
+    () => FriendProfileViewModel(
+      getFriendProfile: getIt<GetFriendProfileUseCase>(),
+      removeFriend: getIt<RemoveFriendUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<FriendRequestsViewModel>(
+    () => FriendRequestsViewModel(
+      getFriendRequests: getIt<GetFriendRequestsUseCase>(),
+      respondFriendRequest: getIt<RespondFriendRequestUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InviteFriendsViewModel>(
+    () => InviteFriendsViewModel(
+      redeemInvitationCode: getIt<RedeemInvitationCodeUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<ChooseContactsViewModel>(
+    () => ChooseContactsViewModel(
+      searchUsers: getIt<SearchUsersUseCase>(),
+      sendInvitations: getIt<SendInvitationsUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InvitationCodeViewModel>(
+    () => InvitationCodeViewModel(
+      getMyInvitationCode: getIt<GetMyInvitationCodeUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<InvitationStatusViewModel>(
+    () => InvitationStatusViewModel(
+      getInvitationStatus: getIt<GetInvitationStatusUseCase>(),
+    ),
+  );
+
   getIt.registerLazySingleton<WeeklyQuestsLocalDataSource>(
     () => WeeklyQuestsLocalDataSource(),
   );
@@ -295,6 +527,43 @@ void setupDependencies() {
     ),
   );
 
+  // Alerts of the phone (flutter_local_notifications)
+  getIt.registerLazySingleton<PushNotifier>(
+    () => LocalPushNotifier(
+      plugin: FlutterLocalNotificationsPlugin(),
+      sessions: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationDao>(
+    () => ShownNotificationDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationRepository>(
+    () => ShownNotificationRepositoryImpl(dao: getIt<ShownNotificationDao>()),
+  );
+
+  getIt.registerLazySingleton<ShowNewNotificationsUseCase>(
+    () => ShowNewNotificationsUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<MarkNotificationsShownUseCase>(
+    () => MarkNotificationsShownUseCase(
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<RequestNotificationPermissionUseCase>(
+    () => RequestNotificationPermissionUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+    ),
+  );
+
   getIt.registerLazySingleton<GetVisibleNotificationsUseCase>(
     () => GetVisibleNotificationsUseCase(
       notificationRepository: getIt<NotificationRepository>(),
@@ -333,6 +602,11 @@ void setupDependencies() {
       getVisibleNotifications: getIt<GetVisibleNotificationsUseCase>(),
       markNotificationRead: getIt<MarkNotificationReadUseCase>(),
       markAllNotificationsRead: getIt<MarkAllNotificationsReadUseCase>(),
+      showNewNotifications: getIt<ShowNewNotificationsUseCase>(),
+      markNotificationsShown: getIt<MarkNotificationsShownUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
+      sessions: getIt<SessionRepository>(),
     ),
   );
 
@@ -341,6 +615,8 @@ void setupDependencies() {
       getPreferences: getIt<GetNotificationPreferencesUseCase>(),
       updatePreferences: getIt<UpdateNotificationPreferencesUseCase>(),
       getCurrentProfile: getIt<GetCurrentProfileUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
     ),
   );
 
@@ -388,6 +664,11 @@ void setupDependencies() {
   getIt.registerLazySingleton<GetStoreCatalogUseCase>(
     () => GetStoreCatalogUseCase(repository: getIt<MonetizationRepository>()),
   );
+  getIt.registerLazySingleton<GetEquippedCosmeticsUseCase>(
+    () => GetEquippedCosmeticsUseCase(
+      repository: getIt<MonetizationRepository>(),
+    ),
+  );
   getIt.registerLazySingleton<GetInventoryUseCase>(
     () => GetInventoryUseCase(repository: getIt<MonetizationRepository>()),
   );
@@ -401,6 +682,10 @@ void setupDependencies() {
     () =>
         SetCosmeticEquippedUseCase(repository: getIt<MonetizationRepository>()),
   );
+  getIt.registerLazySingleton<PurchaseGemPackageUseCase>(
+    () =>
+        PurchaseGemPackageUseCase(repository: getIt<MonetizationRepository>()),
+  );
   getIt.registerLazySingleton<StoreViewModel>(
     () => StoreViewModel(
       getCatalog: getIt<GetStoreCatalogUseCase>(),
@@ -408,6 +693,7 @@ void setupDependencies() {
       getGemBalance: getIt<GetGemBalanceUseCase>(),
       buyItem: getIt<BuyStoreItemUseCase>(),
       setCosmeticEquipped: getIt<SetCosmeticEquippedUseCase>(),
+      purchaseGemPackage: getIt<PurchaseGemPackageUseCase>(),
     ),
   );
 }

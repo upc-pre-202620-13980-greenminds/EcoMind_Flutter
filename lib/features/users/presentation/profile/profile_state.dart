@@ -1,6 +1,7 @@
 import 'package:ecomind_parents/features/users/domain/my_achievement.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile.dart';
 import 'package:ecomind_parents/features/users/domain/users_exception.dart';
+import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
 
 enum ProfileTab { profile, friends, family }
 
@@ -15,6 +16,7 @@ class ProfileState {
     this.achievements = const [],
     this.isLoadingAchievements = false,
     this.achievementsFailed = false,
+    this.equippedCosmetics = const EquippedCosmetics(),
   });
 
   final UserProfile? profile;
@@ -29,6 +31,7 @@ class ProfileState {
   final List<MyAchievement> achievements;
   final bool isLoadingAchievements;
   final bool achievementsFailed;
+  final EquippedCosmetics equippedCosmetics;
 
   // The error is not kept by copyWith: a new change clears it
   ProfileState copyWith({
@@ -41,6 +44,7 @@ class ProfileState {
     List<MyAchievement>? achievements,
     bool? isLoadingAchievements,
     bool? achievementsFailed,
+    EquippedCosmetics? equippedCosmetics,
   }) {
     return ProfileState(
       profile: profile ?? this.profile,
@@ -53,6 +57,7 @@ class ProfileState {
       isLoadingAchievements:
           isLoadingAchievements ?? this.isLoadingAchievements,
       achievementsFailed: achievementsFailed ?? this.achievementsFailed,
+      equippedCosmetics: equippedCosmetics ?? this.equippedCosmetics,
     );
   }
 }

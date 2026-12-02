@@ -123,6 +123,180 @@ abstract class AppLocalizations {
   /// **'Ranking'**
   String get navRanking;
 
+  /// No description provided for @rankingLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get rankingLocal;
+
+  /// No description provided for @rankingGlobal.
+  ///
+  /// In en, this message translates to:
+  /// **'Global'**
+  String get rankingGlobal;
+
+  /// No description provided for @rankingFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get rankingFriends;
+
+  /// No description provided for @rankingFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Families'**
+  String get rankingFamilies;
+
+  /// No description provided for @rankingDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get rankingDaily;
+
+  /// No description provided for @rankingWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get rankingWeekly;
+
+  /// No description provided for @rankingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get rankingMonthly;
+
+  /// No description provided for @rankingAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get rankingAllTime;
+
+  /// No description provided for @rankingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading rankings…'**
+  String get rankingLoading;
+
+  /// No description provided for @rankingLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete an activity to access the ranking'**
+  String get rankingLocked;
+
+  /// No description provided for @rankingLockedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to have completed an activity in the last seven days.'**
+  String get rankingLockedDescription;
+
+  /// No description provided for @rankingSessionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to view the ranking'**
+  String get rankingSessionRequired;
+
+  /// No description provided for @rankingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the ranking'**
+  String get rankingLoadFailed;
+
+  /// No description provided for @rankingLoadFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get rankingLoadFailedDescription;
+
+  /// No description provided for @rankingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get rankingRetry;
+
+  /// No description provided for @rankingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No information available'**
+  String get rankingEmpty;
+
+  /// No description provided for @rankingLocalityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your locality to see the local ranking'**
+  String get rankingLocalityRequired;
+
+  /// No description provided for @rankingLocalityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a local community to compare EcoPoints with nearby members.'**
+  String get rankingLocalityDescription;
+
+  /// No description provided for @rankingChooseLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Communities'**
+  String get rankingChooseLocality;
+
+  /// No description provided for @rankingYourFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family'**
+  String get rankingYourFamily;
+
+  /// No description provided for @rankingYourPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position'**
+  String get rankingYourPosition;
+
+  /// No description provided for @rankingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'#{position} · {points} EcoPoints'**
+  String rankingPosition(String position, String points);
+
+  /// No description provided for @rankingNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'No position in this period'**
+  String get rankingNoPosition;
+
+  /// No description provided for @rankingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rankingToday;
+
+  /// No description provided for @rankingThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rankingThisWeek;
+
+  /// No description provided for @rankingThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rankingThisMonth;
+
+  /// No description provided for @rankingTopForPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 20 · {period}'**
+  String rankingTopForPeriod(String period);
+
+  /// No description provided for @rankingEcopoints.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoPoints'**
+  String get rankingEcopoints;
+
+  /// No description provided for @rankingCurrentName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (You)'**
+  String rankingCurrentName(String name);
+
   /// No description provided for @navMainMenu.
   ///
   /// In en, this message translates to:
@@ -621,6 +795,120 @@ abstract class AppLocalizations {
   /// **'You have no medals yet.'**
   String get medalsEmpty;
 
+  /// No description provided for @achievementViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get achievementViewAll;
+
+  /// No description provided for @achievementViewAllLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'View all medals and achievements'**
+  String get achievementViewAllLabel;
+
+  /// No description provided for @achievementDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement details'**
+  String get achievementDetailTitle;
+
+  /// No description provided for @achievementEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get achievementEarned;
+
+  /// No description provided for @achievementPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get achievementPending;
+
+  /// No description provided for @achievementArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get achievementArchived;
+
+  /// No description provided for @achievementEarnedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned · {count}'**
+  String achievementEarnedCount(int count);
+
+  /// No description provided for @achievementPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending · {count}'**
+  String achievementPendingCount(int count);
+
+  /// No description provided for @achievementPendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending achievements.'**
+  String get achievementPendingEmpty;
+
+  /// No description provided for @achievementLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load achievements. Try again.'**
+  String get achievementLoadFailed;
+
+  /// No description provided for @achievementNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This achievement is no longer available.'**
+  String get achievementNotFound;
+
+  /// No description provided for @achievementSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get achievementSessionExpired;
+
+  /// No description provided for @achievementUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get achievementUntitled;
+
+  /// No description provided for @achievementRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirement'**
+  String get achievementRequirement;
+
+  /// No description provided for @achievementAwardDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date earned'**
+  String get achievementAwardDate;
+
+  /// No description provided for @achievementQuestTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Complete 1 quest} other{Complete {count} quests}}'**
+  String achievementQuestTarget(int count);
+
+  /// No description provided for @achievementStreakTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Reach a streak of 1 day} other{Reach a streak of {count} days}}'**
+  String achievementStreakTarget(int count);
+
+  /// No description provided for @achievementEcoPointsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Earn 1 EcoPoint} other{Earn {count} EcoPoints}}'**
+  String achievementEcoPointsTarget(int count);
+
+  /// No description provided for @achievementMetricTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric} · Target: {count}'**
+  String achievementMetricTarget(String metric, int count);
+
   /// No description provided for @familyEmptyStudentMessage.
   ///
   /// In en, this message translates to:
@@ -674,12 +962,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} gems'**
   String topBarGems(int count);
-
-  /// No description provided for @topBarEcopoints.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} ecopoints'**
-  String topBarEcopoints(int count);
 
   /// No description provided for @profileTitle.
   ///
@@ -1812,6 +2094,2418 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than 60 min'**
   String get questsFilterOver60;
+
+  /// No description provided for @communityFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Community'**
+  String get communityFormTitle;
+
+  /// No description provided for @communityFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Community name'**
+  String get communityFormName;
+
+  /// No description provided for @communityFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get communityFormDescription;
+
+  /// No description provided for @communityFormTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get communityFormTopic;
+
+  /// No description provided for @communityFormLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get communityFormLimit;
+
+  /// No description provided for @communityFormIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get communityFormIcon;
+
+  /// No description provided for @communityFormIconHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. JPG or PNG, up to 5 MiB.'**
+  String get communityFormIconHint;
+
+  /// No description provided for @communityFormChooseIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose icon'**
+  String get communityFormChooseIcon;
+
+  /// No description provided for @communityFormRemoveIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove icon'**
+  String get communityFormRemoveIcon;
+
+  /// No description provided for @communityFormImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be displayed.'**
+  String get communityFormImageError;
+
+  /// No description provided for @communityFormParentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only users with the parent role can create communities.'**
+  String get communityFormParentOnly;
+
+  /// No description provided for @communityFormSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get communityFormSaving;
+
+  /// No description provided for @communityFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get communityFormCancel;
+
+  /// No description provided for @communityDirectoryLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality: {locality}'**
+  String communityDirectoryLocality(String locality);
+
+  /// No description provided for @communityChangeLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get communityChangeLocality;
+
+  /// No description provided for @communityDetectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect location'**
+  String get communityDetectLocation;
+
+  /// No description provided for @communityLocationPrecisionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.'**
+  String get communityLocationPrecisionRequired;
+
+  /// No description provided for @communityDetectingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting locality...'**
+  String get communityDetectingLocation;
+
+  /// No description provided for @communityLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied. Try again or enter your locality manually.'**
+  String get communityLocationPermissionDenied;
+
+  /// No description provided for @communityLocationPermissionPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable location permission in app settings, then try again. You can also enter your locality manually.'**
+  String get communityLocationPermissionPermanent;
+
+  /// No description provided for @communityLocationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services, then try again, or enter your locality manually.'**
+  String get communityLocationDisabled;
+
+  /// No description provided for @communityLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not obtain your location. Try again or enter your locality manually.'**
+  String get communityLocationUnavailable;
+
+  /// No description provided for @communityGeocodingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not identify your locality. Try again or enter it manually.'**
+  String get communityGeocodingUnavailable;
+
+  /// No description provided for @communityLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get communityLocationSettings;
+
+  /// No description provided for @communityLocationSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open settings. Open your device settings manually.'**
+  String get communityLocationSettingsError;
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get communityJoin;
+
+  /// No description provided for @communityNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available.'**
+  String get communityNoDescription;
+
+  /// No description provided for @communityJoinLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get communityJoinLocality;
+
+  /// No description provided for @communityJoinCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by'**
+  String get communityJoinCreator;
+
+  /// No description provided for @communityCreatorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get communityCreatorUnavailable;
+
+  /// No description provided for @communityCreatorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry creator lookup'**
+  String get communityCreatorRetry;
+
+  /// No description provided for @communityEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get communityEnter;
+
+  /// No description provided for @communityDirectoryCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get communityDirectoryCommunities;
+
+  /// No description provided for @communityDirectoryDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get communityDirectoryDiscover;
+
+  /// No description provided for @communityDirectoryLocalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found. Try another search or change the locality.'**
+  String get communityDirectoryLocalEmpty;
+
+  /// No description provided for @communityDirectoryTopicEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found in this view.'**
+  String get communityDirectoryTopicEmpty;
+
+  /// No description provided for @communityLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Community'**
+  String get communityLocal;
+
+  /// No description provided for @communityMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More Communities'**
+  String get communityMore;
+
+  /// No description provided for @communityAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Awards'**
+  String get communityAwards;
+
+  /// No description provided for @communityEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get communityEvents;
+
+  /// No description provided for @communityNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get communityNews;
+
+  /// No description provided for @communitySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get communitySearch;
+
+  /// No description provided for @communityCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Create'**
+  String get communityCreate;
+
+  /// No description provided for @communityMyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'My Events'**
+  String get communityMyEvents;
+
+  /// No description provided for @communityNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events to show.'**
+  String get communityNoEvents;
+
+  /// No description provided for @goalFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Goal: Complete {target} {topic} Quests'**
+  String goalFlowTitle(int target, String topic);
+
+  /// No description provided for @goalFlowLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading community goal...'**
+  String get goalFlowLoading;
+
+  /// No description provided for @goalFlowProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get goalFlowProgress;
+
+  /// No description provided for @goalFlowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} out of {target}'**
+  String goalFlowCount(int progress, int target);
+
+  /// No description provided for @goalFlowParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String goalFlowParticipants(int count);
+
+  /// No description provided for @goalFlowExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show goal details'**
+  String get goalFlowExpand;
+
+  /// No description provided for @goalFlowCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide goal details'**
+  String get goalFlowCollapse;
+
+  /// No description provided for @goalFlowCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get goalFlowCreate;
+
+  /// No description provided for @goalFlowJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get goalFlowJoin;
+
+  /// No description provided for @goalFlowJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined this goal'**
+  String get goalFlowJoined;
+
+  /// No description provided for @goalFlowOtherActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You already participate in another active goal.'**
+  String get goalFlowOtherActive;
+
+  /// No description provided for @goalFlowRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get goalFlowRefresh;
+
+  /// No description provided for @goalFlowCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create community goal'**
+  String get goalFlowCreateTitle;
+
+  /// No description provided for @goalFlowChooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic'**
+  String get goalFlowChooseTopic;
+
+  /// No description provided for @goalFlowTargetPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} members × 10 = {target} Quests. The final target is calculated when the goal is created.'**
+  String goalFlowTargetPreview(int members, int target);
+
+  /// No description provided for @goalFlowAutoJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'You will join automatically. The target stays fixed after creation.'**
+  String get goalFlowAutoJoin;
+
+  /// No description provided for @goalFlowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the goal. Refresh to check its current state.'**
+  String get goalFlowError;
+
+  /// No description provided for @goalFlowWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get goalFlowWater;
+
+  /// No description provided for @goalFlowEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get goalFlowEnergy;
+
+  /// No description provided for @goalFlowRecycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycling'**
+  String get goalFlowRecycle;
+
+  /// No description provided for @goalFlowCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get goalFlowCancel;
+
+  /// No description provided for @communityNoGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No active community goal.'**
+  String get communityNoGoal;
+
+  /// No description provided for @communityNoAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'No community awards to show.'**
+  String get communityNoAwards;
+
+  /// No description provided for @communityNoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'No news to show.'**
+  String get communityNoNews;
+
+  /// No description provided for @communityGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a community goal is available, it will appear here.'**
+  String get communityGoalHint;
+
+  /// No description provided for @communityGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress: {progress} / {target}'**
+  String communityGoalProgress(int progress, int target);
+
+  /// No description provided for @communityOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Community options'**
+  String get communityOptions;
+
+  /// No description provided for @communityViewLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'View local communities'**
+  String get communityViewLocal;
+
+  /// No description provided for @communityLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave community'**
+  String get communityLeaveTitle;
+
+  /// No description provided for @communityLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get communityLeaveConfirm;
+
+  /// No description provided for @communityLeaveConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.'**
+  String communityLeaveConfirmation(String name);
+
+  /// No description provided for @communityBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to communities'**
+  String get communityBackToList;
+
+  /// No description provided for @communityViewTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'View topic communities'**
+  String get communityViewTopics;
+
+  /// No description provided for @communityFiltersPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Event filters are not available yet.'**
+  String get communityFiltersPending;
+
+  /// No description provided for @communitySystemAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoMind'**
+  String get communitySystemAuthor;
+
+  /// No description provided for @communityChooseReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your reaction'**
+  String get communityChooseReaction;
+
+  /// No description provided for @communityReactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get communityReactionsTitle;
+
+  /// No description provided for @communityYourReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get communityYourReaction;
+
+  /// No description provided for @communityRemoveReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my reaction'**
+  String get communityRemoveReaction;
+
+  /// No description provided for @communityReactionsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get communityReactionsRetry;
+
+  /// No description provided for @communityReactionsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get communityReactionsClose;
+
+  /// No description provided for @communityReactionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not synchronize reactions. Reload to check their current state.'**
+  String get communityReactionsError;
+
+  /// No description provided for @communityReactionLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityReactionLike;
+
+  /// No description provided for @communityReactionLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get communityReactionLove;
+
+  /// No description provided for @communityReactionFunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Funny'**
+  String get communityReactionFunny;
+
+  /// No description provided for @communityReactionSurprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get communityReactionSurprise;
+
+  /// No description provided for @communityReactionSad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get communityReactionSad;
+
+  /// No description provided for @communityReactionAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get communityReactionAngry;
+
+  /// No description provided for @communityMemberAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Community member'**
+  String get communityMemberAuthor;
+
+  /// No description provided for @communityReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reactions'**
+  String communityReactions(int count);
+
+  /// No description provided for @topBarStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak: {count} days'**
+  String topBarStreak(int count);
+
+  /// No description provided for @partyInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest invitations'**
+  String get partyInvitations;
+
+  /// No description provided for @partyEmptyInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending invitations.'**
+  String get partyEmptyInvitations;
+
+  /// No description provided for @partyParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get partyParticipants;
+
+  /// No description provided for @partyInviteFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get partyInviteFriends;
+
+  /// No description provided for @partyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get partyAccept;
+
+  /// No description provided for @partyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get partyDecline;
+
+  /// No description provided for @partyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get partyInvite;
+
+  /// No description provided for @partyInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get partyInvited;
+
+  /// No description provided for @partyJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get partyJoined;
+
+  /// No description provided for @partyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get partyUnavailable;
+
+  /// No description provided for @partyNoFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no friends available to invite.'**
+  String get partyNoFriends;
+
+  /// No description provided for @partySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search friends'**
+  String get partySearch;
+
+  /// No description provided for @partyNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends found.'**
+  String get partyNoMatches;
+
+  /// No description provided for @partyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quest'**
+  String get partyStart;
+
+  /// No description provided for @partyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave session'**
+  String get partyLeave;
+
+  /// No description provided for @partyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get partyRemove;
+
+  /// No description provided for @partyCancelSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel session'**
+  String get partyCancelSession;
+
+  /// No description provided for @partyOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get partyOwner;
+
+  /// No description provided for @partyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get partyPending;
+
+  /// No description provided for @partyAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get partyAccepted;
+
+  /// No description provided for @partyUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User {id}'**
+  String partyUser(int id);
+
+  /// No description provided for @partyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the session. Try again.'**
+  String get partyError;
+
+  /// No description provided for @partyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer must start the session.'**
+  String get partyWaiting;
+
+  /// No description provided for @partyAcceptBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an active session or quest. You cannot accept another invitation for this quest.'**
+  String get partyAcceptBlocked;
+
+  /// No description provided for @partyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to continue?'**
+  String get partyConfirmTitle;
+
+  /// No description provided for @partyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get partyConfirm;
+
+  /// No description provided for @partyDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get partyDismiss;
+
+  /// No description provided for @partyLeaveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You will leave the collaborative session.'**
+  String get partyLeaveWarning;
+
+  /// No description provided for @partyRemoveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This participant will be removed from the session.'**
+  String get partyRemoveWarning;
+
+  /// No description provided for @partyCancelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The session will be canceled for all participants.'**
+  String get partyCancelWarning;
+
+  /// No description provided for @partyStartWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting will close pending invitations.'**
+  String get partyStartWarning;
+
+  /// No description provided for @partyReceivedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pending invitations for this quest will become unavailable.'**
+  String get partyReceivedWarning;
+
+  /// No description provided for @questsSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get questsSessionExpired;
+
+  /// No description provided for @familyPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family plans'**
+  String get familyPlansTitle;
+
+  /// No description provided for @familyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family plan #{id}'**
+  String familyPlanTitle(int id);
+
+  /// No description provided for @familyPlanCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create plan'**
+  String get familyPlanCreate;
+
+  /// No description provided for @familyPlanLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get familyPlanLoad;
+
+  /// No description provided for @familyPlanSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get familyPlanSave;
+
+  /// No description provided for @familyPlanActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate plan'**
+  String get familyPlanActivate;
+
+  /// No description provided for @familyPlanComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete plan'**
+  String get familyPlanComplete;
+
+  /// No description provided for @familyPlanEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get familyPlanEdit;
+
+  /// No description provided for @familyPlanDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get familyPlanDelete;
+
+  /// No description provided for @familyPlanCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel plan'**
+  String get familyPlanCancel;
+
+  /// No description provided for @familyPlanAddTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quests'**
+  String get familyPlanAddTab;
+
+  /// No description provided for @familyPlanManageTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage plan'**
+  String get familyPlanManageTab;
+
+  /// No description provided for @familyPlanAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get familyPlanAdd;
+
+  /// No description provided for @familyPlanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get familyPlanAdded;
+
+  /// No description provided for @familyPlanRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get familyPlanRemove;
+
+  /// No description provided for @familyPlanMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move quest up'**
+  String get familyPlanMoveUp;
+
+  /// No description provided for @familyPlanMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move quest down'**
+  String get familyPlanMoveDown;
+
+  /// No description provided for @familyPlanSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected quests: {count}'**
+  String familyPlanSelection(int count);
+
+  /// No description provided for @familyPlanEmptySelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one quest to activate the plan.'**
+  String get familyPlanEmptySelection;
+
+  /// No description provided for @familyPlanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no family plans yet.'**
+  String get familyPlanEmpty;
+
+  /// No description provided for @familyPlanNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family from the Family tab to access its plans.'**
+  String get familyPlanNoFamily;
+
+  /// No description provided for @familyPlanParentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a family parent can create plans.'**
+  String get familyPlanParentOnly;
+
+  /// No description provided for @familyPlanOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the plan owner can make changes.'**
+  String get familyPlanOwnerOnly;
+
+  /// No description provided for @familyPlanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This quest is no longer available.'**
+  String get familyPlanUnavailable;
+
+  /// No description provided for @familyPlanInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is no longer active. You can view its progress.'**
+  String get familyPlanInactive;
+
+  /// No description provided for @familyPlanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved.'**
+  String get familyPlanSaved;
+
+  /// No description provided for @familyPlanDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get familyPlanDraft;
+
+  /// No description provided for @familyPlanActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get familyPlanActive;
+
+  /// No description provided for @familyPlanCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get familyPlanCompleted;
+
+  /// No description provided for @familyPlanCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get familyPlanCancelled;
+
+  /// No description provided for @familyPlanDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft and its quest selection will be deleted.'**
+  String get familyPlanDeleteWarning;
+
+  /// No description provided for @familyPlanCancelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The active plan will be canceled for the whole family. Recorded progress will be preserved.'**
+  String get familyPlanCancelWarning;
+
+  /// No description provided for @familyPlanCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan completed!'**
+  String get familyPlanCompletedTitle;
+
+  /// No description provided for @familyPlanCompletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family has completed all the quests in this plan.'**
+  String get familyPlanCompletedMessage;
+
+  /// No description provided for @familyPlanReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to plan'**
+  String get familyPlanReturn;
+
+  /// No description provided for @familyPlanViewActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'View activities'**
+  String get familyPlanViewActivities;
+
+  /// No description provided for @familyPlanProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} quests completed'**
+  String familyPlanProgress(int completed, int total);
+
+  /// No description provided for @familyPlanSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search family quests'**
+  String get familyPlanSearch;
+
+  /// No description provided for @familyPlanNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No family quests found.'**
+  String get familyPlanNoResults;
+
+  /// No description provided for @familyPlanError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load or update the plan. Swipe to try again.'**
+  String get familyPlanError;
+
+  /// No description provided for @familyPlanList.
+  ///
+  /// In en, this message translates to:
+  /// **'My family plans'**
+  String get familyPlanList;
+
+  /// No description provided for @familyPlanViewQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'View Quest'**
+  String get familyPlanViewQuest;
+
+  /// No description provided for @familyPlanQuestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned quests'**
+  String familyPlanQuestCount(int count);
+
+  /// No description provided for @familyPlanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get familyPlanStart;
+
+  /// No description provided for @familyPlanLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved family plans'**
+  String get familyPlanLoadTitle;
+
+  /// No description provided for @familyPlanNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get familyPlanNo;
+
+  /// No description provided for @familyPlanYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get familyPlanYes;
+
+  /// No description provided for @familyPlanView.
+  ///
+  /// In en, this message translates to:
+  /// **'View family plan'**
+  String get familyPlanView;
+
+  /// No description provided for @familyPlanContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue plan'**
+  String get familyPlanContinue;
+
+  /// No description provided for @familyPlanStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Family quest started!'**
+  String get familyPlanStarted;
+
+  /// No description provided for @minigameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect waste'**
+  String get minigameTitle;
+
+  /// No description provided for @minigamePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Minigame'**
+  String get minigamePlay;
+
+  /// No description provided for @minigameReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get minigameReplay;
+
+  /// No description provided for @minigameInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the waste as it appears. Target score: {minScore}.'**
+  String minigameInstructions(int minScore);
+
+  /// No description provided for @minigameUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This minigame is currently unavailable.'**
+  String get minigameUnavailable;
+
+  /// No description provided for @minigameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s remaining'**
+  String minigameTime(int seconds);
+
+  /// No description provided for @minigameScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Game score: {score}'**
+  String minigameScore(int score);
+
+  /// No description provided for @minigameBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect bottle'**
+  String get minigameBottle;
+
+  /// No description provided for @minigameCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect can'**
+  String get minigameCan;
+
+  /// No description provided for @minigamePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect newspaper'**
+  String get minigamePaper;
+
+  /// No description provided for @minigameResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Round result'**
+  String get minigameResult;
+
+  /// No description provided for @minigameZeroReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other minigames to keep earning ecopoints.'**
+  String get minigameZeroReward;
+
+  /// No description provided for @minigameUnsuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the target score. No reward was awarded for this round.'**
+  String get minigameUnsuccessful;
+
+  /// No description provided for @minigameRewardPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score was recorded. The ecopoints are awaiting confirmation.'**
+  String get minigameRewardPending;
+
+  /// No description provided for @minigameCheckReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Check reward again'**
+  String get minigameCheckReward;
+
+  /// No description provided for @minigameStartError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start the round.'**
+  String get minigameStartError;
+
+  /// No description provided for @minigameActiveAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an active round. Open that challenge to play or cancel it.'**
+  String get minigameActiveAttempt;
+
+  /// No description provided for @minigameFinishError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm the round result.'**
+  String get minigameFinishError;
+
+  /// No description provided for @minigameCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t cancel the round.'**
+  String get minigameCancelError;
+
+  /// No description provided for @minigameSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again.'**
+  String get minigameSessionExpired;
+
+  /// No description provided for @minigameConfirmedReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} ecoPoints'**
+  String minigameConfirmedReward(int count);
+
+  /// No description provided for @questsOfflineRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not accept these changes. Your saved answers remain on this device.'**
+  String get questsOfflineRejected;
+
+  /// No description provided for @questsOfflinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion pending sync. Rewards will be available after server confirmation.'**
+  String get questsOfflinePending;
+
+  /// No description provided for @questsOfflineEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved on this device. They will sync when a connection is available.'**
+  String get questsOfflineEdited;
+
+  /// No description provided for @gamificationProgressLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamification progress'**
+  String get gamificationProgressLink;
+
+  /// No description provided for @gamificationRewardLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward history'**
+  String get gamificationRewardLink;
+
+  /// No description provided for @gamificationGroupsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Group achievements'**
+  String get gamificationGroupsLink;
+
+  /// No description provided for @shareAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Share achievement'**
+  String get shareAchievement;
+
+  /// No description provided for @confirmAchievementShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this achievement?'**
+  String get confirmAchievementShare;
+
+  /// No description provided for @confirmAchievementShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members of the selected community will be able to see it.'**
+  String get confirmAchievementShareBody;
+
+  /// No description provided for @achievementSharePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement published'**
+  String get achievementSharePublished;
+
+  /// No description provided for @achievementSharePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication pending'**
+  String get achievementSharePending;
+
+  /// No description provided for @achievementSharePendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your request. Refresh for the latest status.'**
+  String get achievementSharePendingBody;
+
+  /// No description provided for @refreshAchievementShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Check publication status'**
+  String get refreshAchievementShare;
+
+  /// No description provided for @achievementShareNoCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a community to share your achievement.'**
+  String get achievementShareNoCommunities;
+
+  /// No description provided for @achievementShareSelectCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a community'**
+  String get achievementShareSelectCommunity;
+
+  /// No description provided for @previousAchievementDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying uses the community selected for the original request.'**
+  String get previousAchievementDestination;
+
+  /// No description provided for @gamificationNextWeeklyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Next weekly streak bonus'**
+  String get gamificationNextWeeklyBonus;
+
+  /// No description provided for @gamificationWeeklyBonusProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a {goal}-day streak. {remaining, plural, =1{1 more active day} other{{remaining} more active days}}.'**
+  String gamificationWeeklyBonusProgress(int goal, int remaining);
+
+  /// No description provided for @gamificationWeeklyBonusAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} EcoPoints'**
+  String gamificationWeeklyBonusAmount(int points);
+
+  /// No description provided for @gamificationWeeklyBonusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting streak update'**
+  String get gamificationWeeklyBonusPending;
+
+  /// No description provided for @friendsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend} other{{count} friends}}'**
+  String friendsCount(int count);
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a friend or send an invitation.'**
+  String get friendsEmptyMessage;
+
+  /// No description provided for @findFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends'**
+  String get findFriendsTitle;
+
+  /// No description provided for @findFriendsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get findFriendsSearchLabel;
+
+  /// No description provided for @findFriendsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get findFriendsSearchHint;
+
+  /// No description provided for @findFriendsFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get findFriendsFriends;
+
+  /// No description provided for @findFriendsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get findFriendsSent;
+
+  /// No description provided for @findFriendsReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get findFriendsReply;
+
+  /// No description provided for @findFriendsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get findFriendsAdd;
+
+  /// No description provided for @findFriendsReplyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to the request of {name}'**
+  String findFriendsReplyDescription(String name);
+
+  /// No description provided for @findFriendsAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a friend request to {name}'**
+  String findFriendsAddDescription(String name);
+
+  /// No description provided for @findFriendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get findFriendsEmptyTitle;
+
+  /// No description provided for @findFriendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name.'**
+  String get findFriendsEmptyMessage;
+
+  /// No description provided for @friendRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get friendRequestsTitle;
+
+  /// No description provided for @friendRequestsRowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests, {count} pending'**
+  String friendRequestsRowDescription(int count);
+
+  /// No description provided for @friendRequestsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received · {count}'**
+  String friendRequestsReceived(int count);
+
+  /// No description provided for @friendRequestsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent · {count}'**
+  String friendRequestsSent(int count);
+
+  /// No description provided for @friendRequestsReceivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests.'**
+  String get friendRequestsReceivedEmpty;
+
+  /// No description provided for @friendRequestsSentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending invitations.'**
+  String get friendRequestsSentEmpty;
+
+  /// No description provided for @friendRequestsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendRequestsAccept;
+
+  /// No description provided for @friendRequestsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendRequestsDecline;
+
+  /// No description provided for @friendRequestsAcceptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the request of {name}'**
+  String friendRequestsAcceptDescription(String name);
+
+  /// No description provided for @friendRequestsDeclineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request of {name}'**
+  String friendRequestsDeclineDescription(String name);
+
+  /// No description provided for @friendRequestsStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get friendRequestsStatusPending;
+
+  /// No description provided for @friendRequestsStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get friendRequestsStatusDeclined;
+
+  /// No description provided for @friendRequestsDeclinedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was declined.'**
+  String get friendRequestsDeclinedNotice;
+
+  /// No description provided for @friendRequestsRetryNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'A new invitation is available after 7 days.'**
+  String get friendRequestsRetryNotice;
+
+  /// No description provided for @friendErrorAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a friend request between you and this user.'**
+  String get friendErrorAlreadyExists;
+
+  /// No description provided for @friendErrorAlreadyAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered.'**
+  String get friendErrorAlreadyAnswered;
+
+  /// No description provided for @friendErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t complete the request. Try again.'**
+  String get friendErrorFailed;
+
+  /// No description provided for @friendErrorUnansweredRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last request was not answered. You can send a new one 7 days after it expired.'**
+  String get friendErrorUnansweredRecently;
+
+  /// No description provided for @friendErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request expired because it was not answered within 48 hours.'**
+  String get friendErrorExpired;
+
+  /// No description provided for @friendErrorCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has 8 letters or numbers, without 0, O, 1 and I.'**
+  String get friendErrorCodeInvalid;
+
+  /// No description provided for @friendErrorCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this invitation code.'**
+  String get friendErrorCodeNotFound;
+
+  /// No description provided for @friendErrorOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invitation code.'**
+  String get friendErrorOwnCode;
+
+  /// No description provided for @friendErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the two friends can remove this friendship.'**
+  String get friendErrorForbidden;
+
+  /// No description provided for @friendErrorWaitingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'This request cannot be removed until its 7-day waiting period ends.'**
+  String get friendErrorWaitingPeriod;
+
+  /// No description provided for @friendProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get friendProfileTitle;
+
+  /// No description provided for @friendProfileYouAreFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You are friends'**
+  String get friendProfileYouAreFriends;
+
+  /// No description provided for @friendProfileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendProfileRemove;
+
+  /// No description provided for @friendProfileRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String friendProfileRemoveTitle(String name);
+
+  /// No description provided for @friendProfileRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from your friends'**
+  String friendProfileRemoveDescription(String name);
+
+  /// No description provided for @friendProfileRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer appear in each other’s friends list.'**
+  String get friendProfileRemoveMessage;
+
+  /// No description provided for @friendProfileRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove your friend. Try again.'**
+  String get friendProfileRemoveFailed;
+
+  /// No description provided for @friendProfileRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer your friend.'**
+  String friendProfileRemoved(String name);
+
+  /// No description provided for @inviteFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get inviteFriendsTitle;
+
+  /// No description provided for @inviteFriendsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to invite a friend.'**
+  String get inviteFriendsSubtitle;
+
+  /// No description provided for @inviteFriendsContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose contacts'**
+  String get inviteFriendsContacts;
+
+  /// No description provided for @inviteFriendsContactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a friend to invite'**
+  String get inviteFriendsContactsHint;
+
+  /// No description provided for @inviteFriendsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate invitation code'**
+  String get inviteFriendsCode;
+
+  /// No description provided for @inviteFriendsCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a code with your friend'**
+  String get inviteFriendsCodeHint;
+
+  /// No description provided for @inviteCodeRedeemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code? Enter it here'**
+  String get inviteCodeRedeemTitle;
+
+  /// No description provided for @inviteCodeRedeemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get inviteCodeRedeemLabel;
+
+  /// No description provided for @inviteCodeRedeemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the code of your friend'**
+  String get inviteCodeRedeemHint;
+
+  /// No description provided for @inviteCodeRedeemSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send friend request'**
+  String get inviteCodeRedeemSend;
+
+  /// No description provided for @chooseContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose contacts'**
+  String get chooseContactsTitle;
+
+  /// No description provided for @chooseContactsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get chooseContactsSearchLabel;
+
+  /// No description provided for @chooseContactsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write search'**
+  String get chooseContactsSearchHint;
+
+  /// No description provided for @chooseContactsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected · {count}'**
+  String chooseContactsSelected(int count);
+
+  /// No description provided for @chooseContactsSelectedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected contact'**
+  String get chooseContactsSelectedContact;
+
+  /// No description provided for @chooseContactsContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get chooseContactsContact;
+
+  /// No description provided for @chooseContactsSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get chooseContactsSelect;
+
+  /// No description provided for @chooseContactsSelectedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get chooseContactsSelectedAction;
+
+  /// No description provided for @chooseContactsSelectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String chooseContactsSelectDescription(String name);
+
+  /// No description provided for @chooseContactsUnselectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the selection'**
+  String chooseContactsUnselectDescription(String name);
+
+  /// No description provided for @chooseContactsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get chooseContactsSend;
+
+  /// No description provided for @invitationCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get invitationCodeTitle;
+
+  /// No description provided for @invitationCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this invitation with your friend.'**
+  String get invitationCodeSubtitle;
+
+  /// No description provided for @invitationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get invitationCodeLabel;
+
+  /// No description provided for @invitationCodeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invitation'**
+  String get invitationCodeCopy;
+
+  /// No description provided for @invitationCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation copied'**
+  String get invitationCodeCopied;
+
+  /// No description provided for @invitationCodeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to…'**
+  String get invitationCodeShare;
+
+  /// No description provided for @invitationCodeShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on EcoMind! My invitation code is {code}.'**
+  String invitationCodeShareText(String code);
+
+  /// No description provided for @invitationCodeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invitation code is {code}'**
+  String invitationCodeDescription(String code);
+
+  /// No description provided for @invitationStatusSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get invitationStatusSentTitle;
+
+  /// No description provided for @invitationStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation status'**
+  String get invitationStatusTitle;
+
+  /// No description provided for @invitationStatusAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting response'**
+  String get invitationStatusAwaiting;
+
+  /// No description provided for @invitationStatusSentBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get invitationStatusSentBox;
+
+  /// No description provided for @invitationStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your friend to respond.'**
+  String get invitationStatusWaiting;
+
+  /// No description provided for @invitationStatusExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'An unanswered invitation expires in 48 hours.'**
+  String get invitationStatusExpires;
+
+  /// No description provided for @invitationStatusNoResponseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No response after 48 hours'**
+  String get invitationStatusNoResponseSubtitle;
+
+  /// No description provided for @invitationStatusNoResponseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get invitationStatusNoResponseTitle;
+
+  /// No description provided for @invitationStatusNoResponseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send a new invitation\nafter the 7-day waiting period.'**
+  String get invitationStatusNoResponseMessage;
+
+  /// No description provided for @invitationStatusJoinedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined EcoMind'**
+  String get invitationStatusJoinedSubtitle;
+
+  /// No description provided for @invitationStatusFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get invitationStatusFriend;
+
+  /// No description provided for @invitationStatusJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend joined!'**
+  String get invitationStatusJoined;
+
+  /// No description provided for @profileShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My EcoMind profile'**
+  String get profileShareSubject;
+
+  /// No description provided for @profileShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}'**
+  String profileShareText(String name, String role, int streak, int ecopoints);
+
+  /// No description provided for @profileShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend with my invitation code {code}.'**
+  String profileShareCode(String code);
+
+  /// No description provided for @eventName.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name'**
+  String get eventName;
+
+  /// No description provided for @eventLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get eventLimit;
+
+  /// No description provided for @eventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get eventDescription;
+
+  /// No description provided for @eventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventDate;
+
+  /// No description provided for @eventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get eventTime;
+
+  /// No description provided for @eventAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get eventAddress;
+
+  /// No description provided for @eventIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get eventIcon;
+
+  /// No description provided for @eventLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get eventLatitude;
+
+  /// No description provided for @eventLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get eventLongitude;
+
+  /// No description provided for @eventCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create event'**
+  String get eventCreate;
+
+  /// No description provided for @eventCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eventCancel;
+
+  /// No description provided for @eventSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get eventSaving;
+
+  /// No description provided for @eventParentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Only parents can create events.'**
+  String get eventParentRequired;
+
+  /// No description provided for @eventInvalidName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name of 1 to 255 characters.'**
+  String get eventInvalidName;
+
+  /// No description provided for @eventInvalidCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid limit of at least 1, including you.'**
+  String get eventInvalidCapacity;
+
+  /// No description provided for @eventInvalidSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid date and time.'**
+  String get eventInvalidSchedule;
+
+  /// No description provided for @eventInvalidCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a point on the map or enter valid coordinates.'**
+  String get eventInvalidCoordinates;
+
+  /// No description provided for @eventMapError.
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not load. Check your connection. You can enter coordinates manually.'**
+  String get eventMapError;
+
+  /// No description provided for @eventImageSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get eventImageSelected;
+
+  /// No description provided for @eventRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get eventRemoveImage;
+
+  /// No description provided for @eventCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Event created. You are already registered.'**
+  String get eventCreated;
+
+  /// No description provided for @eventActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get eventActive;
+
+  /// No description provided for @eventEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get eventEnded;
+
+  /// No description provided for @eventChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get eventChat;
+
+  /// No description provided for @eventLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventLeave;
+
+  /// No description provided for @eventDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get eventDelete;
+
+  /// No description provided for @eventJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get eventJoin;
+
+  /// No description provided for @eventFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get eventFull;
+
+  /// No description provided for @eventJoinIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Join individually'**
+  String get eventJoinIndividual;
+
+  /// No description provided for @eventJoinFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as family'**
+  String get eventJoinFamily;
+
+  /// No description provided for @eventCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get eventCreator;
+
+  /// No description provided for @eventJoinedIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the community\nevent'**
+  String get eventJoinedIndividual;
+
+  /// No description provided for @eventJoinedFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family joined the community\nevent'**
+  String get eventJoinedFamily;
+
+  /// No description provided for @eventContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get eventContinue;
+
+  /// No description provided for @eventCancelGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel family registration'**
+  String get eventCancelGroup;
+
+  /// No description provided for @eventDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your event removes all registrations and its chat. Continue?'**
+  String get eventDeleteConfirm;
+
+  /// No description provided for @eventLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this event? Your place will be released.'**
+  String get eventLeaveConfirm;
+
+  /// No description provided for @eventCancelGroupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the registration of all remaining family members?'**
+  String get eventCancelGroupConfirm;
+
+  /// No description provided for @eventNoMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no event registrations.'**
+  String get eventNoMine;
+
+  /// No description provided for @eventParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants: {count} of {total}'**
+  String eventParticipants(int count, int total);
+
+  /// No description provided for @eventChatUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is no longer available.'**
+  String get eventChatUnavailable;
+
+  /// No description provided for @eventMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get eventMessage;
+
+  /// No description provided for @eventSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get eventSend;
+
+  /// No description provided for @communityLocalityLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved locality could not be restored. You can select it again.'**
+  String get communityLocalityLoadFailed;
+
+  /// No description provided for @communityLocalitySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your locality could not be saved. Try again.'**
+  String get communityLocalitySaveFailed;
+
+  /// No description provided for @eventParticipantLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit: {count}/{total} participants'**
+  String eventParticipantLimit(int count, int total);
+
+  /// No description provided for @settingsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// No description provided for @settingsNotificationPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification preferences'**
+  String get settingsNotificationPreferences;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsLanguageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language of the app.'**
+  String get settingsLanguageDescription;
+
+  /// No description provided for @settingsThemeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how EcoMind looks.'**
+  String get settingsThemeDescription;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// No description provided for @settingsLanguageSpanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Español (Latinoamérica)'**
+  String get settingsLanguageSpanish;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your preference. Try again.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @settingsSigningOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out…'**
+  String get settingsSigningOut;
+
+  /// No description provided for @settingsSignOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session could not be removed from this device. Please try again.'**
+  String get settingsSignOutFailed;
+
+  /// No description provided for @settingsHelpSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get settingsHelpSupport;
+
+  /// No description provided for @helpSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get helpSupportTitle;
+
+  /// No description provided for @helpContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get helpContactTitle;
+
+  /// No description provided for @helpContactDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'For help with your account or with EcoMind, choose a contact method.'**
+  String get helpContactDetails;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supportEmail;
+
+  /// No description provided for @supportPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get supportPhone;
+
+  /// No description provided for @supportCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get supportCopy;
+
+  /// No description provided for @supportAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No app is available to open this contact.'**
+  String get supportAppUnavailable;
+
+  /// No description provided for @helpSupportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help you?'**
+  String get helpSupportQuestion;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get faqTitle;
+
+  /// No description provided for @faqSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers organized by category'**
+  String get faqSubtitle;
+
+  /// No description provided for @faqEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No frequently asked questions available'**
+  String get faqEmpty;
+
+  /// No description provided for @faqBackToQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the questions'**
+  String get faqBackToQuestions;
+
+  /// No description provided for @faqCategoryGettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get faqCategoryGettingStarted;
+
+  /// No description provided for @faqCategoryEcopointsRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoPoints and ranking'**
+  String get faqCategoryEcopointsRanking;
+
+  /// No description provided for @faqCategoryGemsStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Gems and store'**
+  String get faqCategoryGemsStore;
+
+  /// No description provided for @faqCategoryFamilyCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and community'**
+  String get faqCategoryFamilyCommunity;
+
+  /// No description provided for @faqWhatIsEcoMindQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is EcoMind?'**
+  String get faqWhatIsEcoMindQuestion;
+
+  /// No description provided for @faqWhatIsEcoMindAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoMind turns sustainable habits into quests, learning and rewards to help you take care of the planet.'**
+  String get faqWhatIsEcoMindAnswer;
+
+  /// No description provided for @faqCompleteQuestQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I complete a quest?'**
+  String get faqCompleteQuestQuestion;
+
+  /// No description provided for @faqCompleteQuestAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Quests, select an activity, read its instructions and complete each goal. When you finish, confirm the quest to receive your EcoPoints.'**
+  String get faqCompleteQuestAnswer;
+
+  /// No description provided for @faqEarnEcopointsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I earn EcoPoints?'**
+  String get faqEarnEcopointsQuestion;
+
+  /// No description provided for @faqEarnEcopointsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn EcoPoints by completing quests, learning activities and minigames. Try different activities to keep increasing your score.'**
+  String get faqEarnEcopointsAnswer;
+
+  /// No description provided for @faqRankingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who appears in the ranking?'**
+  String get faqRankingQuestion;
+
+  /// No description provided for @faqRankingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The ranking shows participants by the chosen scope and period: local, global, friends or families; daily, weekly, monthly or all time.'**
+  String get faqRankingAnswer;
+
+  /// No description provided for @faqGetGemsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I get gems?'**
+  String get faqGetGemsQuestion;
+
+  /// No description provided for @faqGetGemsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get gems through rewards and the packs available in the store. They are used to buy avatars, cosmetics and boosters.'**
+  String get faqGetGemsAnswer;
+
+  /// No description provided for @faqCommunityEventQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I take part in a community event?'**
+  String get faqCommunityEventQuestion;
+
+  /// No description provided for @faqCommunityEventAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.'**
+  String get faqCommunityEventAnswer;
+
+  /// No description provided for @notificationsChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoMind notifications'**
+  String get notificationsChannelName;
+
+  /// No description provided for @notificationsChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests, materials, achievements and community activity.'**
+  String get notificationsChannelDescription;
 }
 
 class _AppLocalizationsDelegate

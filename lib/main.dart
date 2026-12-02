@@ -4,6 +4,7 @@ import 'package:app_links/app_links.dart';
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/core/theme.dart';
 import 'package:ecomind_parents/features/iam/navigation/password_reset_link.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/reset_password/reset_password_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/reset_password/reset_password_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/splash/splash_page.dart';
@@ -11,19 +12,33 @@ import 'package:ecomind_parents/features/iam/presentation/splash/splash_view_mod
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'features/quests/application/quest_sync_coordinator.dart';
+import 'features/quests/presentation/quest_sync_lifecycle.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Created first so the link that opened the application is not lost;
   // the stream emits that link and every link received later
   final appLinks = AppLinks();
   setupDependencies();
-  runApp(MainApp(links: appLinks.uriLinkStream));
+  // Read before the first screen, so it does not appear in another language or theme
+  final preferences = getIt<AppPreferencesViewModel>();
+  await preferences.load();
+  runApp(
+    QuestSyncLifecycle(
+      coordinator: getIt<QuestSyncCoordinator>(),
+      child: MainApp(links: appLinks.uriLinkStream, preferences: preferences),
+    ),
+  );
 }
 
 class MainApp extends StatefulWidget {
   // Links opened from outside the application; tests can provide their own
   final Stream<Uri>? links;
-  const new({super.key, this.links});
+  // Language and theme chosen in Settings; without it (as in the tests)
+  // the application follows the phone
+  final AppPreferencesViewModel? preferences;
+  const new({super.key, this.links, this.preferences});
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -127,11 +142,27 @@ class _MainAppState extends State<MainApp> {
 
   @override
   Widget build(BuildContext context) {
+    final preferences = widget.preferences;
+    if (preferences == null) {
+      return buildApp(null, ThemeMode.system);
+    }
+    // A new language or theme rebuilds the application at once
+    return ListenableBuilder(
+      listenable: preferences,
+      builder: (context, child) =>
+          buildApp(preferences.state.locale, preferences.state.themeMode),
+    );
+  }
+
+  Widget buildApp(Locale? locale, ThemeMode themeMode) {
     return MaterialApp(
       navigatorKey: navigatorKey,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: const MaterialTheme(ecoMindTextTheme).light(),
       darkTheme: const MaterialTheme(ecoMindTextTheme).dark(),
+      themeMode: themeMode,
+      // Null uses the language of the phone
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,

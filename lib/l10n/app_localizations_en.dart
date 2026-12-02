@@ -22,6 +22,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navRanking => 'Ranking';
 
   @override
+  String get rankingLocal => 'Local';
+
+  @override
+  String get rankingGlobal => 'Global';
+
+  @override
+  String get rankingFriends => 'Friends';
+
+  @override
+  String get rankingFamilies => 'Families';
+
+  @override
+  String get rankingDaily => 'Daily';
+
+  @override
+  String get rankingWeekly => 'Weekly';
+
+  @override
+  String get rankingMonthly => 'Monthly';
+
+  @override
+  String get rankingAllTime => 'All-time';
+
+  @override
+  String get rankingLoading => 'Loading rankings…';
+
+  @override
+  String get rankingLocked => 'Complete an activity to access the ranking';
+
+  @override
+  String get rankingLockedDescription =>
+      'You need to have completed an activity in the last seven days.';
+
+  @override
+  String get rankingSessionRequired => 'Sign in again to view the ranking';
+
+  @override
+  String get rankingLoadFailed => 'Couldn’t load the ranking';
+
+  @override
+  String get rankingLoadFailedDescription =>
+      'Check your connection and try again.';
+
+  @override
+  String get rankingRetry => 'Try again';
+
+  @override
+  String get rankingEmpty => 'No information available';
+
+  @override
+  String get rankingLocalityRequired =>
+      'Choose your locality to see the local ranking';
+
+  @override
+  String get rankingLocalityDescription =>
+      'Join a local community to compare EcoPoints with nearby members.';
+
+  @override
+  String get rankingChooseLocality => 'Open Communities';
+
+  @override
+  String get rankingYourFamily => 'Your family';
+
+  @override
+  String get rankingYourPosition => 'Your position';
+
+  @override
+  String rankingPosition(String position, String points) {
+    return '#$position · $points EcoPoints';
+  }
+
+  @override
+  String get rankingNoPosition => 'No position in this period';
+
+  @override
+  String get rankingToday => 'Today';
+
+  @override
+  String get rankingThisWeek => 'This week';
+
+  @override
+  String get rankingThisMonth => 'This month';
+
+  @override
+  String rankingTopForPeriod(String period) {
+    return 'Top 20 · $period';
+  }
+
+  @override
+  String get rankingEcopoints => 'EcoPoints';
+
+  @override
+  String rankingCurrentName(String name) {
+    return '$name (You)';
+  }
+
+  @override
   String get navMainMenu => 'Quests';
 
   @override
@@ -288,6 +385,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String get medalsEmpty => 'You have no medals yet.';
 
   @override
+  String get achievementViewAll => 'View all';
+
+  @override
+  String get achievementViewAllLabel => 'View all medals and achievements';
+
+  @override
+  String get achievementDetailTitle => 'Achievement details';
+
+  @override
+  String get achievementEarned => 'Earned';
+
+  @override
+  String get achievementPending => 'Pending';
+
+  @override
+  String get achievementArchived => 'Archived';
+
+  @override
+  String achievementEarnedCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Earned · $countString';
+  }
+
+  @override
+  String achievementPendingCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Pending · $countString';
+  }
+
+  @override
+  String get achievementPendingEmpty => 'You have no pending achievements.';
+
+  @override
+  String get achievementLoadFailed => 'Could not load achievements. Try again.';
+
+  @override
+  String get achievementNotFound => 'This achievement is no longer available.';
+
+  @override
+  String get achievementSessionExpired =>
+      'Your session has expired. Sign in again.';
+
+  @override
+  String get achievementUntitled => 'Achievement';
+
+  @override
+  String get achievementRequirement => 'Requirement';
+
+  @override
+  String get achievementAwardDate => 'Date earned';
+
+  @override
+  String achievementQuestTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Complete $countString quests',
+      one: 'Complete 1 quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementStreakTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reach a streak of $countString days',
+      one: 'Reach a streak of 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementEcoPointsTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Earn $countString EcoPoints',
+      one: 'Earn 1 EcoPoint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementMetricTarget(String metric, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$metric · Target: $countString';
+  }
+
+  @override
   String get familyEmptyStudentMessage =>
       'A parent can create a family and add you as a member.';
 
@@ -318,11 +527,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String topBarGems(int count) {
     return '$count gems';
-  }
-
-  @override
-  String topBarEcopoints(int count) {
-    return '$count ecopoints';
   }
 
   @override
@@ -998,4 +1202,1370 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'More than 60 min';
+
+  @override
+  String get communityFormTitle => 'New Community';
+
+  @override
+  String get communityFormName => 'Community name';
+
+  @override
+  String get communityFormDescription => 'Description';
+
+  @override
+  String get communityFormTopic => 'Topic';
+
+  @override
+  String get communityFormLimit => 'Limit';
+
+  @override
+  String get communityFormIcon => 'Icon';
+
+  @override
+  String get communityFormIconHint => 'Optional. JPG or PNG, up to 5 MiB.';
+
+  @override
+  String get communityFormChooseIcon => 'Choose icon';
+
+  @override
+  String get communityFormRemoveIcon => 'Remove icon';
+
+  @override
+  String get communityFormImageError => 'The image could not be displayed.';
+
+  @override
+  String get communityFormParentOnly =>
+      'Only users with the parent role can create communities.';
+
+  @override
+  String get communityFormSaving => 'Creating…';
+
+  @override
+  String get communityFormCancel => 'Cancel';
+
+  @override
+  String communityDirectoryLocality(String locality) {
+    return 'Locality: $locality';
+  }
+
+  @override
+  String get communityChangeLocality => 'Change';
+
+  @override
+  String get communityDetectLocation => 'Detect location';
+
+  @override
+  String get communityLocationPrecisionRequired =>
+      'No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.';
+
+  @override
+  String get communityDetectingLocation => 'Detecting locality...';
+
+  @override
+  String get communityLocationPermissionDenied =>
+      'Location permission was denied. Try again or enter your locality manually.';
+
+  @override
+  String get communityLocationPermissionPermanent =>
+      'Enable location permission in app settings, then try again. You can also enter your locality manually.';
+
+  @override
+  String get communityLocationDisabled =>
+      'Turn on location services, then try again, or enter your locality manually.';
+
+  @override
+  String get communityLocationUnavailable =>
+      'Could not obtain your location. Try again or enter your locality manually.';
+
+  @override
+  String get communityGeocodingUnavailable =>
+      'Could not identify your locality. Try again or enter it manually.';
+
+  @override
+  String get communityLocationSettings => 'Open settings';
+
+  @override
+  String get communityLocationSettingsError =>
+      'Could not open settings. Open your device settings manually.';
+
+  @override
+  String get communityJoin => 'Join';
+
+  @override
+  String get communityNoDescription => 'No description available.';
+
+  @override
+  String get communityJoinLocality => 'Locality';
+
+  @override
+  String get communityJoinCreator => 'Created by';
+
+  @override
+  String get communityCreatorUnavailable => 'Not available';
+
+  @override
+  String get communityCreatorRetry => 'Retry creator lookup';
+
+  @override
+  String get communityEnter => 'Enter';
+
+  @override
+  String get communityDirectoryCommunities => 'Communities';
+
+  @override
+  String get communityDirectoryDiscover => 'Discover';
+
+  @override
+  String get communityDirectoryLocalEmpty =>
+      'No communities found. Try another search or change the locality.';
+
+  @override
+  String get communityDirectoryTopicEmpty =>
+      'No communities found in this view.';
+
+  @override
+  String get communityLocal => 'Local Community';
+
+  @override
+  String get communityMore => 'More Communities';
+
+  @override
+  String get communityAwards => 'Awards';
+
+  @override
+  String get communityEvents => 'Events';
+
+  @override
+  String get communityNews => 'News';
+
+  @override
+  String get communitySearch => 'Search';
+
+  @override
+  String get communityCreate => '+ Create';
+
+  @override
+  String get communityMyEvents => 'My Events';
+
+  @override
+  String get communityNoEvents => 'No events to show.';
+
+  @override
+  String goalFlowTitle(int target, String topic) {
+    return 'Community Goal: Complete $target $topic Quests';
+  }
+
+  @override
+  String get goalFlowLoading => 'Loading community goal...';
+
+  @override
+  String get goalFlowProgress => 'Progress';
+
+  @override
+  String goalFlowCount(int progress, int target) {
+    return '$progress out of $target';
+  }
+
+  @override
+  String goalFlowParticipants(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get goalFlowExpand => 'Show goal details';
+
+  @override
+  String get goalFlowCollapse => 'Hide goal details';
+
+  @override
+  String get goalFlowCreate => 'Create';
+
+  @override
+  String get goalFlowJoin => 'Join';
+
+  @override
+  String get goalFlowJoined => 'You joined this goal';
+
+  @override
+  String get goalFlowOtherActive =>
+      'You already participate in another active goal.';
+
+  @override
+  String get goalFlowRefresh => 'Refresh';
+
+  @override
+  String get goalFlowCreateTitle => 'Create community goal';
+
+  @override
+  String get goalFlowChooseTopic => 'Choose a topic';
+
+  @override
+  String goalFlowTargetPreview(int members, int target) {
+    return '$members members × 10 = $target Quests. The final target is calculated when the goal is created.';
+  }
+
+  @override
+  String get goalFlowAutoJoin =>
+      'You will join automatically. The target stays fixed after creation.';
+
+  @override
+  String get goalFlowError =>
+      'Could not update the goal. Refresh to check its current state.';
+
+  @override
+  String get goalFlowWater => 'Water';
+
+  @override
+  String get goalFlowEnergy => 'Energy';
+
+  @override
+  String get goalFlowRecycle => 'Recycling';
+
+  @override
+  String get goalFlowCancel => 'Cancel';
+
+  @override
+  String get communityNoGoal => 'No active community goal.';
+
+  @override
+  String get communityNoAwards => 'No community awards to show.';
+
+  @override
+  String get communityNoNews => 'No news to show.';
+
+  @override
+  String get communityGoalHint =>
+      'When a community goal is available, it will appear here.';
+
+  @override
+  String communityGoalProgress(int progress, int target) {
+    return 'Progress: $progress / $target';
+  }
+
+  @override
+  String get communityOptions => 'Community options';
+
+  @override
+  String get communityViewLocal => 'View local communities';
+
+  @override
+  String get communityLeaveTitle => 'Leave community';
+
+  @override
+  String get communityLeaveConfirm => 'Leave';
+
+  @override
+  String communityLeaveConfirmation(String name) {
+    return 'Leave $name? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.';
+  }
+
+  @override
+  String get communityBackToList => 'Back to communities';
+
+  @override
+  String get communityViewTopics => 'View topic communities';
+
+  @override
+  String get communityFiltersPending => 'Event filters are not available yet.';
+
+  @override
+  String get communitySystemAuthor => 'EcoMind';
+
+  @override
+  String get communityChooseReaction => 'Choose your reaction';
+
+  @override
+  String get communityReactionsTitle => 'Reactions';
+
+  @override
+  String get communityYourReaction => 'Yours';
+
+  @override
+  String get communityRemoveReaction => 'Remove my reaction';
+
+  @override
+  String get communityReactionsRetry => 'Retry';
+
+  @override
+  String get communityReactionsClose => 'Close';
+
+  @override
+  String get communityReactionsError =>
+      'Could not synchronize reactions. Reload to check their current state.';
+
+  @override
+  String get communityReactionLike => 'Like';
+
+  @override
+  String get communityReactionLove => 'Love';
+
+  @override
+  String get communityReactionFunny => 'Funny';
+
+  @override
+  String get communityReactionSurprise => 'Surprise';
+
+  @override
+  String get communityReactionSad => 'Sad';
+
+  @override
+  String get communityReactionAngry => 'Angry';
+
+  @override
+  String get communityMemberAuthor => 'Community member';
+
+  @override
+  String communityReactions(int count) {
+    return '$count reactions';
+  }
+
+  @override
+  String topBarStreak(int count) {
+    return 'Streak: $count days';
+  }
+
+  @override
+  String get partyInvitations => 'Quest invitations';
+
+  @override
+  String get partyEmptyInvitations => 'You have no pending invitations.';
+
+  @override
+  String get partyParticipants => 'Participants';
+
+  @override
+  String get partyInviteFriends => 'Invite friends';
+
+  @override
+  String get partyAccept => 'Accept';
+
+  @override
+  String get partyDecline => 'Decline';
+
+  @override
+  String get partyInvite => 'Invite';
+
+  @override
+  String get partyInvited => 'Invited';
+
+  @override
+  String get partyJoined => 'Joined';
+
+  @override
+  String get partyUnavailable => 'Unavailable';
+
+  @override
+  String get partyNoFriends => 'You have no friends available to invite.';
+
+  @override
+  String get partySearch => 'Search friends';
+
+  @override
+  String get partyNoMatches => 'No friends found.';
+
+  @override
+  String get partyStart => 'Start quest';
+
+  @override
+  String get partyLeave => 'Leave session';
+
+  @override
+  String get partyRemove => 'Remove';
+
+  @override
+  String get partyCancelSession => 'Cancel session';
+
+  @override
+  String get partyOwner => 'Organizer';
+
+  @override
+  String get partyPending => 'Pending';
+
+  @override
+  String get partyAccepted => 'Accepted';
+
+  @override
+  String partyUser(int id) {
+    return 'User $id';
+  }
+
+  @override
+  String get partyError => 'Could not update the session. Try again.';
+
+  @override
+  String get partyWaiting => 'The organizer must start the session.';
+
+  @override
+  String get partyAcceptBlocked =>
+      'You already have an active session or quest. You cannot accept another invitation for this quest.';
+
+  @override
+  String get partyConfirmTitle => 'Do you want to continue?';
+
+  @override
+  String get partyConfirm => 'Continue';
+
+  @override
+  String get partyDismiss => 'Go back';
+
+  @override
+  String get partyLeaveWarning => 'You will leave the collaborative session.';
+
+  @override
+  String get partyRemoveWarning =>
+      'This participant will be removed from the session.';
+
+  @override
+  String get partyCancelWarning =>
+      'The session will be canceled for all participants.';
+
+  @override
+  String get partyStartWarning => 'Starting will close pending invitations.';
+
+  @override
+  String get partyReceivedWarning =>
+      'Your pending invitations for this quest will become unavailable.';
+
+  @override
+  String get questsSessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get familyPlansTitle => 'Family plans';
+
+  @override
+  String familyPlanTitle(int id) {
+    return 'Family plan #$id';
+  }
+
+  @override
+  String get familyPlanCreate => 'Create plan';
+
+  @override
+  String get familyPlanLoad => 'Load';
+
+  @override
+  String get familyPlanSave => 'Save';
+
+  @override
+  String get familyPlanActivate => 'Activate plan';
+
+  @override
+  String get familyPlanComplete => 'Complete plan';
+
+  @override
+  String get familyPlanEdit => 'Edit plan';
+
+  @override
+  String get familyPlanDelete => 'Delete plan';
+
+  @override
+  String get familyPlanCancel => 'Cancel plan';
+
+  @override
+  String get familyPlanAddTab => 'Add quests';
+
+  @override
+  String get familyPlanManageTab => 'Manage plan';
+
+  @override
+  String get familyPlanAdd => 'Add';
+
+  @override
+  String get familyPlanAdded => 'Added';
+
+  @override
+  String get familyPlanRemove => 'Remove';
+
+  @override
+  String get familyPlanMoveUp => 'Move quest up';
+
+  @override
+  String get familyPlanMoveDown => 'Move quest down';
+
+  @override
+  String familyPlanSelection(int count) {
+    return 'Selected quests: $count';
+  }
+
+  @override
+  String get familyPlanEmptySelection =>
+      'Add at least one quest to activate the plan.';
+
+  @override
+  String get familyPlanEmpty => 'There are no family plans yet.';
+
+  @override
+  String get familyPlanNoFamily =>
+      'Join or create a family from the Family tab to access its plans.';
+
+  @override
+  String get familyPlanParentOnly => 'Only a family parent can create plans.';
+
+  @override
+  String get familyPlanOwnerOnly => 'Only the plan owner can make changes.';
+
+  @override
+  String get familyPlanUnavailable => 'This quest is no longer available.';
+
+  @override
+  String get familyPlanInactive =>
+      'This plan is no longer active. You can view its progress.';
+
+  @override
+  String get familyPlanSaved => 'Plan saved.';
+
+  @override
+  String get familyPlanDraft => 'Draft';
+
+  @override
+  String get familyPlanActive => 'Active';
+
+  @override
+  String get familyPlanCompleted => 'Completed';
+
+  @override
+  String get familyPlanCancelled => 'Canceled';
+
+  @override
+  String get familyPlanDeleteWarning =>
+      'This draft and its quest selection will be deleted.';
+
+  @override
+  String get familyPlanCancelWarning =>
+      'The active plan will be canceled for the whole family. Recorded progress will be preserved.';
+
+  @override
+  String get familyPlanCompletedTitle => 'Plan completed!';
+
+  @override
+  String get familyPlanCompletedMessage =>
+      'Your family has completed all the quests in this plan.';
+
+  @override
+  String get familyPlanReturn => 'Return to plan';
+
+  @override
+  String get familyPlanViewActivities => 'View activities';
+
+  @override
+  String familyPlanProgress(int completed, int total) {
+    return '$completed of $total quests completed';
+  }
+
+  @override
+  String get familyPlanSearch => 'Search family quests';
+
+  @override
+  String get familyPlanNoResults => 'No family quests found.';
+
+  @override
+  String get familyPlanError =>
+      'Could not load or update the plan. Swipe to try again.';
+
+  @override
+  String get familyPlanList => 'My family plans';
+
+  @override
+  String get familyPlanViewQuest => 'View Quest';
+
+  @override
+  String familyPlanQuestCount(int count) {
+    return '$count planned quests';
+  }
+
+  @override
+  String get familyPlanStart => 'Start';
+
+  @override
+  String get familyPlanLoadTitle => 'Saved family plans';
+
+  @override
+  String get familyPlanNo => 'No';
+
+  @override
+  String get familyPlanYes => 'Yes';
+
+  @override
+  String get familyPlanView => 'View family plan';
+
+  @override
+  String get familyPlanContinue => 'Continue plan';
+
+  @override
+  String get familyPlanStarted => 'Family quest started!';
+
+  @override
+  String get minigameTitle => 'Collect waste';
+
+  @override
+  String get minigamePlay => 'Start Minigame';
+
+  @override
+  String get minigameReplay => 'Play again';
+
+  @override
+  String minigameInstructions(int minScore) {
+    return 'Tap the waste as it appears. Target score: $minScore.';
+  }
+
+  @override
+  String get minigameUnavailable => 'This minigame is currently unavailable.';
+
+  @override
+  String minigameTime(int seconds) {
+    return '$seconds s remaining';
+  }
+
+  @override
+  String minigameScore(int score) {
+    return 'Game score: $score';
+  }
+
+  @override
+  String get minigameBottle => 'Collect bottle';
+
+  @override
+  String get minigameCan => 'Collect can';
+
+  @override
+  String get minigamePaper => 'Collect newspaper';
+
+  @override
+  String get minigameResult => 'Round result';
+
+  @override
+  String get minigameZeroReward =>
+      'Try other minigames to keep earning ecopoints.';
+
+  @override
+  String get minigameUnsuccessful =>
+      'You missed the target score. No reward was awarded for this round.';
+
+  @override
+  String get minigameRewardPending =>
+      'Your score was recorded. The ecopoints are awaiting confirmation.';
+
+  @override
+  String get minigameCheckReward => 'Check reward again';
+
+  @override
+  String get minigameStartError => 'Couldn’t start the round.';
+
+  @override
+  String get minigameActiveAttempt =>
+      'You already have an active round. Open that challenge to play or cancel it.';
+
+  @override
+  String get minigameFinishError => 'Couldn’t confirm the round result.';
+
+  @override
+  String get minigameCancelError => 'Couldn’t cancel the round.';
+
+  @override
+  String get minigameSessionExpired => 'Your session expired. Sign in again.';
+
+  @override
+  String minigameConfirmedReward(int count) {
+    return '+$count ecoPoints';
+  }
+
+  @override
+  String get questsOfflineRejected =>
+      'The server could not accept these changes. Your saved answers remain on this device.';
+
+  @override
+  String get questsOfflinePending =>
+      'Completion pending sync. Rewards will be available after server confirmation.';
+
+  @override
+  String get questsOfflineEdited =>
+      'Changes saved on this device. They will sync when a connection is available.';
+
+  @override
+  String get gamificationProgressLink => 'Gamification progress';
+
+  @override
+  String get gamificationRewardLink => 'Reward history';
+
+  @override
+  String get gamificationGroupsLink => 'Group achievements';
+
+  @override
+  String get shareAchievement => 'Share achievement';
+
+  @override
+  String get confirmAchievementShare => 'Share this achievement?';
+
+  @override
+  String get confirmAchievementShareBody =>
+      'Members of the selected community will be able to see it.';
+
+  @override
+  String get achievementSharePublished => 'Achievement published';
+
+  @override
+  String get achievementSharePending => 'Publication pending';
+
+  @override
+  String get achievementSharePendingBody =>
+      'We received your request. Refresh for the latest status.';
+
+  @override
+  String get refreshAchievementShare => 'Check publication status';
+
+  @override
+  String get achievementShareNoCommunities =>
+      'Join a community to share your achievement.';
+
+  @override
+  String get achievementShareSelectCommunity => 'Choose a community';
+
+  @override
+  String get previousAchievementDestination =>
+      'Retrying uses the community selected for the original request.';
+
+  @override
+  String get gamificationNextWeeklyBonus => 'Next weekly streak bonus';
+
+  @override
+  String gamificationWeeklyBonusProgress(int goal, int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: '$remaining more active days',
+      one: '1 more active day',
+    );
+    return 'Reach a $goal-day streak. $_temp0.';
+  }
+
+  @override
+  String gamificationWeeklyBonusAmount(int points) {
+    return '+$points EcoPoints';
+  }
+
+  @override
+  String get gamificationWeeklyBonusPending => 'Awaiting streak update';
+
+  @override
+  String friendsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends',
+      one: '1 friend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get friendsEmptyTitle => 'No friends yet';
+
+  @override
+  String get friendsEmptyMessage => 'Find a friend or send an invitation.';
+
+  @override
+  String get findFriendsTitle => 'Find friends';
+
+  @override
+  String get findFriendsSearchLabel => 'Search by name';
+
+  @override
+  String get findFriendsSearchHint => 'Enter a name';
+
+  @override
+  String get findFriendsFriends => 'Friends';
+
+  @override
+  String get findFriendsSent => 'Sent';
+
+  @override
+  String get findFriendsReply => 'Reply';
+
+  @override
+  String get findFriendsAdd => 'Add';
+
+  @override
+  String findFriendsReplyDescription(String name) {
+    return 'Reply to the request of $name';
+  }
+
+  @override
+  String findFriendsAddDescription(String name) {
+    return 'Send a friend request to $name';
+  }
+
+  @override
+  String get findFriendsEmptyTitle => 'No users found';
+
+  @override
+  String get findFriendsEmptyMessage => 'Try another name.';
+
+  @override
+  String get friendRequestsTitle => 'Friend requests';
+
+  @override
+  String friendRequestsRowDescription(int count) {
+    return 'Friend requests, $count pending';
+  }
+
+  @override
+  String friendRequestsReceived(int count) {
+    return 'Received · $count';
+  }
+
+  @override
+  String friendRequestsSent(int count) {
+    return 'Sent · $count';
+  }
+
+  @override
+  String get friendRequestsReceivedEmpty => 'No new requests.';
+
+  @override
+  String get friendRequestsSentEmpty => 'No pending invitations.';
+
+  @override
+  String get friendRequestsAccept => 'Accept';
+
+  @override
+  String get friendRequestsDecline => 'Decline';
+
+  @override
+  String friendRequestsAcceptDescription(String name) {
+    return 'Accept the request of $name';
+  }
+
+  @override
+  String friendRequestsDeclineDescription(String name) {
+    return 'Decline the request of $name';
+  }
+
+  @override
+  String get friendRequestsStatusPending => 'Pending';
+
+  @override
+  String get friendRequestsStatusDeclined => 'Declined';
+
+  @override
+  String get friendRequestsDeclinedNotice => 'This request was declined.';
+
+  @override
+  String get friendRequestsRetryNotice =>
+      'A new invitation is available after 7 days.';
+
+  @override
+  String get friendErrorAlreadyExists =>
+      'There is already a friend request between you and this user.';
+
+  @override
+  String get friendErrorAlreadyAnswered => 'This request was already answered.';
+
+  @override
+  String get friendErrorFailed => 'Couldn’t complete the request. Try again.';
+
+  @override
+  String get friendErrorUnansweredRecently =>
+      'Your last request was not answered. You can send a new one 7 days after it expired.';
+
+  @override
+  String get friendErrorExpired =>
+      'This request expired because it was not answered within 48 hours.';
+
+  @override
+  String get friendErrorCodeInvalid =>
+      'The code has 8 letters or numbers, without 0, O, 1 and I.';
+
+  @override
+  String get friendErrorCodeNotFound => 'Nobody has this invitation code.';
+
+  @override
+  String get friendErrorOwnCode => 'This is your own invitation code.';
+
+  @override
+  String get friendErrorForbidden =>
+      'Only the two friends can remove this friendship.';
+
+  @override
+  String get friendErrorWaitingPeriod =>
+      'This request cannot be removed until its 7-day waiting period ends.';
+
+  @override
+  String get friendProfileTitle => 'Profile';
+
+  @override
+  String get friendProfileYouAreFriends => 'You are friends';
+
+  @override
+  String get friendProfileRemove => 'Remove friend';
+
+  @override
+  String friendProfileRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String friendProfileRemoveDescription(String name) {
+    return 'Remove $name from your friends';
+  }
+
+  @override
+  String get friendProfileRemoveMessage =>
+      'You will no longer appear in each other’s friends list.';
+
+  @override
+  String get friendProfileRemoveFailed =>
+      'Couldn’t remove your friend. Try again.';
+
+  @override
+  String friendProfileRemoved(String name) {
+    return '$name is no longer your friend.';
+  }
+
+  @override
+  String get inviteFriendsTitle => 'Invite friends';
+
+  @override
+  String get inviteFriendsSubtitle => 'Choose how to invite a friend.';
+
+  @override
+  String get inviteFriendsContacts => 'Choose contacts';
+
+  @override
+  String get inviteFriendsContactsHint => 'Select a friend to invite';
+
+  @override
+  String get inviteFriendsCode => 'Generate invitation code';
+
+  @override
+  String get inviteFriendsCodeHint => 'Share a code with your friend';
+
+  @override
+  String get inviteCodeRedeemTitle => 'Have a code? Enter it here';
+
+  @override
+  String get inviteCodeRedeemLabel => 'Invitation code';
+
+  @override
+  String get inviteCodeRedeemHint => 'Write the code of your friend';
+
+  @override
+  String get inviteCodeRedeemSend => 'Send friend request';
+
+  @override
+  String get chooseContactsTitle => 'Choose contacts';
+
+  @override
+  String get chooseContactsSearchLabel => 'Search';
+
+  @override
+  String get chooseContactsSearchHint => 'Write search';
+
+  @override
+  String chooseContactsSelected(int count) {
+    return 'Selected · $count';
+  }
+
+  @override
+  String get chooseContactsSelectedContact => 'Selected contact';
+
+  @override
+  String get chooseContactsContact => 'Contact';
+
+  @override
+  String get chooseContactsSelect => 'Select';
+
+  @override
+  String get chooseContactsSelectedAction => 'Selected';
+
+  @override
+  String chooseContactsSelectDescription(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String chooseContactsUnselectDescription(String name) {
+    return 'Remove $name from the selection';
+  }
+
+  @override
+  String get chooseContactsSend => 'Send invitation';
+
+  @override
+  String get invitationCodeTitle => 'Invitation code';
+
+  @override
+  String get invitationCodeSubtitle =>
+      'Share this invitation with your friend.';
+
+  @override
+  String get invitationCodeLabel => 'Invitation code';
+
+  @override
+  String get invitationCodeCopy => 'Copy invitation';
+
+  @override
+  String get invitationCodeCopied => 'Invitation copied';
+
+  @override
+  String get invitationCodeShare => 'Send to…';
+
+  @override
+  String invitationCodeShareText(String code) {
+    return 'Join me on EcoMind! My invitation code is $code.';
+  }
+
+  @override
+  String invitationCodeDescription(String code) {
+    return 'Your invitation code is $code';
+  }
+
+  @override
+  String get invitationStatusSentTitle => 'Invitation sent';
+
+  @override
+  String get invitationStatusTitle => 'Invitation status';
+
+  @override
+  String get invitationStatusAwaiting => 'Awaiting response';
+
+  @override
+  String get invitationStatusSentBox => 'Invitation sent';
+
+  @override
+  String get invitationStatusWaiting => 'Waiting for your friend to respond.';
+
+  @override
+  String get invitationStatusExpires =>
+      'An unanswered invitation expires in 48 hours.';
+
+  @override
+  String get invitationStatusNoResponseSubtitle => 'No response after 48 hours';
+
+  @override
+  String get invitationStatusNoResponseTitle => 'No response';
+
+  @override
+  String get invitationStatusNoResponseMessage =>
+      'You can send a new invitation\nafter the 7-day waiting period.';
+
+  @override
+  String get invitationStatusJoinedSubtitle => 'Joined EcoMind';
+
+  @override
+  String get invitationStatusFriend => 'Friend';
+
+  @override
+  String get invitationStatusJoined => 'Your friend joined!';
+
+  @override
+  String get profileShareSubject => 'My EcoMind profile';
+
+  @override
+  String profileShareText(String name, String role, int streak, int ecopoints) {
+    return '$name · $role on EcoMind\nDay streak: $streak · EcoPoints: $ecopoints';
+  }
+
+  @override
+  String profileShareCode(String code) {
+    return 'Add me as a friend with my invitation code $code.';
+  }
+
+  @override
+  String get eventName => 'Event name';
+
+  @override
+  String get eventLimit => 'Limit';
+
+  @override
+  String get eventDescription => 'Description';
+
+  @override
+  String get eventDate => 'Date';
+
+  @override
+  String get eventTime => 'Time';
+
+  @override
+  String get eventAddress => 'Address';
+
+  @override
+  String get eventIcon => 'Icon';
+
+  @override
+  String get eventLatitude => 'Latitude';
+
+  @override
+  String get eventLongitude => 'Longitude';
+
+  @override
+  String get eventCreate => 'Create event';
+
+  @override
+  String get eventCancel => 'Cancel';
+
+  @override
+  String get eventSaving => 'Creating…';
+
+  @override
+  String get eventParentRequired => 'Only parents can create events.';
+
+  @override
+  String get eventInvalidName => 'Enter a name of 1 to 255 characters.';
+
+  @override
+  String get eventInvalidCapacity =>
+      'Enter a valid limit of at least 1, including you.';
+
+  @override
+  String get eventInvalidSchedule => 'Select a valid date and time.';
+
+  @override
+  String get eventInvalidCoordinates =>
+      'Select a point on the map or enter valid coordinates.';
+
+  @override
+  String get eventMapError =>
+      'The map could not load. Check your connection. You can enter coordinates manually.';
+
+  @override
+  String get eventImageSelected => 'Selected';
+
+  @override
+  String get eventRemoveImage => 'Remove image';
+
+  @override
+  String get eventCreated => 'Event created. You are already registered.';
+
+  @override
+  String get eventActive => 'Active';
+
+  @override
+  String get eventEnded => 'Ended';
+
+  @override
+  String get eventChat => 'Chat';
+
+  @override
+  String get eventLeave => 'Leave';
+
+  @override
+  String get eventDelete => 'Delete';
+
+  @override
+  String get eventJoin => 'Join';
+
+  @override
+  String get eventFull => 'Full';
+
+  @override
+  String get eventJoinIndividual => 'Join individually';
+
+  @override
+  String get eventJoinFamily => 'Join as family';
+
+  @override
+  String get eventCreator => 'Creator';
+
+  @override
+  String get eventJoinedIndividual => 'You joined the community\nevent';
+
+  @override
+  String get eventJoinedFamily => 'Your family joined the community\nevent';
+
+  @override
+  String get eventContinue => 'Continue';
+
+  @override
+  String get eventCancelGroup => 'Cancel family registration';
+
+  @override
+  String get eventDeleteConfirm =>
+      'Deleting your event removes all registrations and its chat. Continue?';
+
+  @override
+  String get eventLeaveConfirm =>
+      'Leave this event? Your place will be released.';
+
+  @override
+  String get eventCancelGroupConfirm =>
+      'Cancel the registration of all remaining family members?';
+
+  @override
+  String get eventNoMine => 'You have no event registrations.';
+
+  @override
+  String eventParticipants(int count, int total) {
+    return 'Participants: $count of $total';
+  }
+
+  @override
+  String get eventChatUnavailable => 'This chat is no longer available.';
+
+  @override
+  String get eventMessage => 'Message';
+
+  @override
+  String get eventSend => 'Send';
+
+  @override
+  String get communityLocalityLoadFailed =>
+      'Your saved locality could not be restored. You can select it again.';
+
+  @override
+  String get communityLocalitySaveFailed =>
+      'Your locality could not be saved. Try again.';
+
+  @override
+  String eventParticipantLimit(int count, int total) {
+    return 'Limit: $count/$total participants';
+  }
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsNotificationPreferences => 'Notification preferences';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsHelp => 'Help';
+
+  @override
+  String get settingsLanguageDescription => 'Choose the language of the app.';
+
+  @override
+  String get settingsThemeDescription => 'Choose how EcoMind looks.';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSpanish => 'Español (Latinoamérica)';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeSystem => 'System default';
+
+  @override
+  String get settingsSaveFailed => 'Couldn’t save your preference. Try again.';
+
+  @override
+  String get settingsSigningOut => 'Signing out…';
+
+  @override
+  String get settingsSignOutFailed =>
+      'Your session could not be removed from this device. Please try again.';
+
+  @override
+  String get settingsHelpSupport => 'Help & support';
+
+  @override
+  String get helpSupportTitle => 'Help & support';
+
+  @override
+  String get helpContactTitle => 'Contact support';
+
+  @override
+  String get helpContactDetails =>
+      'For help with your account or with EcoMind, choose a contact method.';
+
+  @override
+  String get supportEmail => 'Email';
+
+  @override
+  String get supportPhone => 'Phone';
+
+  @override
+  String get supportCopy => 'Copy';
+
+  @override
+  String get supportAppUnavailable =>
+      'No app is available to open this contact.';
+
+  @override
+  String get helpSupportQuestion => 'How can we help you?';
+
+  @override
+  String get faqTitle => 'Frequently asked questions';
+
+  @override
+  String get faqSubtitle => 'Answers organized by category';
+
+  @override
+  String get faqEmpty => 'No frequently asked questions available';
+
+  @override
+  String get faqBackToQuestions => 'Back to the questions';
+
+  @override
+  String get faqCategoryGettingStarted => 'Getting started';
+
+  @override
+  String get faqCategoryEcopointsRanking => 'EcoPoints and ranking';
+
+  @override
+  String get faqCategoryGemsStore => 'Gems and store';
+
+  @override
+  String get faqCategoryFamilyCommunity => 'Family and community';
+
+  @override
+  String get faqWhatIsEcoMindQuestion => 'What is EcoMind?';
+
+  @override
+  String get faqWhatIsEcoMindAnswer =>
+      'EcoMind turns sustainable habits into quests, learning and rewards to help you take care of the planet.';
+
+  @override
+  String get faqCompleteQuestQuestion => 'How do I complete a quest?';
+
+  @override
+  String get faqCompleteQuestAnswer =>
+      'Go to Quests, select an activity, read its instructions and complete each goal. When you finish, confirm the quest to receive your EcoPoints.';
+
+  @override
+  String get faqEarnEcopointsQuestion => 'How do I earn EcoPoints?';
+
+  @override
+  String get faqEarnEcopointsAnswer =>
+      'You earn EcoPoints by completing quests, learning activities and minigames. Try different activities to keep increasing your score.';
+
+  @override
+  String get faqRankingQuestion => 'Who appears in the ranking?';
+
+  @override
+  String get faqRankingAnswer =>
+      'The ranking shows participants by the chosen scope and period: local, global, friends or families; daily, weekly, monthly or all time.';
+
+  @override
+  String get faqGetGemsQuestion => 'How do I get gems?';
+
+  @override
+  String get faqGetGemsAnswer =>
+      'You can get gems through rewards and the packs available in the store. They are used to buy avatars, cosmetics and boosters.';
+
+  @override
+  String get faqCommunityEventQuestion =>
+      'How do I take part in a community event?';
+
+  @override
+  String get faqCommunityEventAnswer =>
+      'Open Community, go to Events, select an available one and press Join. There you can see its details and participants.';
+
+  @override
+  String get notificationsChannelName => 'EcoMind notifications';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Quests, materials, achievements and community activity.';
 }

@@ -1,329 +1,503 @@
+import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/community.dart';
-import '../infrastructure/community_repository.dart';
+import '../domain/event_participation.dart';
+import '../community_view_model_factory.dart';
+import 'community_events_view_model.dart';
+import 'community_content_view_model.dart';
+import 'create_event/create_event_page.dart';
+import 'create_event/create_event_view_model.dart';
+import 'community_event_card.dart';
+import '../domain/community_achievement.dart';
+import '../domain/community_post.dart';
+import 'community_feed_cards.dart';
+import 'community_goal_card.dart';
+import 'community_goal_view_model.dart';
 import 'community_widgets.dart';
+import 'post_reactions_dialog.dart';
 
 class LocalCommunityPage extends StatefulWidget {
   const LocalCommunityPage({
     super.key,
     required this.community,
-    required this.repository,
+    required this.viewModels,
     required this.onBack,
+    this.onLocal,
+    this.onMore,
+    this.onLeave,
+    this.isLeaving = false,
+    this.isActive = true,
+    this.onCreatingChanged,
   });
 
   final Community community;
-  final CommunityRepository repository;
+  final CommunityViewModelFactory viewModels;
   final VoidCallback onBack;
+  final VoidCallback? onLocal;
+  final VoidCallback? onMore;
+  final VoidCallback? onLeave;
+  final bool isLeaving;
+  final bool isActive;
+  final ValueChanged<bool>? onCreatingChanged;
 
   @override
   State<LocalCommunityPage> createState() => _LocalCommunityPageState();
 }
 
-class _LocalCommunityPageState extends State<LocalCommunityPage> {
+class _LocalCommunityPageState extends State<LocalCommunityPage>
+    with WidgetsBindingObserver {
   final _search = TextEditingController();
-  String _query = '';
-
-  late Future<List<CommunityEvent>> _events = widget.repository.getEvents(
+  bool _creating = false;
+  CreateEventViewModel? _createEvent;
+  late final CommunityEventsViewModel _eventsVm = widget.viewModels.events(
+    communityId: widget.community.id,
+  );
+  late final CommunityContentViewModel _contentVm = widget.viewModels.content(
     widget.community.id,
   );
-
-  late Future<CommunityGoal?> _goal = widget.repository.getGoal(
-    widget.community.id,
+  late final CommunityGoalViewModel _goal = widget.viewModels.goal(
+    widget.community,
   );
+
+  void _openCreation() {
+    _createEvent?.dispose();
+    _createEvent = widget.viewModels.createEvent(widget.community.id);
+    setState(() => _creating = true);
+    widget.onCreatingChanged?.call(true);
+  }
+
+  void _closeCreation() {
+    if (_createEvent?.submitting == true) return;
+    setState(() => _creating = false);
+    widget.onCreatingChanged?.call(false);
+  }
+
+  void _created() {
+    widget.onCreatingChanged?.call(false);
+    setState(() => _creating = false);
+    _search.clear();
+    _eventsVm.showMine();
+    _contentVm.onEventCreated();
+    _goal.refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).eventCreated)),
+    );
+  }
+
+  void _toggleMine() {
+    _search.clear();
+    _eventsVm.toggleMine();
+  }
 
   @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _goal.refresh();
   }
 
-  void _reloadEvents() {
-    setState(() {
-      _events = widget.repository.getEvents(widget.community.id);
-    });
-  }
-
-  void _reloadGoal() {
-    setState(() {
-      _goal = widget.repository.getGoal(widget.community.id);
-    });
-  }
-
-  Future<void> _refresh() async {
-    _reloadEvents();
-    _reloadGoal();
-
-    try {
-      await Future.wait<Object?>([_events, _goal]);
-    } catch (_) {
-      // Cada FutureBuilder muestra el error de su sección.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.isActive && !_creating) {
+      _refresh();
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final green = communityGreen(context);
+  void didUpdateWidget(covariant LocalCommunityPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isActive && widget.isActive && !_creating) _refresh();
+  }
 
+  Future<void> _openReactions(int postId) async {
+    final communityId = widget.community.id;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => PostReactionsDialog(
+        viewModel: widget.viewModels.reactions(postId),
+        showPicker: true,
+        onTotalChanged: (total) {
+          if (!mounted || widget.community.id != communityId) return;
+          _contentVm.updateReactions(postId, total);
+        },
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _createEvent?.dispose();
+    _goal.dispose();
+    _eventsVm.dispose();
+    _contentVm.dispose();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _selectSection(CommunitySection section) =>
+      _contentVm.selectSection(section);
+  Future<void> _reloadSection() => _contentVm.section == CommunitySection.events
+      ? _eventsVm.refresh()
+      : _contentVm.refresh();
+
+  Future<void> _refresh() async {
+    try {
+      await Future.wait<Object?>([_goal.refresh(), _reloadSection()]);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_eventsVm, _contentVm]),
+    builder: _buildPage,
+  );
+
+  Widget _buildPage(BuildContext context, Widget? child) {
+    final l10n = AppLocalizations.of(context);
+    if (_creating) {
+      return CreateEventPage(
+        key: ValueKey(_createEvent),
+        community: widget.community,
+        viewModel: _createEvent!,
+        onCancel: _closeCreation,
+        onCreated: _created,
+        onLocal: () {
+          _closeCreation();
+          widget.onLocal?.call();
+        },
+        onMore: () {
+          _closeCreation();
+          widget.onMore?.call();
+        },
+      );
+    }
     return RefreshIndicator(
+      color: communityPrimary,
       onRefresh: _refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.only(top: 12, bottom: 24),
         children: [
-          CommunitySelector(onLocal: widget.onBack),
-          const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
+          if (widget.isLeaving)
+            const LinearProgressIndicator(color: communityPrimary),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommunitySelector(
+                  onLocal: widget.onLocal ?? widget.onBack,
+                  onMore: widget.onMore,
+                  isMore: widget.community.isTopic,
+                ),
+                const SizedBox(height: 14),
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      widget.community.name,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: green,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
+                    if (widget.community.isTopic)
+                      SizedBox(
+                        width: 28,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          alignment: Alignment.centerLeft,
+                          tooltip: l10n.communityBackToList,
+                          onPressed: widget.isLeaving ? null : widget.onBack,
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: communityPrimary,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.community.name,
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 21,
+                              fontWeight: FontWeight.w700,
+                              height: 1.35,
+                              color: communityPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            widget.community.isTopic
+                                ? widget.community.topic ?? ''
+                                : widget.community.locality,
+                            style: const TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Text(
-                      widget.community.locality,
-                      style: theme.textTheme.bodySmall,
+                    SizedBox(
+                      width: 32,
+                      child: PopupMenuButton<String>(
+                        padding: EdgeInsets.zero,
+                        icon: const Icon(Icons.more_vert),
+                        tooltip: l10n.communityOptions,
+                        onSelected: (_) => widget.onLeave?.call(),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'leave',
+                            enabled:
+                                !widget.isLeaving && widget.onLeave != null,
+                            child: Text(l10n.communityLeaveTitle),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-              PopupMenuButton<String>(
-                tooltip: 'Opciones de comunidad',
-                onSelected: (_) => widget.onBack(),
-                itemBuilder: (_) => const [
-                  PopupMenuItem(
-                    value: 'directory',
-                    child: Text('Ver comunidades locales'),
-                  ),
-                ],
-              ),
-            ],
+                const SizedBox(height: 2),
+                CommunityGoalCard(viewModel: _goal),
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
-          _buildGoal(),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: () => communityComingSoon(context),
-                  child: const Text('Premios'),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(color: green, width: 2)),
-                  ),
-                  child: Text(
-                    'Eventos',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: green,
-                      fontWeight: FontWeight.w700,
+          _buildTabs(l10n),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: switch (_contentVm.section) {
+              CommunitySection.events => Column(
+                children: [
+                  _buildEventSearch(l10n),
+                  const SizedBox(height: 16),
+                  _buildList<EventParticipation>(
+                    future: _eventsVm.events,
+                    emptyText: _eventsVm.mine
+                        ? l10n.eventNoMine
+                        : l10n.communityNoEvents,
+                    matches: (event) => event.event.name.toLowerCase().contains(
+                      _eventsVm.query,
+                    ),
+                    card: (event) => CommunityEventCard(
+                      key: ValueKey(event.event.id),
+                      item: event,
+                      viewModels: widget.viewModels,
+                      onChanged: _reloadSection,
                     ),
                   ),
-                ),
-              ),
-              Expanded(
-                child: TextButton(
-                  onPressed: () => communityComingSoon(context),
-                  child: const Text('Noticias'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: CommunitySearch(
-                  controller: _search,
-                  hint: 'Buscar evento',
-                  onSearch: () {
-                    setState(() {
-                      _query = _search.text.trim().toLowerCase();
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(width: 8),
-              Column(
-                children: [
-                  FilledButton(
-                    onPressed: () => communityComingSoon(context),
-                    child: const Text('+ Crear'),
-                  ),
-                  TextButton(
-                    onPressed: () => communityComingSoon(context),
-                    child: const Text('Mis eventos'),
-                  ),
                 ],
               ),
-            ],
+              CommunitySection.awards => _buildList<CommunityAchievement>(
+                future: _contentVm.awards!,
+                emptyText: l10n.communityNoAwards,
+                card: (award) => CommunityAwardCard(achievement: award),
+              ),
+              CommunitySection.news => _buildList<CommunityPost>(
+                future: _contentVm.news!,
+                emptyText: l10n.communityNoNews,
+                card: (post) => CommunityNewsCard(
+                  post: post,
+                  reactionCount: _contentVm.reactionCounts[post.id],
+                  onChooseReaction: () => _openReactions(post.id),
+                  onShowReactions: () => _openReactions(post.id),
+                ),
+              ),
+            },
           ),
-          const SizedBox(height: 16),
-          _buildEvents(),
         ],
       ),
     );
   }
 
-  Widget _buildGoal() {
-    return FutureBuilder<CommunityGoal?>(
-      future: _goal,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const LinearProgressIndicator();
-        }
-
-        if (snapshot.hasError) {
-          return CommunityFailure(error: snapshot.error, onRetry: _reloadGoal);
-        }
-
-        final goal = snapshot.data;
-
-        return CommunityCard(
-          child: ExpansionTile(
-            shape: const Border(),
-            collapsedShape: const Border(),
-            title: Text(
-              goal?.title ?? 'No hay una meta comunitaria activa.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: communityGreen(context),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            children: [
-              if (goal == null)
-                const Text('Cuando exista una meta, aparecerá aquí.')
-              else ...[
-                LinearProgressIndicator(value: goal.fraction),
-                const SizedBox(height: 8),
-                Text('Progreso: ${goal.progress} / ${goal.target}'),
-              ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildEvents() {
-    return FutureBuilder<List<CommunityEvent>>(
-      future: _events,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Padding(
-            padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        if (snapshot.hasError) {
-          return CommunityFailure(
-            error: snapshot.error,
-            onRetry: _reloadEvents,
-          );
-        }
-
-        final events = snapshot.data!
-            .where((event) => event.name.toLowerCase().contains(_query))
-            .toList();
-
-        if (events.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'No hay eventos para mostrar.',
-              textAlign: TextAlign.center,
-            ),
-          );
-        }
-
-        return Column(
-          children: [
-            for (final event in events)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _EventCard(event: event),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _EventCard extends StatelessWidget {
-  const _EventCard({required this.event});
-
-  final CommunityEvent event;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-
-    return CommunityCard(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        event.name,
-                        style: text.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        event.description,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (event.location.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        Text(event.location, style: text.bodySmall),
-                      ],
-                      const SizedBox(height: 8),
-                      Text(
-                        'Cupos disponibles: ${event.availablePlaces}',
-                        style: text.bodySmall,
-                      ),
-                    ],
+  Widget _buildTabs(AppLocalizations l10n) => Row(
+    children: [
+      for (final item in [
+        (CommunitySection.awards, l10n.communityAwards),
+        (CommunitySection.events, l10n.communityEvents),
+        (CommunitySection.news, l10n.communityNews),
+      ])
+        Expanded(
+          child: Semantics(
+            selected: _contentVm.section == item.$1,
+            child: InkWell(
+              onTap: () => _selectSection(item.$1),
+              child: Container(
+                alignment: Alignment.center,
+                constraints: const BoxConstraints(minHeight: 42),
+                padding: const EdgeInsets.symmetric(vertical: 11),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: _contentVm.section == item.$1
+                          ? communityPrimary
+                          : const Color(0xFFB4B4B4),
+                      width: 2.5,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                CommunityImage(url: event.imageUrl, size: 76),
-              ],
+                child: Text(
+                  item.$2,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: _contentVm.section == item.$1
+                        ? communityDarkGreen
+                        : const Color(0xFFCECECE),
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: null,
-              child: const Text('Inscripción próximamente'),
+          ),
+        ),
+    ],
+  );
+
+  Widget _buildEventSearch(AppLocalizations l10n) => Row(
+    children: [
+      Expanded(
+        child: TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onChanged: _eventsVm.search,
+          onSubmitted: _eventsVm.search,
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 14,
+            fontWeight: FontWeight.w400,
+          ),
+          decoration: InputDecoration(
+            hintText: l10n.communitySearch,
+            filled: true,
+            fillColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+            prefixIcon: IconButton(
+              tooltip: l10n.questsFilters,
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.communityFiltersPending)),
+              ),
+              icon: Icon(
+                Icons.menu,
+                size: 22,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            suffixIcon: IconButton(
+              tooltip: l10n.communitySearch,
+              onPressed: () => _eventsVm.search(_search.text),
+              icon: Icon(
+                Icons.search,
+                size: 25,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(50),
+              borderSide: BorderSide.none,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
+            isDense: true,
+          ),
+        ),
+      ),
+      const SizedBox(width: 8),
+      SizedBox(
+        width: 86,
+        child: Column(
+          children: [
+            FutureBuilder<bool>(
+              future: _eventsVm.permission,
+              builder: (context, snapshot) {
+                if (snapshot.data != true) return const SizedBox.shrink();
+                return _eventAction(l10n.communityCreate, _openCreation);
+              },
+            ),
+            const SizedBox(height: 8),
+            _eventAction(
+              _eventsVm.mine ? l10n.communityEvents : l10n.communityMyEvents,
+              _toggleMine,
             ),
           ],
         ),
       ),
-    );
-  }
+    ],
+  );
+
+  Widget _eventAction(String label, VoidCallback onTap) => SizedBox(
+    width: double.infinity,
+    height: 20,
+    child: FilledButton(
+      onPressed: onTap,
+      style: FilledButton.styleFrom(
+        backgroundColor: communityPrimary,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: const StadiumBorder(),
+        textStyle: const TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 11,
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+    ),
+  );
+
+  Widget _buildList<T>({
+    required Future<List<T>> future,
+    required String emptyText,
+    required Widget Function(T) card,
+    bool Function(T)? matches,
+  }) => FutureBuilder<List<T>>(
+    future: future,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done &&
+          !snapshot.hasData) {
+        return const Padding(
+          padding: EdgeInsets.all(24),
+          child: Center(
+            child: CircularProgressIndicator(color: communityPrimary),
+          ),
+        );
+      }
+      if (snapshot.hasError) {
+        return CommunityFailure(error: snapshot.error, onRetry: _reloadSection);
+      }
+      final items = snapshot.data!
+          .where((item) => matches?.call(item) ?? true)
+          .toList();
+      if (items.isEmpty) {
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              emptyText,
+              style: const TextStyle(
+                fontFamily: 'Poppins',
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+        );
+      }
+      return Column(
+        children: [
+          for (final item in items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: card(item),
+            ),
+        ],
+      );
+    },
+  );
 }

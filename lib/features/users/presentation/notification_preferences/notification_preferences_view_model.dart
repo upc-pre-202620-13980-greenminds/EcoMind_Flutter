@@ -1,6 +1,7 @@
 import 'package:ecomind_parents/features/iam/domain/social_role.dart';
 import 'package:ecomind_parents/features/users/application/get_current_profile_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_notification_preferences_use_case.dart';
+import 'package:ecomind_parents/features/users/application/request_notification_permission_use_case.dart';
 import 'package:ecomind_parents/features/users/application/update_notification_preferences_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/notification_preferences.dart';
 import 'package:ecomind_parents/features/users/presentation/notification_preferences/notification_preferences_state.dart';
@@ -10,12 +11,23 @@ class NotificationPreferencesViewModel extends ChangeNotifier {
   final GetNotificationPreferencesUseCase getPreferences;
   final UpdateNotificationPreferencesUseCase updatePreferences;
   final GetCurrentProfileUseCase getCurrentProfile;
+  final RequestNotificationPermissionUseCase requestNotificationPermission;
 
   new({
     required this.getPreferences,
     required this.updatePreferences,
     required this.getCurrentProfile,
+    required this.requestNotificationPermission,
   });
+
+  // As in the student app, the alerts of the phone are asked for here too
+  Future<void> requestPermission() async {
+    try {
+      await requestNotificationPermission.execute();
+    } catch (e) {
+      // Without the permission the preferences still work
+    }
+  }
 
   NotificationPreferencesState _state = NotificationPreferencesState();
   NotificationPreferencesState get state => _state;

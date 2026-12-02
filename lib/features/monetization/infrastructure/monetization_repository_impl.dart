@@ -13,6 +13,31 @@ import 'package:ecomind_parents/features/monetization/infrastructure/remote/mone
 import 'package:http/http.dart' as http;
 
 class MonetizationRepositoryImpl implements MonetizationRepository {
+  @override
+  Future<int> purchaseGemPackage(
+    String packageId,
+    String paymentMethod,
+    String sourceToken,
+    String email,
+  ) => _guard((session) async {
+    final checkout = await api.startGemCheckout(
+      session.accessToken,
+      packageId,
+      paymentMethod,
+      _uuidV4(),
+    );
+    final purchaseId = checkout['id'] as String;
+    final purchase = await api.payGemCheckout(
+      session.accessToken,
+      purchaseId,
+      sourceToken,
+      email,
+    );
+    if (purchase['paymentStatus'] != 'APPROVED') {
+      throw const MonetizationException(MonetizationError.paymentRejected);
+    }
+    return (purchase['gemAmount'] as num).toInt();
+  });
   final MonetizationApi api;
   final SessionRepository sessionRepository;
   final Random _random;
@@ -54,14 +79,10 @@ class MonetizationRepositoryImpl implements MonetizationRepository {
   );
 
   @override
-  Future<void> setCosmeticEquipped(String ownedCosmeticId, bool equipped) =>
-      _guard(
-        (session) => api.setCosmeticEquipped(
-          session.accessToken,
-          ownedCosmeticId,
-          equipped,
-        ),
-      );
+  Future<void> setCosmeticEquipped(String cosmeticId, bool equipped) => _guard(
+    (session) =>
+        api.setCosmeticEquipped(session.accessToken, cosmeticId, equipped),
+  );
 
   Future<T> _guard<T>(Future<T> Function(Session) request) async {
     final session = await sessionRepository.getSession();

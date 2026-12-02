@@ -1,14 +1,25 @@
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_routes.dart';
+
+import 'dart:async';
+
 import 'package:ecomind_parents/core/service_locator.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
-import 'package:ecomind_parents/core/widgets/user_avatar.dart';
+import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
+import 'package:ecomind_parents/features/monetization/domain/equipped_cosmetics.dart';
+import 'package:ecomind_parents/features/monetization/presentation/equipped_avatar.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/iam/domain/social_role.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/terms/terms_page.dart';
+import 'package:ecomind_parents/features/users/domain/achievement.dart';
+import 'package:ecomind_parents/features/users/domain/invitation_code.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile.dart';
+import 'package:ecomind_parents/features/users/domain/users_exception.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_page.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_page.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_page.dart';
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_page.dart';
@@ -19,6 +30,7 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_stat
 import 'package:ecomind_parents/features/users/presentation/profile/profile_stat.dart';
 import 'package:ecomind_parents/features/users/presentation/family/create_family/create_family_page.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_tab_content.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friends_tab_content.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_card.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_page.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_view_model.dart';
@@ -26,8 +38,9 @@ import 'package:ecomind_parents/features/users/presentation/family/family_view_m
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   final ProfileViewModel viewModel;
   final FamilyViewModel familyViewModel;
   final WeeklyReportViewModel weeklyReportViewModel;
@@ -36,6 +49,135 @@ class ProfilePage extends StatelessWidget {
     required this.viewModel,
     required this.familyViewModel,
     required this.weeklyReportViewModel,
+  });
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  AchievementCatalogViewModel? _catalog;
+  AchievementDetailViewModel? _detail;
+  bool _signingOut = false;
+
+  void _openCatalog() {
+    if (_catalog != null) return;
+    final catalog = getIt<AchievementCatalogViewModel>();
+    setState(() => _catalog = catalog);
+    catalog.addListener(_onAchievementChanged);
+    unawaited(catalog.load());
+  }
+
+  void _openDetail(Achievement selected) {
+    if (_detail != null) return;
+    final detail = getIt<AchievementDetailViewModel>(param1: selected);
+    setState(() => _detail = detail);
+    detail.addListener(_onAchievementChanged);
+    unawaited(detail.load());
+  }
+
+  void _onAchievementChanged() {
+    if (_detail?.state.error == UsersError.sessionExpired ||
+        _catalog?.state.error == UsersError.sessionExpired) {
+      unawaited(_signOut());
+    }
+  }
+
+  void _backFromAchievements() {
+    if (_detail case final detail?) {
+      setState(() => _detail = null);
+      detail.dispose();
+    } else if (_catalog case final catalog?) {
+      setState(() => _catalog = null);
+      catalog.dispose();
+    }
+  }
+
+  Future<void> _signOut() async {
+    if (_signingOut) return;
+    setState(() => _signingOut = true);
+    await widget.viewModel.signOut();
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
+      ),
+      (route) => false,
+    );
+  }
+
+  @override
+  void dispose() {
+    _detail?.dispose();
+    _catalog?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_signingOut) {
+      return Center(
+        child: CircularProgressIndicator(
+          semanticsLabel: AppLocalizations.of(context).loading,
+        ),
+      );
+    }
+    final catalog = _catalog;
+    final detail = _detail;
+    final isShowingAchievements =
+        catalog != null && TickerMode.valuesOf(context).enabled;
+
+    // Keep the catalog mounted behind its detail and let the main shell own the bars.
+    return PopScope(
+      canPop: !isShowingAchievements,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && isShowingAchievements) _backFromAchievements();
+      },
+      child: IndexedStack(
+        sizing: StackFit.expand,
+        index: detail != null
+            ? 2
+            : catalog != null
+            ? 1
+            : 0,
+        children: [
+          _ProfileContent(
+            viewModel: widget.viewModel,
+            familyViewModel: widget.familyViewModel,
+            weeklyReportViewModel: widget.weeklyReportViewModel,
+            onOpenCatalog: _openCatalog,
+            onSignOut: _signOut,
+          ),
+          if (catalog != null)
+            AchievementCatalogPage(
+              viewModel: catalog,
+              onOpenDetail: _openDetail,
+            ),
+          if (detail != null)
+            AchievementDetailPage(
+              viewModel: detail,
+              onShare: (item) => openAchievementShare(context, item, _signOut),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileContent extends StatelessWidget {
+  final ProfileViewModel viewModel;
+  final FamilyViewModel familyViewModel;
+  final WeeklyReportViewModel weeklyReportViewModel;
+  final VoidCallback onOpenCatalog;
+  final VoidCallback onSignOut;
+
+  const new({
+    required this.viewModel,
+    required this.familyViewModel,
+    required this.weeklyReportViewModel,
+    required this.onOpenCatalog,
+    required this.onSignOut,
   });
 
   void openWeeklyReport(BuildContext context) {
@@ -48,10 +190,36 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  void openComingSoon(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ComingSoonPage()),
+  // Opens the share sheet of the system with the data shown in the header.
+  // The gems are left out, as in the profile a friend sees.
+  Future<void> shareProfile(
+    BuildContext buttonContext,
+    UserProfile profile,
+  ) async {
+    final l10n = AppLocalizations.of(buttonContext);
+    final role = profile.socialRole == SocialRole.parent
+        ? l10n.roleParent
+        : l10n.roleStudent;
+    final code = profile.invitationCode;
+    final lines = [
+      l10n.profileShareText(
+        profile.name,
+        role,
+        profile.streak,
+        profile.ecopoints,
+      ),
+      // Without a code the profile is still shared, only without the invitation
+      if (code != null) l10n.profileShareCode(InvitationCode.display(code)),
+    ];
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    await SharePlus.instance.share(
+      ShareParams(
+        text: lines.join('\n'),
+        subject: l10n.profileShareSubject,
+        sharePositionOrigin: box == null
+            ? null
+            : box.localToGlobal(Offset.zero) & box.size,
+      ),
     );
   }
 
@@ -89,21 +257,6 @@ class ProfilePage extends StatelessWidget {
     }
   }
 
-  Future<void> signOut(BuildContext context) async {
-    await viewModel.signOut();
-    if (!context.mounted) {
-      return;
-    }
-    // Nothing of the session stays behind Sign in
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
-      ),
-      (route) => false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -129,9 +282,15 @@ class ProfilePage extends StatelessWidget {
             children: [
               _ProfileHeader(
                 profile: profile,
+                equippedCosmetics: state.equippedCosmetics,
                 onEdit: () => openEditProfile(context, profile),
-                onShare: () => openComingSoon(context),
-                onFavorites: () => openComingSoon(context),
+                onShare: (buttonContext) =>
+                    shareProfile(buttonContext, profile),
+                onFavorites: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LearningPage(favoritesOnly: true),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               _ProfileTabs(
@@ -163,6 +322,7 @@ class ProfilePage extends StatelessWidget {
                       achievements: state.achievements,
                       isLoading: state.isLoadingAchievements,
                       failed: state.achievementsFailed,
+                      onViewAll: onOpenCatalog,
                     ),
                     const SizedBox(height: 16),
                     TextLink(
@@ -174,11 +334,10 @@ class ProfilePage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    _SignOutButton(onPressed: () => signOut(context)),
+                    _SignOutButton(onPressed: onSignOut),
                   ],
                 ),
-                // Friends belongs to another member
-                ProfileTab.friends => const ComingSoonView(),
+                ProfileTab.friends => const FriendsTabContent(),
                 ProfileTab.family => FamilyTabContent(
                   viewModel: familyViewModel,
                   canManage: profile.socialRole == SocialRole.parent,
@@ -197,13 +356,16 @@ class ProfilePage extends StatelessWidget {
 class _ProfileHeader extends StatelessWidget {
   const new({
     required this.profile,
+    required this.equippedCosmetics,
     required this.onEdit,
     required this.onShare,
     required this.onFavorites,
   });
   final UserProfile profile;
+  final EquippedCosmetics equippedCosmetics;
   final VoidCallback onEdit;
-  final VoidCallback onShare;
+  // Gets the context of the button, so the share sheet opens next to it on tablets
+  final ValueChanged<BuildContext> onShare;
   final VoidCallback onFavorites;
 
   @override
@@ -245,10 +407,10 @@ class _ProfileHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        UserAvatar(
+        EquippedAvatar(
           name: profile.name,
-          imageReference: profile.avatarImageReference,
-          size: 76,
+          avatarImageReference: profile.avatarImageReference,
+          equipped: equippedCosmetics,
         ),
         const SizedBox(height: 8),
         Text(
@@ -303,7 +465,12 @@ class _ProfileHeader extends StatelessWidget {
             spacing: 8,
             children: [
               Expanded(
-                child: PillButton(text: l10n.profileShare, onPressed: onShare),
+                child: Builder(
+                  builder: (buttonContext) => PillButton(
+                    text: l10n.profileShare,
+                    onPressed: () => onShare(buttonContext),
+                  ),
+                ),
               ),
               Expanded(
                 child: PillButton(

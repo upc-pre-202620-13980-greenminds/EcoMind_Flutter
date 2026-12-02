@@ -4,6 +4,59 @@
   "logoDescription": "EcoMind logo",
   "navStore": "Store",
   "navRanking": "Ranking",
+  "rankingLocal": "Local",
+  "rankingGlobal": "Global",
+  "rankingFriends": "Friends",
+  "rankingFamilies": "Families",
+  "rankingDaily": "Daily",
+  "rankingWeekly": "Weekly",
+  "rankingMonthly": "Monthly",
+  "rankingAllTime": "All-time",
+  "rankingLoading": "Loading rankings…",
+  "rankingLocked": "Complete an activity to access the ranking",
+  "rankingLockedDescription": "You need to have completed an activity in the last seven days.",
+  "rankingSessionRequired": "Sign in again to view the ranking",
+  "rankingLoadFailed": "Couldn’t load the ranking",
+  "rankingLoadFailedDescription": "Check your connection and try again.",
+  "rankingRetry": "Try again",
+  "rankingEmpty": "No information available",
+  "rankingLocalityRequired": "Choose your locality to see the local ranking",
+  "rankingLocalityDescription": "Join a local community to compare EcoPoints with nearby members.",
+  "rankingChooseLocality": "Open Communities",
+  "rankingYourFamily": "Your family",
+  "rankingYourPosition": "Your position",
+  "rankingPosition": "#{position} · {points} EcoPoints",
+  "rankingNoPosition": "No position in this period",
+  "rankingToday": "Today",
+  "rankingThisWeek": "This week",
+  "rankingThisMonth": "This month",
+  "rankingTopForPeriod": "Top 20 · {period}",
+  "rankingEcopoints": "EcoPoints",
+  "rankingCurrentName": "{name} (You)",
+  "@rankingPosition": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "@rankingTopForPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "@rankingCurrentName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "navMainMenu": "Quests",
   "navProgress": "Progress",
   "progressActive": "In Progress",
@@ -104,6 +157,76 @@
   "commitmentSaveFailedHint": "Your text is still here. Try again.",
   "medalsTitle": "Medals and achievements",
   "medalsEmpty": "You have no medals yet.",
+  "achievementViewAll": "View all",
+  "achievementViewAllLabel": "View all medals and achievements",
+  "achievementDetailTitle": "Achievement details",
+  "achievementEarned": "Earned",
+  "achievementPending": "Pending",
+  "achievementArchived": "Archived",
+  "achievementEarnedCount": "Earned · {count}",
+  "@achievementEarnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementPendingCount": "Pending · {count}",
+  "@achievementPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementPendingEmpty": "You have no pending achievements.",
+  "achievementLoadFailed": "Could not load achievements. Try again.",
+  "achievementNotFound": "This achievement is no longer available.",
+  "achievementSessionExpired": "Your session has expired. Sign in again.",
+  "achievementUntitled": "Achievement",
+  "achievementRequirement": "Requirement",
+  "achievementAwardDate": "Date earned",
+  "achievementQuestTarget": "{count, plural, =1{Complete 1 quest} other{Complete {count} quests}}",
+  "@achievementQuestTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementStreakTarget": "{count, plural, =1{Reach a streak of 1 day} other{Reach a streak of {count} days}}",
+  "@achievementStreakTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementEcoPointsTarget": "{count, plural, =1{Earn 1 EcoPoint} other{Earn {count} EcoPoints}}",
+  "@achievementEcoPointsTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementMetricTarget": "{metric} · Target: {count}",
+  "@achievementMetricTarget": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "familyEmptyStudentMessage": "A parent can create a family and add you as a member.",
   "preferencesQuests": "New and daily quests",
   "preferencesQuestsDescription": "New quests available and daily quests",
@@ -114,14 +237,6 @@
   "errorUnknown": "Something went wrong. Try again.",
   "topBarGems": "{count} gems",
   "@topBarGems": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "topBarEcopoints": "{count} ecopoints",
-  "@topBarEcopoints": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -462,5 +577,648 @@
   "questsFilterAgeRange": "Ages {range}",
   "questsFilterUpTo15": "Up to 15 min",
   "questsFilterOver60": "More than 60 min",
-  "@questsFilterAgeRange": {"placeholders":{"range":{"type":"String"}}}
+  "@questsFilterAgeRange": {"placeholders":{"range":{"type":"String"}}},
+  "communityFormTitle": "New Community",
+  "communityFormName": "Community name",
+  "communityFormDescription": "Description",
+  "communityFormTopic": "Topic",
+  "communityFormLimit": "Limit",
+  "communityFormIcon": "Icon",
+  "communityFormIconHint": "Optional. JPG or PNG, up to 5 MiB.",
+  "communityFormChooseIcon": "Choose icon",
+  "communityFormRemoveIcon": "Remove icon",
+  "communityFormImageError": "The image could not be displayed.",
+  "communityFormParentOnly": "Only users with the parent role can create communities.",
+  "communityFormSaving": "Creating…",
+  "communityFormCancel": "Cancel",
+  "communityDirectoryLocality": "Locality: {locality}",
+  "@communityDirectoryLocality": {"placeholders":{"locality":{"type":"String"}}},
+  "communityChangeLocality": "Change",
+  "communityDetectLocation": "Detect location",
+  "communityLocationPrecisionRequired": "No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.",
+  "communityDetectingLocation": "Detecting locality...",
+  "communityLocationPermissionDenied": "Location permission was denied. Try again or enter your locality manually.",
+  "communityLocationPermissionPermanent": "Enable location permission in app settings, then try again. You can also enter your locality manually.",
+  "communityLocationDisabled": "Turn on location services, then try again, or enter your locality manually.",
+  "communityLocationUnavailable": "Could not obtain your location. Try again or enter your locality manually.",
+  "communityGeocodingUnavailable": "Could not identify your locality. Try again or enter it manually.",
+  "communityLocationSettings": "Open settings",
+  "communityLocationSettingsError": "Could not open settings. Open your device settings manually.",
+  "communityJoin": "Join",
+  "communityNoDescription": "No description available.",
+  "communityJoinLocality": "Locality",
+  "communityJoinCreator": "Created by",
+  "communityCreatorUnavailable": "Not available",
+  "communityCreatorRetry": "Retry creator lookup",
+  "communityEnter": "Enter",
+  "communityDirectoryCommunities": "Communities",
+  "communityDirectoryDiscover": "Discover",
+  "communityDirectoryLocalEmpty": "No communities found. Try another search or change the locality.",
+  "communityDirectoryTopicEmpty": "No communities found in this view.",
+  "communityLocal": "Local Community",
+  "communityMore": "More Communities",
+  "communityAwards": "Awards",
+  "communityEvents": "Events",
+  "communityNews": "News",
+  "communitySearch": "Search",
+  "communityCreate": "+ Create",
+  "communityMyEvents": "My Events",
+  "communityNoEvents": "No events to show.",
+  "goalFlowTitle": "Community Goal: Complete {target} {topic} Quests",
+  "@goalFlowTitle": {"placeholders": {"target": {"type": "int"}, "topic": {"type": "String"}}},
+  "goalFlowLoading": "Loading community goal...",
+  "goalFlowProgress": "Progress",
+  "goalFlowCount": "{progress} out of {target}",
+  "@goalFlowCount": {"placeholders": {"progress": {"type": "int"}, "target": {"type": "int"}}},
+  "goalFlowParticipants": "{count} participants",
+  "@goalFlowParticipants": {"placeholders": {"count": {"type": "int"}}},
+  "goalFlowExpand": "Show goal details",
+  "goalFlowCollapse": "Hide goal details",
+  "goalFlowCreate": "Create",
+  "goalFlowJoin": "Join",
+  "goalFlowJoined": "You joined this goal",
+  "goalFlowOtherActive": "You already participate in another active goal.",
+  "goalFlowRefresh": "Refresh",
+  "goalFlowCreateTitle": "Create community goal",
+  "goalFlowChooseTopic": "Choose a topic",
+  "goalFlowTargetPreview": "{members} members × 10 = {target} Quests. The final target is calculated when the goal is created.",
+  "@goalFlowTargetPreview": {"placeholders": {"members": {"type": "int"}, "target": {"type": "int"}}},
+  "goalFlowAutoJoin": "You will join automatically. The target stays fixed after creation.",
+  "goalFlowError": "Could not update the goal. Refresh to check its current state.",
+  "goalFlowWater": "Water",
+  "goalFlowEnergy": "Energy",
+  "goalFlowRecycle": "Recycling",
+  "goalFlowCancel": "Cancel",
+  "communityNoGoal": "No active community goal.",
+  "communityNoAwards": "No community awards to show.",
+  "communityNoNews": "No news to show.",
+  "communityGoalHint": "When a community goal is available, it will appear here.",
+  "communityGoalProgress": "Progress: {progress} / {target}",
+  "@communityGoalProgress": {"placeholders":{"progress":{"type":"int"},"target":{"type":"int"}}},
+  "communityOptions": "Community options",
+  "communityViewLocal": "View local communities",
+  "communityLeaveTitle": "Leave community",
+  "communityLeaveConfirm": "Leave",
+  "communityLeaveConfirmation": "Leave {name}? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.",
+  "@communityLeaveConfirmation": {"placeholders":{"name":{"type":"String"}}},
+  "communityBackToList": "Back to communities",
+  "communityViewTopics": "View topic communities",
+  "communityFiltersPending": "Event filters are not available yet.",
+  "communitySystemAuthor": "EcoMind",
+  "communityChooseReaction": "Choose your reaction",
+  "communityReactionsTitle": "Reactions",
+  "communityYourReaction": "Yours",
+  "communityRemoveReaction": "Remove my reaction",
+  "communityReactionsRetry": "Retry",
+  "communityReactionsClose": "Close",
+  "communityReactionsError": "Could not synchronize reactions. Reload to check their current state.",
+  "communityReactionLike": "Like",
+  "communityReactionLove": "Love",
+  "communityReactionFunny": "Funny",
+  "communityReactionSurprise": "Surprise",
+  "communityReactionSad": "Sad",
+  "communityReactionAngry": "Angry",
+  "communityMemberAuthor": "Community member",
+  "communityReactions": "{count} reactions",
+  "@communityReactions": {"placeholders":{"count":{"type":"int"}}},
+  "topBarStreak": "Streak: {count} days",
+  "@topBarStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partyInvitations": "Quest invitations",
+  "partyEmptyInvitations": "You have no pending invitations.",
+  "partyParticipants": "Participants",
+  "partyInviteFriends": "Invite friends",
+  "partyAccept": "Accept",
+  "partyDecline": "Decline",
+  "partyInvite": "Invite",
+  "partyInvited": "Invited",
+  "partyJoined": "Joined",
+  "partyUnavailable": "Unavailable",
+  "partyNoFriends": "You have no friends available to invite.",
+  "partySearch": "Search friends",
+  "partyNoMatches": "No friends found.",
+  "partyStart": "Start quest",
+  "partyLeave": "Leave session",
+  "partyRemove": "Remove",
+  "partyCancelSession": "Cancel session",
+  "partyOwner": "Organizer",
+  "partyPending": "Pending",
+  "partyAccepted": "Accepted",
+  "partyUser": "User {id}",
+  "partyError": "Could not update the session. Try again.",
+  "partyWaiting": "The organizer must start the session.",
+  "partyAcceptBlocked": "You already have an active session or quest. You cannot accept another invitation for this quest.",
+  "partyConfirmTitle": "Do you want to continue?",
+  "partyConfirm": "Continue",
+  "partyDismiss": "Go back",
+  "partyLeaveWarning": "You will leave the collaborative session.",
+  "partyRemoveWarning": "This participant will be removed from the session.",
+  "partyCancelWarning": "The session will be canceled for all participants.",
+  "partyStartWarning": "Starting will close pending invitations.",
+  "partyReceivedWarning": "Your pending invitations for this quest will become unavailable.",
+  "@partyUser": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "questsSessionExpired":"Your session has expired. Sign in again.",
+  "familyPlansTitle": "Family plans",
+  "familyPlanTitle": "Family plan #{id}",
+  "familyPlanCreate": "Create plan",
+  "familyPlanLoad": "Load",
+  "familyPlanSave": "Save",
+  "familyPlanActivate": "Activate plan",
+  "familyPlanComplete": "Complete plan",
+  "familyPlanEdit": "Edit plan",
+  "familyPlanDelete": "Delete plan",
+  "familyPlanCancel": "Cancel plan",
+  "familyPlanAddTab": "Add quests",
+  "familyPlanManageTab": "Manage plan",
+  "familyPlanAdd": "Add",
+  "familyPlanAdded": "Added",
+  "familyPlanRemove": "Remove",
+  "familyPlanMoveUp": "Move quest up",
+  "familyPlanMoveDown": "Move quest down",
+  "familyPlanSelection": "Selected quests: {count}",
+  "familyPlanEmptySelection": "Add at least one quest to activate the plan.",
+  "familyPlanEmpty": "There are no family plans yet.",
+  "familyPlanNoFamily": "Join or create a family from the Family tab to access its plans.",
+  "familyPlanParentOnly": "Only a family parent can create plans.",
+  "familyPlanOwnerOnly": "Only the plan owner can make changes.",
+  "familyPlanUnavailable": "This quest is no longer available.",
+  "familyPlanInactive": "This plan is no longer active. You can view its progress.",
+  "familyPlanSaved": "Plan saved.",
+  "familyPlanDraft": "Draft",
+  "familyPlanActive": "Active",
+  "familyPlanCompleted": "Completed",
+  "familyPlanCancelled": "Canceled",
+  "familyPlanDeleteWarning": "This draft and its quest selection will be deleted.",
+  "familyPlanCancelWarning": "The active plan will be canceled for the whole family. Recorded progress will be preserved.",
+  "familyPlanCompletedTitle": "Plan completed!",
+  "familyPlanCompletedMessage": "Your family has completed all the quests in this plan.",
+  "familyPlanReturn": "Return to plan",
+  "familyPlanViewActivities": "View activities",
+  "familyPlanProgress": "{completed} of {total} quests completed",
+  "familyPlanSearch": "Search family quests",
+  "familyPlanNoResults": "No family quests found.",
+  "familyPlanError": "Could not load or update the plan. Swipe to try again.",
+  "familyPlanList": "My family plans",
+  "@familyPlanTitle": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@familyPlanProgress": {
+    "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
+    }
+  },
+  "familyPlanViewQuest": "View Quest",
+  "familyPlanQuestCount": "{count} planned quests",
+  "familyPlanStart": "Start",
+  "familyPlanLoadTitle": "Saved family plans",
+  "@familyPlanQuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyPlanNo": "No",
+  "familyPlanYes": "Yes",
+  "familyPlanView": "View family plan",
+  "familyPlanContinue": "Continue plan",
+  "familyPlanStarted":"Family quest started!",
+  "minigameTitle": "Collect waste",
+  "minigamePlay": "Start Minigame",
+  "minigameReplay": "Play again",
+  "minigameInstructions": "Tap the waste as it appears. Target score: {minScore}.",
+  "@minigameInstructions": {
+    "placeholders": {
+      "minScore": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameUnavailable": "This minigame is currently unavailable.",
+  "minigameTime": "{seconds} s remaining",
+  "@minigameTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameScore": "Game score: {score}",
+  "@minigameScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameBottle": "Collect bottle",
+  "minigameCan": "Collect can",
+  "minigamePaper": "Collect newspaper",
+  "minigameResult": "Round result",
+  "minigameZeroReward": "Try other minigames to keep earning ecopoints.",
+  "minigameUnsuccessful": "You missed the target score. No reward was awarded for this round.",
+  "minigameRewardPending": "Your score was recorded. The ecopoints are awaiting confirmation.",
+  "minigameCheckReward": "Check reward again",
+  "minigameStartError": "Couldn’t start the round.",
+  "minigameActiveAttempt": "You already have an active round. Open that challenge to play or cancel it.",
+  "minigameFinishError": "Couldn’t confirm the round result.",
+  "minigameCancelError": "Couldn’t cancel the round.",
+  "minigameSessionExpired": "Your session expired. Sign in again.",
+  "minigameConfirmedReward": "+{count} ecoPoints",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}},
+  "questsOfflineRejected": "The server could not accept these changes. Your saved answers remain on this device.",
+  "questsOfflinePending": "Completion pending sync. Rewards will be available after server confirmation.",
+  "questsOfflineEdited": "Changes saved on this device. They will sync when a connection is available.",
+  "gamificationProgressLink": "Gamification progress",
+  "gamificationRewardLink": "Reward history",
+  "gamificationGroupsLink": "Group achievements",
+  "shareAchievement": "Share achievement",
+  "confirmAchievementShare": "Share this achievement?",
+  "confirmAchievementShareBody": "Members of the selected community will be able to see it.",
+  "achievementSharePublished": "Achievement published",
+  "achievementSharePending": "Publication pending",
+  "achievementSharePendingBody": "We received your request. Refresh for the latest status.",
+  "refreshAchievementShare": "Check publication status",
+  "achievementShareNoCommunities": "Join a community to share your achievement.",
+  "achievementShareSelectCommunity": "Choose a community",
+  "previousAchievementDestination": "Retrying uses the community selected for the original request.",
+  "gamificationNextWeeklyBonus": "Next weekly streak bonus",
+  "gamificationWeeklyBonusProgress": "Reach a {goal}-day streak. {remaining, plural, =1{1 more active day} other{{remaining} more active days}}.",
+  "gamificationWeeklyBonusAmount": "+{points} EcoPoints",
+  "@gamificationWeeklyBonusProgress": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "@gamificationWeeklyBonusAmount": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "gamificationWeeklyBonusPending": "Awaiting streak update",
+  "friendsCount": "{count, plural, =1{1 friend} other{{count} friends}}",
+  "@friendsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsEmptyTitle": "No friends yet",
+  "friendsEmptyMessage": "Find a friend or send an invitation.",
+  "findFriendsTitle": "Find friends",
+  "findFriendsSearchLabel": "Search by name",
+  "findFriendsSearchHint": "Enter a name",
+  "findFriendsFriends": "Friends",
+  "findFriendsSent": "Sent",
+  "findFriendsReply": "Reply",
+  "findFriendsAdd": "Add",
+  "findFriendsReplyDescription": "Reply to the request of {name}",
+  "@findFriendsReplyDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsAddDescription": "Send a friend request to {name}",
+  "@findFriendsAddDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsEmptyTitle": "No users found",
+  "findFriendsEmptyMessage": "Try another name.",
+  "friendRequestsTitle": "Friend requests",
+  "friendRequestsRowDescription": "Friend requests, {count} pending",
+  "@friendRequestsRowDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceived": "Received · {count}",
+  "@friendRequestsReceived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsSent": "Sent · {count}",
+  "@friendRequestsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceivedEmpty": "No new requests.",
+  "friendRequestsSentEmpty": "No pending invitations.",
+  "friendRequestsAccept": "Accept",
+  "friendRequestsDecline": "Decline",
+  "friendRequestsAcceptDescription": "Accept the request of {name}",
+  "@friendRequestsAcceptDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsDeclineDescription": "Decline the request of {name}",
+  "@friendRequestsDeclineDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsStatusPending": "Pending",
+  "friendRequestsStatusDeclined": "Declined",
+  "friendRequestsDeclinedNotice": "This request was declined.",
+  "friendRequestsRetryNotice": "A new invitation is available after 7 days.",
+  "friendErrorAlreadyExists": "There is already a friend request between you and this user.",
+  "friendErrorAlreadyAnswered": "This request was already answered.",
+  "friendErrorFailed": "Couldn’t complete the request. Try again.",
+  "friendErrorUnansweredRecently": "Your last request was not answered. You can send a new one 7 days after it expired.",
+  "friendErrorExpired": "This request expired because it was not answered within 48 hours.",
+  "friendErrorCodeInvalid": "The code has 8 letters or numbers, without 0, O, 1 and I.",
+  "friendErrorCodeNotFound": "Nobody has this invitation code.",
+  "friendErrorOwnCode": "This is your own invitation code.",
+  "friendErrorForbidden": "Only the two friends can remove this friendship.",
+  "friendErrorWaitingPeriod": "This request cannot be removed until its 7-day waiting period ends.",
+  "friendProfileTitle": "Profile",
+  "friendProfileYouAreFriends": "You are friends",
+  "friendProfileRemove": "Remove friend",
+  "friendProfileRemoveTitle": "Remove {name}?",
+  "@friendProfileRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveDescription": "Remove {name} from your friends",
+  "@friendProfileRemoveDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveMessage": "You will no longer appear in each other’s friends list.",
+  "friendProfileRemoveFailed": "Couldn’t remove your friend. Try again.",
+  "friendProfileRemoved": "{name} is no longer your friend.",
+  "@friendProfileRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFriendsTitle": "Invite friends",
+  "inviteFriendsSubtitle": "Choose how to invite a friend.",
+  "inviteFriendsContacts": "Choose contacts",
+  "inviteFriendsContactsHint": "Select a friend to invite",
+  "inviteFriendsCode": "Generate invitation code",
+  "inviteFriendsCodeHint": "Share a code with your friend",
+  "inviteCodeRedeemTitle": "Have a code? Enter it here",
+  "inviteCodeRedeemLabel": "Invitation code",
+  "inviteCodeRedeemHint": "Write the code of your friend",
+  "inviteCodeRedeemSend": "Send friend request",
+  "chooseContactsTitle": "Choose contacts",
+  "chooseContactsSearchLabel": "Search",
+  "chooseContactsSearchHint": "Write search",
+  "chooseContactsSelected": "Selected · {count}",
+  "@chooseContactsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseContactsSelectedContact": "Selected contact",
+  "chooseContactsContact": "Contact",
+  "chooseContactsSelect": "Select",
+  "chooseContactsSelectedAction": "Selected",
+  "chooseContactsSelectDescription": "Select {name}",
+  "@chooseContactsSelectDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseContactsUnselectDescription": "Remove {name} from the selection",
+  "@chooseContactsUnselectDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseContactsSend": "Send invitation",
+  "invitationCodeTitle": "Invitation code",
+  "invitationCodeSubtitle": "Share this invitation with your friend.",
+  "invitationCodeLabel": "Invitation code",
+  "invitationCodeCopy": "Copy invitation",
+  "invitationCodeCopied": "Invitation copied",
+  "invitationCodeShare": "Send to…",
+  "invitationCodeShareText": "Join me on EcoMind! My invitation code is {code}.",
+  "@invitationCodeShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationCodeDescription": "Your invitation code is {code}",
+  "@invitationCodeDescription": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationStatusSentTitle": "Invitation sent",
+  "invitationStatusTitle": "Invitation status",
+  "invitationStatusAwaiting": "Awaiting response",
+  "invitationStatusSentBox": "Invitation sent",
+  "invitationStatusWaiting": "Waiting for your friend to respond.",
+  "invitationStatusExpires": "An unanswered invitation expires in 48 hours.",
+  "invitationStatusNoResponseSubtitle": "No response after 48 hours",
+  "invitationStatusNoResponseTitle": "No response",
+  "invitationStatusNoResponseMessage": "You can send a new invitation\nafter the 7-day waiting period.",
+  "invitationStatusJoinedSubtitle": "Joined EcoMind",
+  "invitationStatusFriend": "Friend",
+  "invitationStatusJoined": "Your friend joined!",
+  "profileShareSubject": "My EcoMind profile",
+  "profileShareText": "{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}",
+  "@profileShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "ecopoints": {
+        "type": "int"
+      }
+    }
+  },
+  "profileShareCode": "Add me as a friend with my invitation code {code}.",
+  "@profileShareCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "eventName": "Event name",
+  "eventLimit": "Limit",
+  "eventDescription": "Description",
+  "eventDate": "Date",
+  "eventTime": "Time",
+  "eventAddress": "Address",
+  "eventIcon": "Icon",
+  "eventLatitude": "Latitude",
+  "eventLongitude": "Longitude",
+  "eventCreate": "Create event",
+  "eventCancel": "Cancel",
+  "eventSaving": "Creating…",
+  "eventParentRequired": "Only parents can create events.",
+  "eventInvalidName": "Enter a name of 1 to 255 characters.",
+  "eventInvalidCapacity": "Enter a valid limit of at least 1, including you.",
+  "eventInvalidSchedule": "Select a valid date and time.",
+  "eventInvalidCoordinates": "Select a point on the map or enter valid coordinates.",
+  "eventMapError": "The map could not load. Check your connection. You can enter coordinates manually.",
+  "eventImageSelected": "Selected",
+  "eventRemoveImage": "Remove image",
+  "eventCreated": "Event created. You are already registered.",
+  "eventActive": "Active",
+  "eventEnded": "Ended",
+  "eventChat": "Chat",
+  "eventLeave": "Leave",
+  "eventDelete": "Delete",
+  "eventJoin": "Join",
+  "eventFull": "Full",
+  "eventJoinIndividual": "Join individually",
+  "eventJoinFamily": "Join as family",
+  "eventCreator": "Creator",
+  "eventJoinedIndividual": "You joined the community\nevent",
+  "eventJoinedFamily": "Your family joined the community\nevent",
+  "eventContinue": "Continue",
+  "eventCancelGroup": "Cancel family registration",
+  "eventDeleteConfirm": "Deleting your event removes all registrations and its chat. Continue?",
+  "eventLeaveConfirm": "Leave this event? Your place will be released.",
+  "eventCancelGroupConfirm": "Cancel the registration of all remaining family members?",
+  "eventNoMine": "You have no event registrations.",
+  "eventParticipants": "Participants: {count} of {total}",
+  "eventChatUnavailable": "This chat is no longer available.",
+  "eventMessage": "Message",
+  "eventSend": "Send",
+  "@eventParticipants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "communityLocalityLoadFailed": "Your saved locality could not be restored. You can select it again.",
+  "communityLocalitySaveFailed": "Your locality could not be saved. Try again.",
+  "eventParticipantLimit": "Limit: {count}/{total} participants",
+  "@eventParticipantLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPreferences": "Preferences",
+  "settingsNotificationPreferences": "Notification preferences",
+  "settingsLanguage": "Language",
+  "settingsTheme": "Theme",
+  "settingsHelp": "Help",
+  "settingsLanguageDescription": "Choose the language of the app.",
+  "settingsThemeDescription": "Choose how EcoMind looks.",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español (Latinoamérica)",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsThemeSystem": "System default",
+  "settingsSaveFailed": "Couldn’t save your preference. Try again.",
+  "settingsSigningOut": "Signing out…",
+  "settingsSignOutFailed": "Your session could not be removed from this device. Please try again.",
+  "settingsHelpSupport": "Help & support",
+  "helpSupportTitle": "Help & support",
+  "helpContactTitle": "Contact support",
+  "helpContactDetails": "For help with your account or with EcoMind, choose a contact method.",
+  "supportEmail": "Email",
+  "supportPhone": "Phone",
+  "supportCopy": "Copy",
+  "supportAppUnavailable": "No app is available to open this contact.",
+  "helpSupportQuestion": "How can we help you?",
+  "faqTitle": "Frequently asked questions",
+  "faqSubtitle": "Answers organized by category",
+  "faqEmpty": "No frequently asked questions available",
+  "faqBackToQuestions": "Back to the questions",
+  "faqCategoryGettingStarted": "Getting started",
+  "faqCategoryEcopointsRanking": "EcoPoints and ranking",
+  "faqCategoryGemsStore": "Gems and store",
+  "faqCategoryFamilyCommunity": "Family and community",
+  "faqWhatIsEcoMindQuestion": "What is EcoMind?",
+  "faqWhatIsEcoMindAnswer": "EcoMind turns sustainable habits into quests, learning and rewards to help you take care of the planet.",
+  "faqCompleteQuestQuestion": "How do I complete a quest?",
+  "faqCompleteQuestAnswer": "Go to Quests, select an activity, read its instructions and complete each goal. When you finish, confirm the quest to receive your EcoPoints.",
+  "faqEarnEcopointsQuestion": "How do I earn EcoPoints?",
+  "faqEarnEcopointsAnswer": "You earn EcoPoints by completing quests, learning activities and minigames. Try different activities to keep increasing your score.",
+  "faqRankingQuestion": "Who appears in the ranking?",
+  "faqRankingAnswer": "The ranking shows participants by the chosen scope and period: local, global, friends or families; daily, weekly, monthly or all time.",
+  "faqGetGemsQuestion": "How do I get gems?",
+  "faqGetGemsAnswer": "You can get gems through rewards and the packs available in the store. They are used to buy avatars, cosmetics and boosters.",
+  "faqCommunityEventQuestion": "How do I take part in a community event?",
+  "faqCommunityEventAnswer": "Open Community, go to Events, select an available one and press Join. There you can see its details and participants.",
+  "notificationsChannelName": "EcoMind notifications",
+  "notificationsChannelDescription": "Quests, materials, achievements and community activity."
 }

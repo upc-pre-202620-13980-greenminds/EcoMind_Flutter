@@ -3,12 +3,15 @@ class FriendDto {
   final int requesterId;
   final int receiverId;
   final String status;
+  // ISO-8601 date; a pending request expires 48 hours after it
+  final String? createdAt;
 
   const new({
     required this.id,
     required this.requesterId,
     required this.receiverId,
     required this.status,
+    this.createdAt,
   });
 
   factory FriendDto.fromJson(Map<String, dynamic> json) {
@@ -17,6 +20,7 @@ class FriendDto {
       requesterId: json['requesterId'],
       receiverId: json['receiverId'],
       status: json['status'],
+      createdAt: json['createdAt'],
     );
   }
 

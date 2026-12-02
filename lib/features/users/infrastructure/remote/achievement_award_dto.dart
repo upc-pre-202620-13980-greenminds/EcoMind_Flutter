@@ -7,6 +7,7 @@ class AchievementAwardDto {
   final String? scope;
   // Account that earned it; null for the awards of a group
   final int? beneficiaryId;
+  final int? communityId;
 
   const new({
     required this.id,
@@ -14,6 +15,7 @@ class AchievementAwardDto {
     this.achievementId,
     this.scope,
     this.beneficiaryId,
+    this.communityId,
   });
 
   factory AchievementAwardDto.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class AchievementAwardDto {
       achievementId: json['achievementId'],
       scope: json['scope'],
       beneficiaryId: json['beneficiaryId'],
+      communityId: json['communityId'],
     );
   }
 }
