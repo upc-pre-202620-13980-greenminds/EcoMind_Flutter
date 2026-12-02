@@ -698,5 +698,20 @@
   "invitationStatusJoined": "¡Tu amigo se unió!",
   "profileShareSubject": "Mi perfil de EcoMind",
   "profileShareText": "{name} · {role} en EcoMind\nDías de racha: {streak} · EcoPoints: {ecopoints}",
-  "profileShareCode": "Agrégame como amigo con mi código de invitación {code}."
+  "profileShareCode": "Agrégame como amigo con mi código de invitación {code}.",
+  "settingsPreferences": "Preferencias",
+  "settingsNotificationPreferences": "Preferencias de notificaciones",
+  "settingsLanguage": "Idioma",
+  "settingsTheme": "Tema",
+  "settingsHelp": "Ayuda",
+  "settingsLanguageDescription": "Elige el idioma de la aplicación.",
+  "settingsThemeDescription": "Elige cómo se ve EcoMind.",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español (Latinoamérica)",
+  "settingsThemeLight": "Claro",
+  "settingsThemeDark": "Oscuro",
+  "settingsThemeSystem": "Predeterminado del sistema",
+  "settingsSaveFailed": "No se pudo guardar tu preferencia. Inténtalo de nuevo.",
+  "settingsSigningOut": "Cerrando sesión…",
+  "settingsSignOutFailed": "No se pudo eliminar tu sesión de este dispositivo. Inténtalo de nuevo."
 }

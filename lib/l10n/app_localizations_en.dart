@@ -2269,4 +2269,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String profileShareCode(String code) {
     return 'Add me as a friend with my invitation code $code.';
   }
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsNotificationPreferences => 'Notification preferences';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsHelp => 'Help';
+
+  @override
+  String get settingsLanguageDescription => 'Choose the language of the app.';
+
+  @override
+  String get settingsThemeDescription => 'Choose how EcoMind looks.';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSpanish => 'Español (Latinoamérica)';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeSystem => 'System default';
+
+  @override
+  String get settingsSaveFailed => 'Couldn’t save your preference. Try again.';
+
+  @override
+  String get settingsSigningOut => 'Signing out…';
+
+  @override
+  String get settingsSignOutFailed =>
+      'Your session could not be removed from this device. Please try again.';
 }

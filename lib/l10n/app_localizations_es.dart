@@ -2293,6 +2293,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String profileShareCode(String code) {
     return 'Agrégame como amigo con mi código de invitación $code.';
   }
+
+  @override
+  String get settingsPreferences => 'Preferencias';
+
+  @override
+  String get settingsNotificationPreferences =>
+      'Preferencias de notificaciones';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsHelp => 'Ayuda';
+
+  @override
+  String get settingsLanguageDescription => 'Elige el idioma de la aplicación.';
+
+  @override
+  String get settingsThemeDescription => 'Elige cómo se ve EcoMind.';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSpanish => 'Español (Latinoamérica)';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsThemeSystem => 'Predeterminado del sistema';
+
+  @override
+  String get settingsSaveFailed =>
+      'No se pudo guardar tu preferencia. Inténtalo de nuevo.';
+
+  @override
+  String get settingsSigningOut => 'Cerrando sesión…';
+
+  @override
+  String get settingsSignOutFailed =>
+      'No se pudo eliminar tu sesión de este dispositivo. Inténtalo de nuevo.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

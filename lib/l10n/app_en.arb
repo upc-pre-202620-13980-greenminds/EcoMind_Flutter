@@ -1108,5 +1108,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsPreferences": "Preferences",
+  "settingsNotificationPreferences": "Notification preferences",
+  "settingsLanguage": "Language",
+  "settingsTheme": "Theme",
+  "settingsHelp": "Help",
+  "settingsLanguageDescription": "Choose the language of the app.",
+  "settingsThemeDescription": "Choose how EcoMind looks.",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español (Latinoamérica)",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsThemeSystem": "System default",
+  "settingsSaveFailed": "Couldn’t save your preference. Try again.",
+  "settingsSigningOut": "Signing out…",
+  "settingsSignOutFailed": "Your session could not be removed from this device. Please try again."
 }

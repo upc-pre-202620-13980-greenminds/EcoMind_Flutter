@@ -116,6 +116,7 @@ import 'package:ecomind_parents/features/iam/domain/app_preferences_repository.d
 import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_dao.dart';
 import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_repository_impl.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/settings_view_model.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -300,6 +301,11 @@ void setupDependencies() {
       getMyAchievements: getIt<GetMyAchievementsUseCase>(),
       getEquippedCosmetics: getIt<GetEquippedCosmeticsUseCase>(),
     ),
+  );
+
+  // Settings uses the sign out of the profile, which also clears its data
+  getIt.registerFactory<SettingsViewModel>(
+    () => SettingsViewModel(signOut: getIt<ProfileViewModel>().signOut),
   );
 
   getIt.registerFactory<EditProfileViewModel>(
