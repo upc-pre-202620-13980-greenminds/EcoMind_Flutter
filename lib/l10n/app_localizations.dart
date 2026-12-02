@@ -123,6 +123,162 @@ abstract class AppLocalizations {
   /// **'Ranking'**
   String get navRanking;
 
+  /// No description provided for @rankingLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get rankingLocal;
+
+  /// No description provided for @rankingGlobal.
+  ///
+  /// In en, this message translates to:
+  /// **'Global'**
+  String get rankingGlobal;
+
+  /// No description provided for @rankingFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get rankingFriends;
+
+  /// No description provided for @rankingFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Families'**
+  String get rankingFamilies;
+
+  /// No description provided for @rankingDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get rankingDaily;
+
+  /// No description provided for @rankingWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get rankingWeekly;
+
+  /// No description provided for @rankingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get rankingMonthly;
+
+  /// No description provided for @rankingAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get rankingAllTime;
+
+  /// No description provided for @rankingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading rankings…'**
+  String get rankingLoading;
+
+  /// No description provided for @rankingLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete an activity to access the ranking'**
+  String get rankingLocked;
+
+  /// No description provided for @rankingLockedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to have completed an activity in the last seven days.'**
+  String get rankingLockedDescription;
+
+  /// No description provided for @rankingSessionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to view the ranking'**
+  String get rankingSessionRequired;
+
+  /// No description provided for @rankingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the ranking'**
+  String get rankingLoadFailed;
+
+  /// No description provided for @rankingLoadFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get rankingLoadFailedDescription;
+
+  /// No description provided for @rankingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get rankingRetry;
+
+  /// No description provided for @rankingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No information available'**
+  String get rankingEmpty;
+
+  /// No description provided for @rankingYourFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family'**
+  String get rankingYourFamily;
+
+  /// No description provided for @rankingYourPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position'**
+  String get rankingYourPosition;
+
+  /// No description provided for @rankingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'#{position} · {points} EcoPoints'**
+  String rankingPosition(String position, String points);
+
+  /// No description provided for @rankingNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'No position in this period'**
+  String get rankingNoPosition;
+
+  /// No description provided for @rankingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rankingToday;
+
+  /// No description provided for @rankingThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rankingThisWeek;
+
+  /// No description provided for @rankingThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rankingThisMonth;
+
+  /// No description provided for @rankingTopForPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 20 · {period}'**
+  String rankingTopForPeriod(String period);
+
+  /// No description provided for @rankingEcopoints.
+  ///
+  /// In en, this message translates to:
+  /// **'EcoPoints'**
+  String get rankingEcopoints;
+
+  /// No description provided for @rankingCurrentName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (You)'**
+  String rankingCurrentName(String name);
+
   /// No description provided for @navMainMenu.
   ///
   /// In en, this message translates to:
@@ -620,6 +776,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no medals yet.'**
   String get medalsEmpty;
+
+  /// No description provided for @achievementViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get achievementViewAll;
+
+  /// No description provided for @achievementViewAllLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'View all medals and achievements'**
+  String get achievementViewAllLabel;
+
+  /// No description provided for @achievementDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement details'**
+  String get achievementDetailTitle;
+
+  /// No description provided for @achievementEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get achievementEarned;
+
+  /// No description provided for @achievementPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get achievementPending;
+
+  /// No description provided for @achievementArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get achievementArchived;
+
+  /// No description provided for @achievementEarnedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned · {count}'**
+  String achievementEarnedCount(int count);
+
+  /// No description provided for @achievementPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending · {count}'**
+  String achievementPendingCount(int count);
+
+  /// No description provided for @achievementPendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending achievements.'**
+  String get achievementPendingEmpty;
+
+  /// No description provided for @achievementLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load achievements. Try again.'**
+  String get achievementLoadFailed;
+
+  /// No description provided for @achievementNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This achievement is no longer available.'**
+  String get achievementNotFound;
+
+  /// No description provided for @achievementSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get achievementSessionExpired;
+
+  /// No description provided for @achievementUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get achievementUntitled;
+
+  /// No description provided for @achievementRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirement'**
+  String get achievementRequirement;
+
+  /// No description provided for @achievementAwardDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date earned'**
+  String get achievementAwardDate;
+
+  /// No description provided for @achievementQuestTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Complete 1 quest} other{Complete {count} quests}}'**
+  String achievementQuestTarget(int count);
+
+  /// No description provided for @achievementStreakTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Reach a streak of 1 day} other{Reach a streak of {count} days}}'**
+  String achievementStreakTarget(int count);
+
+  /// No description provided for @achievementEcoPointsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Earn 1 EcoPoint} other{Earn {count} EcoPoints}}'**
+  String achievementEcoPointsTarget(int count);
+
+  /// No description provided for @achievementMetricTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric} · Target: {count}'**
+  String achievementMetricTarget(String metric, int count);
 
   /// No description provided for @familyEmptyStudentMessage.
   ///
@@ -2706,6 +2976,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changes saved on this device. They will sync when a connection is available.'**
   String get questsOfflineEdited;
+
+  /// No description provided for @gamificationProgressLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamification progress'**
+  String get gamificationProgressLink;
+
+  /// No description provided for @gamificationRewardLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward history'**
+  String get gamificationRewardLink;
+
+  /// No description provided for @gamificationGroupsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Group achievements'**
+  String get gamificationGroupsLink;
+
+  /// No description provided for @shareAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Share achievement'**
+  String get shareAchievement;
+
+  /// No description provided for @confirmAchievementShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this achievement?'**
+  String get confirmAchievementShare;
+
+  /// No description provided for @confirmAchievementShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members of the selected community will be able to see it.'**
+  String get confirmAchievementShareBody;
+
+  /// No description provided for @achievementSharePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement published'**
+  String get achievementSharePublished;
+
+  /// No description provided for @achievementSharePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication pending'**
+  String get achievementSharePending;
+
+  /// No description provided for @achievementSharePendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your request. Refresh for the latest status.'**
+  String get achievementSharePendingBody;
+
+  /// No description provided for @refreshAchievementShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Check publication status'**
+  String get refreshAchievementShare;
+
+  /// No description provided for @achievementShareNoCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a community to share your achievement.'**
+  String get achievementShareNoCommunities;
+
+  /// No description provided for @achievementShareSelectCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a community'**
+  String get achievementShareSelectCommunity;
+
+  /// No description provided for @previousAchievementDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying uses the community selected for the original request.'**
+  String get previousAchievementDestination;
+
+  /// No description provided for @gamificationNextWeeklyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Next weekly streak bonus'**
+  String get gamificationNextWeeklyBonus;
+
+  /// No description provided for @gamificationWeeklyBonusProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a {goal}-day streak. {remaining, plural, =1{1 more active day} other{{remaining} more active days}}.'**
+  String gamificationWeeklyBonusProgress(int goal, int remaining);
+
+  /// No description provided for @gamificationWeeklyBonusAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} EcoPoints'**
+  String gamificationWeeklyBonusAmount(int points);
+
+  /// No description provided for @gamificationWeeklyBonusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting streak update'**
+  String get gamificationWeeklyBonusPending;
 }
 
 class _AppLocalizationsDelegate

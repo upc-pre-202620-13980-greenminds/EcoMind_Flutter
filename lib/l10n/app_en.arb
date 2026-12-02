@@ -4,6 +4,56 @@
   "logoDescription": "EcoMind logo",
   "navStore": "Store",
   "navRanking": "Ranking",
+  "rankingLocal": "Local",
+  "rankingGlobal": "Global",
+  "rankingFriends": "Friends",
+  "rankingFamilies": "Families",
+  "rankingDaily": "Daily",
+  "rankingWeekly": "Weekly",
+  "rankingMonthly": "Monthly",
+  "rankingAllTime": "All-time",
+  "rankingLoading": "Loading rankings…",
+  "rankingLocked": "Complete an activity to access the ranking",
+  "rankingLockedDescription": "You need to have completed an activity in the last seven days.",
+  "rankingSessionRequired": "Sign in again to view the ranking",
+  "rankingLoadFailed": "Couldn’t load the ranking",
+  "rankingLoadFailedDescription": "Check your connection and try again.",
+  "rankingRetry": "Try again",
+  "rankingEmpty": "No information available",
+  "rankingYourFamily": "Your family",
+  "rankingYourPosition": "Your position",
+  "rankingPosition": "#{position} · {points} EcoPoints",
+  "rankingNoPosition": "No position in this period",
+  "rankingToday": "Today",
+  "rankingThisWeek": "This week",
+  "rankingThisMonth": "This month",
+  "rankingTopForPeriod": "Top 20 · {period}",
+  "rankingEcopoints": "EcoPoints",
+  "rankingCurrentName": "{name} (You)",
+  "@rankingPosition": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "@rankingTopForPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "@rankingCurrentName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "navMainMenu": "Quests",
   "navProgress": "Progress",
   "progressActive": "In Progress",
@@ -104,6 +154,76 @@
   "commitmentSaveFailedHint": "Your text is still here. Try again.",
   "medalsTitle": "Medals and achievements",
   "medalsEmpty": "You have no medals yet.",
+  "achievementViewAll": "View all",
+  "achievementViewAllLabel": "View all medals and achievements",
+  "achievementDetailTitle": "Achievement details",
+  "achievementEarned": "Earned",
+  "achievementPending": "Pending",
+  "achievementArchived": "Archived",
+  "achievementEarnedCount": "Earned · {count}",
+  "@achievementEarnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementPendingCount": "Pending · {count}",
+  "@achievementPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementPendingEmpty": "You have no pending achievements.",
+  "achievementLoadFailed": "Could not load achievements. Try again.",
+  "achievementNotFound": "This achievement is no longer available.",
+  "achievementSessionExpired": "Your session has expired. Sign in again.",
+  "achievementUntitled": "Achievement",
+  "achievementRequirement": "Requirement",
+  "achievementAwardDate": "Date earned",
+  "achievementQuestTarget": "{count, plural, =1{Complete 1 quest} other{Complete {count} quests}}",
+  "@achievementQuestTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementStreakTarget": "{count, plural, =1{Reach a streak of 1 day} other{Reach a streak of {count} days}}",
+  "@achievementStreakTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementEcoPointsTarget": "{count, plural, =1{Earn 1 EcoPoint} other{Earn {count} EcoPoints}}",
+  "@achievementEcoPointsTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementMetricTarget": "{metric} · Target: {count}",
+  "@achievementMetricTarget": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "familyEmptyStudentMessage": "A parent can create a family and add you as a member.",
   "preferencesQuests": "New and daily quests",
   "preferencesQuestsDescription": "New quests available and daily quests",
@@ -668,5 +788,39 @@
   "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}},
   "questsOfflineRejected": "The server could not accept these changes. Your saved answers remain on this device.",
   "questsOfflinePending": "Completion pending sync. Rewards will be available after server confirmation.",
-  "questsOfflineEdited": "Changes saved on this device. They will sync when a connection is available."
+  "questsOfflineEdited": "Changes saved on this device. They will sync when a connection is available.",
+  "gamificationProgressLink": "Gamification progress",
+  "gamificationRewardLink": "Reward history",
+  "gamificationGroupsLink": "Group achievements",
+  "shareAchievement": "Share achievement",
+  "confirmAchievementShare": "Share this achievement?",
+  "confirmAchievementShareBody": "Members of the selected community will be able to see it.",
+  "achievementSharePublished": "Achievement published",
+  "achievementSharePending": "Publication pending",
+  "achievementSharePendingBody": "We received your request. Refresh for the latest status.",
+  "refreshAchievementShare": "Check publication status",
+  "achievementShareNoCommunities": "Join a community to share your achievement.",
+  "achievementShareSelectCommunity": "Choose a community",
+  "previousAchievementDestination": "Retrying uses the community selected for the original request.",
+  "gamificationNextWeeklyBonus": "Next weekly streak bonus",
+  "gamificationWeeklyBonusProgress": "Reach a {goal}-day streak. {remaining, plural, =1{1 more active day} other{{remaining} more active days}}.",
+  "gamificationWeeklyBonusAmount": "+{points} EcoPoints",
+  "@gamificationWeeklyBonusProgress": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "@gamificationWeeklyBonusAmount": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "gamificationWeeklyBonusPending": "Awaiting streak update"
 }
