@@ -6,6 +6,7 @@ import 'package:ecomind_parents/features/community/application/can_create_topic_
 import 'package:ecomind_parents/features/community/application/create_topic_community_use_case.dart';
 import 'package:ecomind_parents/features/community/application/upload_community_icon_use_case.dart';
 import 'package:ecomind_parents/features/community/domain/community.dart';
+import 'package:ecomind_parents/features/community/domain/community_goal_repository.dart';
 import 'package:ecomind_parents/features/community/domain/community_achievement.dart';
 import 'package:ecomind_parents/features/community/domain/community_post.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
@@ -475,6 +476,17 @@ class _HomeDirectory extends CommunityRepository {
 
   @override
   Future<CommunityGoal?> getGoal(int communityId) async => null;
+
+  @override
+  Future<CommunityGoalPanel> getGoalPanel(int communityId) async =>
+      const CommunityGoalPanel(
+        goal: null,
+        canCreate: false,
+        joined: false,
+        otherGoalActive: false,
+        memberCount: 1,
+        targetPreview: 10,
+      );
 
   @override
   Future<List<CommunityAchievement>> getAchievements(int communityId) async => [

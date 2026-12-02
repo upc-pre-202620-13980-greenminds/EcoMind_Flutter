@@ -21,10 +21,12 @@ class CommunityHomePage extends StatefulWidget {
   const CommunityHomePage({
     super.key,
     required this.repository,
+    this.isActive = true,
     this.locationRepository = const DeviceCommunityLocationRepository(),
   });
 
   final CommunityRepository repository;
+  final bool isActive;
   final CommunityLocationRepository locationRepository;
 
   @override
@@ -392,6 +394,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 key: ValueKey(selected.id),
                 community: selected,
                 repository: widget.repository,
+                isActive: widget.isActive,
                 onBack: _backToDirectory,
                 onLocal: () => _showDirectory(false),
                 onMore: () => _showDirectory(true),

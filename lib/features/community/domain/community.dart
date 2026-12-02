@@ -44,14 +44,26 @@ class CommunityEvent {
 
 class CommunityGoal {
   const CommunityGoal({
+    required this.id,
+    required this.communityId,
+    required this.topic,
     required this.title,
     required this.progress,
     required this.target,
+    required this.participants,
+    required this.status,
   });
 
+  final int id;
+  final int communityId;
+  final String topic;
   final String title;
   final int progress;
   final int target;
+  final int participants;
+  final String status;
+
+  bool get isActive => status.toLowerCase() == 'active';
 
   double get fraction =>
       target <= 0 ? 0 : (progress / target).clamp(0.0, 1.0).toDouble();

@@ -1364,6 +1364,79 @@ class AppLocalizationsEs extends AppLocalizations {
   String get communityNoEvents => 'No hay eventos para mostrar.';
 
   @override
+  String goalFlowTitle(int target, String topic) {
+    return 'Meta comunitaria: completa $target retos de $topic';
+  }
+
+  @override
+  String get goalFlowLoading => 'Cargando meta comunitaria...';
+
+  @override
+  String get goalFlowProgress => 'Progreso';
+
+  @override
+  String goalFlowCount(int progress, int target) {
+    return '$progress de $target';
+  }
+
+  @override
+  String goalFlowParticipants(int count) {
+    return '$count participantes';
+  }
+
+  @override
+  String get goalFlowExpand => 'Mostrar detalles de la meta';
+
+  @override
+  String get goalFlowCollapse => 'Ocultar detalles de la meta';
+
+  @override
+  String get goalFlowCreate => 'Crear';
+
+  @override
+  String get goalFlowJoin => 'Inscribirme';
+
+  @override
+  String get goalFlowJoined => 'Ya estás inscrito en esta meta';
+
+  @override
+  String get goalFlowOtherActive => 'Ya participas en otra meta activa.';
+
+  @override
+  String get goalFlowRefresh => 'Actualizar';
+
+  @override
+  String get goalFlowCreateTitle => 'Crear meta comunitaria';
+
+  @override
+  String get goalFlowChooseTopic => 'Elige un tópico';
+
+  @override
+  String goalFlowTargetPreview(int members, int target) {
+    return '$members miembros × 10 = $target retos. El objetivo final se calcula al crear la meta.';
+  }
+
+  @override
+  String get goalFlowAutoJoin =>
+      'Te inscribirás automáticamente. El objetivo permanece fijo después de crear la meta.';
+
+  @override
+  String get goalFlowError =>
+      'No se pudo actualizar la meta. Recarga para comprobar su estado actual.';
+
+  @override
+  String get goalFlowWater => 'Agua';
+
+  @override
+  String get goalFlowEnergy => 'Energía';
+
+  @override
+  String get goalFlowRecycle => 'Reciclaje';
+
+  @override
+  String get goalFlowCancel => 'Cancelar';
+
+  @override
   String get communityNoGoal => 'No hay una meta comunitaria activa.';
 
   @override

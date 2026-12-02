@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import '../domain/community.dart';
+import '../domain/community_goal_repository.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
 import '../domain/post_reactions.dart';
@@ -16,7 +17,8 @@ import '../domain/community_icon.dart';
 import '../domain/new_topic_community.dart';
 import 'mappers/community_mapper.dart';
 
-class CommunityRepository implements CommunityDirectoryRepository {
+class CommunityRepository
+    implements CommunityDirectoryRepository, CommunityGoalRepository {
   CommunityRepository({required SessionRepository sessionRepository})
     : _sessions = sessionRepository;
 
@@ -176,19 +178,50 @@ class CommunityRepository implements CommunityDirectoryRepository {
   }
 
   Future<CommunityGoal?> getGoal(int communityId) async {
+    return (await getGoalPanel(communityId)).goal;
+  }
+
+  @override
+  Future<CommunityGoalPanel> getGoalPanel(int communityId) async {
     final data = await _request(
       '/Community-goals/Panel',
       query: {'community_id': '$communityId'},
     ) as Map<String, dynamic>;
 
     final json = data['goal'] as Map<String, dynamic>?;
-    if (json == null) return null;
-
-    return CommunityGoal(
-      title: json['title'] as String,
-      progress: (json['progress'] as num?)?.toInt() ?? 0,
-      target: (json['target'] as num?)?.toInt() ?? 0,
+    return CommunityGoalPanel(
+      goal: json == null
+          ? null
+          : CommunityGoal(
+              id: (json['id'] as num).toInt(),
+              communityId: (json['community_id'] as num).toInt(),
+              topic: json['topic'] as String,
+              title: json['title'] as String,
+              progress: (json['progress'] as num).toInt(),
+              target: (json['target'] as num).toInt(),
+              participants: (json['participants'] as num).toInt(),
+              status: json['status'] as String,
+            ),
+      canCreate: data['can_create'] as bool,
+      joined: data['joined'] as bool,
+      otherGoalActive: data['other_goal_active'] as bool,
+      memberCount: (data['member_count'] as num).toInt(),
+      targetPreview: (data['target_preview'] as num).toInt(),
     );
+  }
+
+  @override
+  Future<void> createGoal(int communityId, CommunityGoalTopic topic) async {
+    await _request(
+      '/Community-goals',
+      post: true,
+      body: {'community_id': communityId, 'topic': topic.name},
+    );
+  }
+
+  @override
+  Future<void> joinGoal(int goalId) async {
+    await _request('/Community-goals/$goalId/Participants', post: true);
   }
 
   Future<List<CommunityAchievement>> getAchievements(int communityId) async {

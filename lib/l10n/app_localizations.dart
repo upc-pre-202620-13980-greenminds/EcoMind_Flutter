@@ -2365,6 +2365,132 @@ abstract class AppLocalizations {
   /// **'No events to show.'**
   String get communityNoEvents;
 
+  /// No description provided for @goalFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Goal: Complete {target} {topic} Quests'**
+  String goalFlowTitle(int target, String topic);
+
+  /// No description provided for @goalFlowLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading community goal...'**
+  String get goalFlowLoading;
+
+  /// No description provided for @goalFlowProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get goalFlowProgress;
+
+  /// No description provided for @goalFlowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} out of {target}'**
+  String goalFlowCount(int progress, int target);
+
+  /// No description provided for @goalFlowParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String goalFlowParticipants(int count);
+
+  /// No description provided for @goalFlowExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show goal details'**
+  String get goalFlowExpand;
+
+  /// No description provided for @goalFlowCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide goal details'**
+  String get goalFlowCollapse;
+
+  /// No description provided for @goalFlowCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get goalFlowCreate;
+
+  /// No description provided for @goalFlowJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get goalFlowJoin;
+
+  /// No description provided for @goalFlowJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined this goal'**
+  String get goalFlowJoined;
+
+  /// No description provided for @goalFlowOtherActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You already participate in another active goal.'**
+  String get goalFlowOtherActive;
+
+  /// No description provided for @goalFlowRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get goalFlowRefresh;
+
+  /// No description provided for @goalFlowCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create community goal'**
+  String get goalFlowCreateTitle;
+
+  /// No description provided for @goalFlowChooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic'**
+  String get goalFlowChooseTopic;
+
+  /// No description provided for @goalFlowTargetPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} members × 10 = {target} Quests. The final target is calculated when the goal is created.'**
+  String goalFlowTargetPreview(int members, int target);
+
+  /// No description provided for @goalFlowAutoJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'You will join automatically. The target stays fixed after creation.'**
+  String get goalFlowAutoJoin;
+
+  /// No description provided for @goalFlowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the goal. Refresh to check its current state.'**
+  String get goalFlowError;
+
+  /// No description provided for @goalFlowWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get goalFlowWater;
+
+  /// No description provided for @goalFlowEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get goalFlowEnergy;
+
+  /// No description provided for @goalFlowRecycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycling'**
+  String get goalFlowRecycle;
+
+  /// No description provided for @goalFlowCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get goalFlowCancel;
+
   /// No description provided for @communityNoGoal.
   ///
   /// In en, this message translates to:

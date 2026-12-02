@@ -87,7 +87,10 @@ class _MainPageState extends State<MainPage> {
       onRewardsChanged: profileViewModel.loadProfile,
       isActive: selectedIndex == 3,
     ),
-    CommunityHomePage(repository: communityRepository),
+    CommunityHomePage(
+      repository: communityRepository,
+      isActive: selectedIndex == _communityTabIndex,
+    ),
     ProfilePage(
       viewModel: profileViewModel,
       familyViewModel: familyViewModel,
