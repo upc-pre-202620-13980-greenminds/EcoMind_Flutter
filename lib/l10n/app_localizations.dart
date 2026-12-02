@@ -4132,8 +4132,32 @@ abstract class AppLocalizations {
   /// No description provided for @eventJoinFamily.
   ///
   /// In en, this message translates to:
-  /// **'Join with family'**
+  /// **'Join as family'**
   String get eventJoinFamily;
+
+  /// No description provided for @eventCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get eventCreator;
+
+  /// No description provided for @eventJoinedIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the community\nevent'**
+  String get eventJoinedIndividual;
+
+  /// No description provided for @eventJoinedFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family joined the community\nevent'**
+  String get eventJoinedFamily;
+
+  /// No description provided for @eventContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get eventContinue;
 
   /// No description provided for @eventCancelGroup.
   ///
@@ -4188,6 +4212,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get eventSend;
+
+  /// No description provided for @communityLocalityLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved locality could not be restored. You can select it again.'**
+  String get communityLocalityLoadFailed;
+
+  /// No description provided for @communityLocalitySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your locality could not be saved. Try again.'**
+  String get communityLocalitySaveFailed;
+
+  /// No description provided for @eventParticipantLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit: {count}/{total} participants'**
+  String eventParticipantLimit(int count, int total);
 }
 
 class _AppLocalizationsDelegate

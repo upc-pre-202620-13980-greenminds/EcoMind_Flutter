@@ -13,10 +13,12 @@ class EventParticipation {
     required this.chatExpiresAt,
     this.registrationId,
     this.familyId,
+    this.creatorName = '',
   });
 
   final CommunityEvent event;
   final String communityName;
+  final String creatorName;
   final int participantCount;
   final int totalCapacity;
   final bool joined;

@@ -2388,6 +2388,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventJoinFamily => 'Unirme con mi familia';
 
   @override
+  String get eventCreator => 'Creador';
+
+  @override
+  String get eventJoinedIndividual => 'Te uniste al evento\ncomunitario';
+
+  @override
+  String get eventJoinedFamily => 'Tu familia se unió al\nevento comunitario';
+
+  @override
+  String get eventContinue => 'Continuar';
+
+  @override
   String get eventCancelGroup => 'Cancelar inscripción familiar';
 
   @override
@@ -2418,6 +2430,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventSend => 'Enviar';
+
+  @override
+  String get communityLocalityLoadFailed =>
+      'No se pudo recuperar tu localidad guardada. Puedes seleccionarla nuevamente.';
+
+  @override
+  String get communityLocalitySaveFailed =>
+      'No se pudo guardar tu localidad. Inténtalo nuevamente.';
+
+  @override
+  String eventParticipantLimit(int count, int total) {
+    return 'Límite: $count/$total participantes';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

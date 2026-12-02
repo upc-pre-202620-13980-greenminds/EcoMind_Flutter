@@ -7,6 +7,9 @@ import 'package:ecomind_parents/features/community/domain/community_goal_reposit
 import 'package:ecomind_parents/features/community/domain/community_icon.dart';
 import 'package:ecomind_parents/features/community/domain/event_participation.dart';
 import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/infrastructure/mappers/event_mapper.dart';
+import 'package:ecomind_parents/features/community/presentation/event_participation_dialog.dart';
+import 'package:ecomind_parents/features/community/presentation/community_event_card.dart';
 import 'package:ecomind_parents/features/community/presentation/create_event/create_event_view_model.dart';
 import 'package:ecomind_parents/features/community/presentation/local_community_page.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
@@ -19,6 +22,122 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  for (final asFamily in [false, true]) {
+    testWidgets(
+      'shows the correct success dialog after registration completes, family=$asFamily',
+      (tester) async {
+        final api = _Events()..pendingRegistration = Completer<void>();
+        var refreshes = 0;
+        await _openEventCard(tester, api, () => refreshes++);
+        await tester.tap(find.text('Join'));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.text(asFamily ? 'Join as family' : 'Join individually'),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Continue'), findsNothing);
+        expect(api.registeredFamilyId, asFamily ? 42 : null);
+        api.pendingRegistration!.complete();
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            asFamily
+                ? 'Your family joined the community\nevent'
+                : 'You joined the community\nevent',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.image(
+            AssetImage(
+              asFamily
+                  ? 'assets/images/join_family.png'
+                  : 'assets/images/join_individually.png',
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(refreshes, 0);
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        expect(refreshes, 1);
+        expect(find.text('Continue'), findsNothing);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
+
+  testWidgets('failed registration never displays a success confirmation', (
+    tester,
+  ) async {
+    final api = _Events()..failRegistration = true;
+    await _openEventCard(tester, api, () {});
+    await tester.tap(find.text('Join'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Join individually'));
+    await tester.pumpAndSettle();
+    expect(find.text('You joined the community\nevent'), findsNothing);
+    expect(find.text('Continue'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  for (final familyId in <int?>[null, 42]) {
+    testWidgets(
+      'family action stays visible and requires registrable family $familyId',
+      (tester) async {
+        bool? result;
+        final item = participationFromJson({
+          ..._participationJson(),
+          'family_id': familyId,
+          'chat_expires_at': DateTime.now()
+              .toUtc()
+              .add(const Duration(days: 1))
+              .toIso8601String(),
+        });
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () async {
+                    result = await showDialog<bool>(
+                      context: context,
+                      builder: (_) => EventParticipationDialog(item: item),
+                    );
+                  },
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        final family = find.widgetWithText(FilledButton, 'Join as family');
+        expect(family, findsOneWidget);
+        expect(
+          tester.widget<FilledButton>(family).onPressed,
+          familyId == null ? isNull : isNotNull,
+        );
+        expect(find.text('Limit: 3/16 participants'), findsOneWidget);
+        expect(find.text('Creator: Parent'), findsOneWidget);
+        expect(find.textContaining('16:45:00'), findsNothing);
+        if (familyId != null) {
+          await tester.tap(family);
+          await tester.pumpAndSettle();
+          expect(result, isTrue);
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
+
   test('Mine is global and retains external family participation', () async {
     final remote = CommunityRepository(sessionRepository: _Sessions());
     await http.runWithClient(
@@ -26,6 +145,7 @@ void main() {
         final items = await remote.getEventParticipation();
         expect(items.single.joined, isTrue);
         expect(items.single.creator, isFalse);
+        expect(items.single.creatorName, 'Parent');
         expect(items.single.communityName, 'Other community');
         expect(items.single.totalCapacity, 16);
         expect(items.single.event.availablePlaces, 13);
@@ -239,6 +359,37 @@ Map<String, dynamic> _participationJson() => {
   'family_id': null,
 };
 
+Future<void> _openEventCard(
+  WidgetTester tester,
+  _Events api,
+  VoidCallback onChanged,
+) async {
+  final item = participationFromJson({
+    ..._participationJson(),
+    'joined': false,
+    'family_id': 42,
+    'chat_expires_at': DateTime.now()
+        .toUtc()
+        .add(const Duration(days: 1))
+        .toIso8601String(),
+  });
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: CommunityEventCard(
+          item: item,
+          repository: api,
+          onChanged: onChanged,
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 class _Sessions implements SessionRepository {
   @override
   Future<Session?> getSession() async => Session(
@@ -246,6 +397,7 @@ class _Sessions implements SessionRepository {
     accountId: 1,
     expiresAt: DateTime.now().add(const Duration(hours: 1)),
   );
+
   @override
   Future<void> saveSession(Session session) async {}
   @override
@@ -261,6 +413,16 @@ class _Events extends CommunityRepository {
   Completer<void>? pending;
   NewCommunityEvent? lastCreated;
   final queries = <int?>[];
+  Completer<void>? pendingRegistration;
+  int? registeredFamilyId;
+  bool failRegistration = false;
+
+  @override
+  Future<void> registerForEvent(int eventId, {int? familyId}) async {
+    registeredFamilyId = familyId;
+    if (failRegistration) throw StateError('Registration failed');
+    if (pendingRegistration != null) await pendingRegistration!.future;
+  }
 
   @override
   Future<bool> canCreateEvents() async => parent;

@@ -2361,7 +2361,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventJoinIndividual => 'Join individually';
 
   @override
-  String get eventJoinFamily => 'Join with family';
+  String get eventJoinFamily => 'Join as family';
+
+  @override
+  String get eventCreator => 'Creator';
+
+  @override
+  String get eventJoinedIndividual => 'You joined the community\nevent';
+
+  @override
+  String get eventJoinedFamily => 'Your family joined the community\nevent';
+
+  @override
+  String get eventContinue => 'Continue';
 
   @override
   String get eventCancelGroup => 'Cancel family registration';
@@ -2394,4 +2406,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventSend => 'Send';
+
+  @override
+  String get communityLocalityLoadFailed =>
+      'Your saved locality could not be restored. You can select it again.';
+
+  @override
+  String get communityLocalitySaveFailed =>
+      'Your locality could not be saved. Try again.';
+
+  @override
+  String eventParticipantLimit(int count, int total) {
+    return 'Limit: $count/$total participants';
+  }
 }

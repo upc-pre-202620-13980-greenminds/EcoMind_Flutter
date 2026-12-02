@@ -7,6 +7,8 @@ import '../domain/event_participation.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
 import 'event_chat_page.dart';
+import 'event_participation_dialog.dart';
+import 'event_joined_dialog.dart';
 
 class CommunityEventCard extends StatefulWidget {
   const CommunityEventCard({
@@ -42,11 +44,18 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
     super.dispose();
   }
 
-  Future<void> _run(Future<void> Function() operation) async {
+  Future<void> _run(
+    Future<void> Function() operation, {
+    Future<void> Function()? onSuccess,
+  }) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       await operation();
+      if (mounted) {
+        setState(() => _busy = false);
+        await onSuccess?.call();
+      }
       if (mounted) widget.onChanged();
     } catch (error) {
       if (mounted) {
@@ -60,41 +69,23 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
   }
 
   Future<void> _join() async {
-    final l10n = AppLocalizations.of(context);
     final item = widget.item;
     final family = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(item.event.name),
-        content: Text(
-          [
-            item.event.description,
-            item.event.location,
-            '${item.event.date ?? ''} ${item.event.startTime ?? ''}',
-          ].where((s) => s.trim().isNotEmpty).join('\n\n'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.eventCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.eventJoinIndividual),
-          ),
-          if (item.familyId != null)
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(l10n.eventJoinFamily),
-            ),
-        ],
-      ),
+      barrierColor: Colors.black.withValues(alpha: 0.8),
+      builder: (context) => EventParticipationDialog(item: item),
     );
     if (family == null || !mounted || !item.active) return;
     await _run(
       () => widget.repository.registerForEvent(
         item.event.id,
         familyId: family ? item.familyId : null,
+      ),
+      onSuccess: () => showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        barrierColor: Colors.black.withValues(alpha: 0.3),
+        builder: (context) => EventJoinedDialog(asFamily: family),
       ),
     );
   }
@@ -109,25 +100,15 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
         : l10n.eventLeave;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(label),
-        content: Text(
-          group
-              ? l10n.eventCancelGroupConfirm
-              : item.creator
-              ? l10n.eventDeleteConfirm
-              : l10n.eventLeaveConfirm,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.eventCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(label),
-          ),
-        ],
+      barrierColor: Colors.black.withValues(alpha: 0.8),
+      builder: (context) => EventParticipationDialog(
+        item: item,
+        confirmLabel: label,
+        confirmation: group
+            ? l10n.eventCancelGroupConfirm
+            : item.creator
+            ? l10n.eventDeleteConfirm
+            : l10n.eventLeaveConfirm,
       ),
     );
     if (confirmed != true || !mounted) return;

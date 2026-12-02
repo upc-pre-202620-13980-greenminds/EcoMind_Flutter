@@ -16,6 +16,7 @@ EventParticipation participationFromJson(Map<String, dynamic> json) =>
     EventParticipation(
       event: eventFromJson(json['event'] as Map<String, dynamic>),
       communityName: json['community_name'] as String,
+      creatorName: json['creator_name'] as String? ?? '',
       participantCount: (json['participant_count'] as num).toInt(),
       totalCapacity: (json['total_capacity'] as num).toInt(),
       joined: json['joined'] as bool,

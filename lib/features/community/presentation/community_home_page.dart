@@ -7,6 +7,7 @@ import '../application/upload_community_icon_use_case.dart';
 import '../application/get_current_locality_use_case.dart';
 import '../domain/community.dart';
 import '../domain/community_location_repository.dart';
+import '../domain/community_locality_repository.dart';
 import '../infrastructure/device_community_location_repository.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
@@ -24,11 +25,13 @@ class CommunityHomePage extends StatefulWidget {
     required this.repository,
     this.isActive = true,
     this.locationRepository = const DeviceCommunityLocationRepository(),
+    this.localityRepository,
   });
 
   final CommunityRepository repository;
   final bool isActive;
   final CommunityLocationRepository locationRepository;
+  final CommunityLocalityRepository? localityRepository;
 
   @override
   State<CommunityHomePage> createState() => _CommunityHomePageState();
@@ -48,6 +51,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   bool _creatingEvent = false;
   bool _showMyEvents = false;
   bool _detectingLocality = false;
+  bool _savingLocality = false;
   LocalityFailure? _localityFailure;
   int _localityRequest = 0;
   CreateCommunityViewModel? _createViewModel;
@@ -56,13 +60,34 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   late Future<CommunityDirectory> _directory = _loadInitialDirectory();
 
   Future<CommunityDirectory> _loadInitialDirectory() async {
+    final request = _localityRequest;
+    try {
+      final saved = await widget.localityRepository?.getLocality();
+      if (mounted && request == _localityRequest && saved != null) {
+        setState(() => _locality = saved);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).communityLocalityLoadFailed,
+            ),
+          ),
+        );
+      }
+    }
     final directory = await widget.repository.getDirectory('');
     final joined = directory.communities
         .where(
           (item) => !item.isTopic && directory.membershipIds.contains(item.id),
         )
         .firstOrNull;
-    if (mounted && joined != null) {
+    if (mounted &&
+        joined != null &&
+        request == _localityRequest &&
+        !_more &&
+        _selected == null) {
       setState(() {
         _selected = joined;
         _localCommunity = joined;
@@ -100,7 +125,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   void _showDirectory(bool more) {
-    if (_joining || _leaving) return;
+    if (_joining || _leaving || _savingLocality) return;
     setState(() {
       _localityRequest++;
       _detectingLocality = false;
@@ -153,7 +178,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _changeLocality() async {
-    if (_joining || _leaving) return;
+    if (_joining || _leaving || _savingLocality) return;
     setState(() {
       _localityRequest++;
       _detectingLocality = false;
@@ -199,14 +224,43 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
     if (!mounted || result == null) return;
 
+    if (!await _persistLocality(result) || !mounted) return;
+
     _locality = result;
     _query = '';
     _search.clear();
     await _reload();
   }
 
+  Future<bool> _persistLocality(String locality) async {
+    setState(() => _savingLocality = true);
+    try {
+      await widget.localityRepository?.saveLocality(locality);
+      return mounted;
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).communityLocalitySaveFailed,
+            ),
+          ),
+        );
+      }
+      return false;
+    } finally {
+      if (mounted) setState(() => _savingLocality = false);
+    }
+  }
+
   Future<void> _detectLocality() async {
-    if (_detectingLocality || _joining || _leaving || _more) return;
+    if (_detectingLocality ||
+        _joining ||
+        _leaving ||
+        _savingLocality ||
+        _more) {
+      return;
+    }
     final request = ++_localityRequest;
     setState(() {
       _detectingLocality = true;
@@ -220,6 +274,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
           request != _localityRequest ||
           _more ||
           _selected != null) {
+        return;
+      }
+      if (!await _persistLocality(locality) ||
+          !mounted ||
+          request != _localityRequest) {
         return;
       }
       setState(() {
@@ -274,7 +333,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _open(Community community, bool isMember) async {
-    if (_joining || _leaving) return;
+    if (_joining || _leaving || _savingLocality) return;
 
     if (isMember) {
       setState(() {
@@ -376,6 +435,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     return PopScope(
       canPop:
           !_leaving &&
+          !_savingLocality &&
           !_isCreating &&
           !_creatingEvent &&
           !_showMyEvents &&
@@ -441,7 +501,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () => setState(() => _showMyEvents = true),
+                onPressed: _savingLocality
+                    ? null
+                    : () => setState(() => _showMyEvents = true),
                 style: TextButton.styleFrom(
                   foregroundColor: communityPrimary,
                   minimumSize: const Size(0, 30),
@@ -573,7 +635,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                   ),
                   const SizedBox(height: 8),
                   TextButton(
-                    onPressed: _joining ? null : _changeLocality,
+                    onPressed: _joining || _savingLocality
+                        ? null
+                        : _changeLocality,
                     style: TextButton.styleFrom(
                       foregroundColor: communityPrimary,
                       minimumSize: const Size(0, 28),
@@ -592,7 +656,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                     child: Text(l10n.communityChangeLocality),
                   ),
                   TextButton.icon(
-                    onPressed: _detectingLocality || _joining || _leaving
+                    onPressed:
+                        _detectingLocality ||
+                            _joining ||
+                            _leaving ||
+                            _savingLocality
                         ? null
                         : _detectLocality,
                     style: TextButton.styleFrom(
@@ -632,7 +700,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             ),
             const SizedBox(height: 8),
           ],
-          if (_joining || _leaving)
+          if (_joining || _leaving || _savingLocality)
             const LinearProgressIndicator(color: communityPrimary),
           FutureBuilder<CommunityDirectory>(
             key: ValueKey((_more, _locality)),
@@ -692,7 +760,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                         isMember: directory.membershipIds.contains(
                           community.id,
                         ),
-                        enabled: !_joining && !_leaving,
+                        enabled: !_joining && !_leaving && !_savingLocality,
                         onOpen: () => _open(
                           community,
                           directory.membershipIds.contains(community.id),

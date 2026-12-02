@@ -729,6 +729,10 @@
   "eventFull": "Lleno",
   "eventJoinIndividual": "Unirme individualmente",
   "eventJoinFamily": "Unirme con mi familia",
+  "eventCreator": "Creador",
+  "eventJoinedIndividual": "Te uniste al evento\ncomunitario",
+  "eventJoinedFamily": "Tu familia se unió al\nevento comunitario",
+  "eventContinue": "Continuar",
   "eventCancelGroup": "Cancelar inscripción familiar",
   "eventDeleteConfirm": "Eliminar tu evento borra todas las inscripciones y su chat. ¿Continuar?",
   "eventLeaveConfirm": "¿Salir de este evento? Tu cupo quedará disponible.",
@@ -739,6 +743,19 @@
   "eventMessage": "Mensaje",
   "eventSend": "Enviar",
   "@eventParticipants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "communityLocalityLoadFailed": "No se pudo recuperar tu localidad guardada. Puedes seleccionarla nuevamente.",
+  "communityLocalitySaveFailed": "No se pudo guardar tu localidad. Inténtalo nuevamente.",
+  "eventParticipantLimit": "Límite: {count}/{total} participantes",
+  "@eventParticipantLimit": {
     "placeholders": {
       "count": {
         "type": "int"
