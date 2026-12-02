@@ -146,20 +146,8 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
             ),
           ),
           const SizedBox(height: 10),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text(
-              item.active ? l10n.eventActive : l10n.eventEnded,
-              style: TextStyle(
-                color: item.active ? communityPrimary : Colors.grey,
-                fontFamily: 'Inter',
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(17),
@@ -200,6 +188,16 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
               const SizedBox(width: 6),
               Column(
                 children: [
+                  Text(
+                    item.active ? l10n.eventActive : l10n.eventEnded,
+                    style: TextStyle(
+                      color: item.active ? communityPrimary : Colors.grey,
+                      fontFamily: 'Inter',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
                   if (item.joined)
                     _button(
                       l10n.eventChat,
