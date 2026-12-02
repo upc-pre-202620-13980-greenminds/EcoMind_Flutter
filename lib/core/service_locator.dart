@@ -110,6 +110,23 @@ import 'package:ecomind_parents/features/users/infrastructure/local/commitment_d
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
+import 'package:ecomind_parents/features/iam/application/get_app_preferences_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_language_use_case.dart';
+import 'package:ecomind_parents/features/iam/application/set_theme_use_case.dart';
+import 'package:ecomind_parents/features/iam/domain/app_preferences_repository.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_dao.dart';
+import 'package:ecomind_parents/features/iam/infrastructure/app_preferences_repository_impl.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/app_preferences_view_model.dart';
+import 'package:ecomind_parents/features/iam/presentation/settings/settings_view_model.dart';
+import 'package:ecomind_parents/features/users/application/mark_notifications_shown_use_case.dart';
+import 'package:ecomind_parents/features/users/application/request_notification_permission_use_case.dart';
+import 'package:ecomind_parents/features/users/application/show_new_notifications_use_case.dart';
+import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
+import 'package:ecomind_parents/features/users/domain/shown_notification_repository.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/local_push_notifier.dart';
+import 'package:ecomind_parents/features/users/infrastructure/local/shown_notification_dao.dart';
+import 'package:ecomind_parents/features/users/infrastructure/shown_notification_repository_impl.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -123,6 +140,36 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesDao>(
+    () => AppPreferencesDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<AppPreferencesRepository>(
+    () => AppPreferencesRepositoryImpl(dao: getIt<AppPreferencesDao>()),
+  );
+
+  getIt.registerLazySingleton<GetAppPreferencesUseCase>(
+    () =>
+        GetAppPreferencesUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetLanguageUseCase>(
+    () => SetLanguageUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  getIt.registerLazySingleton<SetThemeUseCase>(
+    () => SetThemeUseCase(repository: getIt<AppPreferencesRepository>()),
+  );
+
+  // A single one: MaterialApp and the Settings screens share it
+  getIt.registerLazySingleton<AppPreferencesViewModel>(
+    () => AppPreferencesViewModel(
+      getAppPreferences: getIt<GetAppPreferencesUseCase>(),
+      setLanguage: getIt<SetLanguageUseCase>(),
+      setTheme: getIt<SetThemeUseCase>(),
+    ),
   );
 
   registerQuestsDependencies(getIt);
@@ -265,6 +312,11 @@ void setupDependencies() {
       getMyAchievements: getIt<GetMyAchievementsUseCase>(),
       getEquippedCosmetics: getIt<GetEquippedCosmeticsUseCase>(),
     ),
+  );
+
+  // Settings uses the sign out of the profile, which also clears its data
+  getIt.registerFactory<SettingsViewModel>(
+    () => SettingsViewModel(signOut: getIt<ProfileViewModel>().signOut),
   );
 
   getIt.registerFactory<EditProfileViewModel>(
@@ -475,6 +527,43 @@ void setupDependencies() {
     ),
   );
 
+  // Alerts of the phone (flutter_local_notifications)
+  getIt.registerLazySingleton<PushNotifier>(
+    () => LocalPushNotifier(
+      plugin: FlutterLocalNotificationsPlugin(),
+      sessions: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationDao>(
+    () => ShownNotificationDao(appDatabase: getIt<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<ShownNotificationRepository>(
+    () => ShownNotificationRepositoryImpl(dao: getIt<ShownNotificationDao>()),
+  );
+
+  getIt.registerLazySingleton<ShowNewNotificationsUseCase>(
+    () => ShowNewNotificationsUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<MarkNotificationsShownUseCase>(
+    () => MarkNotificationsShownUseCase(
+      shownRepository: getIt<ShownNotificationRepository>(),
+      sessionRepository: getIt<SessionRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<RequestNotificationPermissionUseCase>(
+    () => RequestNotificationPermissionUseCase(
+      pushNotifier: getIt<PushNotifier>(),
+    ),
+  );
+
   getIt.registerLazySingleton<GetVisibleNotificationsUseCase>(
     () => GetVisibleNotificationsUseCase(
       notificationRepository: getIt<NotificationRepository>(),
@@ -513,6 +602,11 @@ void setupDependencies() {
       getVisibleNotifications: getIt<GetVisibleNotificationsUseCase>(),
       markNotificationRead: getIt<MarkNotificationReadUseCase>(),
       markAllNotificationsRead: getIt<MarkAllNotificationsReadUseCase>(),
+      showNewNotifications: getIt<ShowNewNotificationsUseCase>(),
+      markNotificationsShown: getIt<MarkNotificationsShownUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
+      sessions: getIt<SessionRepository>(),
     ),
   );
 
@@ -521,6 +615,8 @@ void setupDependencies() {
       getPreferences: getIt<GetNotificationPreferencesUseCase>(),
       updatePreferences: getIt<UpdateNotificationPreferencesUseCase>(),
       getCurrentProfile: getIt<GetCurrentProfileUseCase>(),
+      requestNotificationPermission:
+          getIt<RequestNotificationPermissionUseCase>(),
     ),
   );
 

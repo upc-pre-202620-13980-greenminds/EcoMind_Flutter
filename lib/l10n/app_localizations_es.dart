@@ -2443,6 +2443,157 @@ class AppLocalizationsEs extends AppLocalizations {
   String eventParticipantLimit(int count, int total) {
     return 'Límite: $count/$total participantes';
   }
+
+  @override
+  String get settingsPreferences => 'Preferencias';
+
+  @override
+  String get settingsNotificationPreferences =>
+      'Preferencias de notificaciones';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsHelp => 'Ayuda';
+
+  @override
+  String get settingsLanguageDescription => 'Elige el idioma de la aplicación.';
+
+  @override
+  String get settingsThemeDescription => 'Elige cómo se ve EcoMind.';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSpanish => 'Español (Latinoamérica)';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsThemeSystem => 'Predeterminado del sistema';
+
+  @override
+  String get settingsSaveFailed =>
+      'No se pudo guardar tu preferencia. Inténtalo de nuevo.';
+
+  @override
+  String get settingsSigningOut => 'Cerrando sesión…';
+
+  @override
+  String get settingsSignOutFailed =>
+      'No se pudo eliminar tu sesión de este dispositivo. Inténtalo de nuevo.';
+
+  @override
+  String get settingsHelpSupport => 'Ayuda y soporte';
+
+  @override
+  String get helpSupportTitle => 'Ayuda y soporte';
+
+  @override
+  String get helpContactTitle => 'Contactar con soporte';
+
+  @override
+  String get helpContactDetails =>
+      'Si necesitas ayuda con tu cuenta o con EcoMind, elige cómo contactar al equipo.';
+
+  @override
+  String get supportEmail => 'Correo';
+
+  @override
+  String get supportPhone => 'Teléfono';
+
+  @override
+  String get supportCopy => 'Copiar';
+
+  @override
+  String get supportAppUnavailable =>
+      'No hay una aplicación disponible para abrir este contacto.';
+
+  @override
+  String get helpSupportQuestion => '¿Cómo podemos ayudarte?';
+
+  @override
+  String get faqTitle => 'Preguntas frecuentes';
+
+  @override
+  String get faqSubtitle => 'Respuestas organizadas por categoría';
+
+  @override
+  String get faqEmpty => 'No hay preguntas frecuentes disponibles';
+
+  @override
+  String get faqBackToQuestions => 'Volver a las preguntas';
+
+  @override
+  String get faqCategoryGettingStarted => 'Primeros pasos';
+
+  @override
+  String get faqCategoryEcopointsRanking => 'EcoPoints y ranking';
+
+  @override
+  String get faqCategoryGemsStore => 'Gemas y tienda';
+
+  @override
+  String get faqCategoryFamilyCommunity => 'Familia y comunidad';
+
+  @override
+  String get faqWhatIsEcoMindQuestion => '¿Qué es EcoMind?';
+
+  @override
+  String get faqWhatIsEcoMindAnswer =>
+      'EcoMind convierte hábitos sostenibles en misiones, aprendizaje y recompensas para ayudarte a cuidar el planeta.';
+
+  @override
+  String get faqCompleteQuestQuestion => '¿Cómo completo una misión?';
+
+  @override
+  String get faqCompleteQuestAnswer =>
+      'Entra a Misiones, selecciona una actividad, revisa sus instrucciones y completa cada objetivo. Al finalizar, confirma la misión para recibir tus EcoPoints.';
+
+  @override
+  String get faqEarnEcopointsQuestion => '¿Cómo gano EcoPoints?';
+
+  @override
+  String get faqEarnEcopointsAnswer =>
+      'Ganas EcoPoints completando misiones, actividades educativas y minijuegos. Prueba actividades diferentes para seguir aumentando tu puntuación.';
+
+  @override
+  String get faqRankingQuestion => '¿Quién aparece en el ranking?';
+
+  @override
+  String get faqRankingAnswer =>
+      'El ranking muestra participantes según el alcance y periodo elegidos: local, global, amistades o familias; diario, semanal, mensual o histórico.';
+
+  @override
+  String get faqGetGemsQuestion => '¿Cómo consigo gemas?';
+
+  @override
+  String get faqGetGemsAnswer =>
+      'Puedes obtener gemas mediante recompensas y paquetes disponibles en la tienda. Sirven para adquirir avatares, cosméticos y potenciadores.';
+
+  @override
+  String get faqCommunityEventQuestion =>
+      '¿Cómo participo en un evento comunitario?';
+
+  @override
+  String get faqCommunityEventAnswer =>
+      'Abre Comunidad, entra en Eventos, selecciona uno disponible y presiona Unirme. Allí podrás revisar sus detalles y participantes.';
+
+  @override
+  String get notificationsChannelName => 'Notificaciones de EcoMind';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Retos, materiales, logros y actividad de la comunidad.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
