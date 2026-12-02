@@ -2207,6 +2207,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invitationStatusJoined => '¡Tu amigo se unió!';
+
+  @override
+  String get profileShareSubject => 'Mi perfil de EcoMind';
+
+  @override
+  String profileShareText(String name, String role, int streak, int ecopoints) {
+    return '$name · $role en EcoMind\nDías de racha: $streak · EcoPoints: $ecopoints';
+  }
+
+  @override
+  String profileShareCode(String code) {
+    return 'Agrégame como amigo con mi código de invitación $code.';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

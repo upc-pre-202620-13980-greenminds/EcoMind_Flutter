@@ -2182,4 +2182,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invitationStatusJoined => 'Your friend joined!';
+
+  @override
+  String get profileShareSubject => 'My EcoMind profile';
+
+  @override
+  String profileShareText(String name, String role, int streak, int ecopoints) {
+    return '$name · $role on EcoMind\nDay streak: $streak · EcoPoints: $ecopoints';
+  }
+
+  @override
+  String profileShareCode(String code) {
+    return 'Add me as a friend with my invitation code $code.';
+  }
 }

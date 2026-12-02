@@ -670,5 +670,8 @@
   "invitationStatusNoResponseMessage": "Podrás enviar una nueva invitación\ndespués del periodo de espera de 7 días.",
   "invitationStatusJoinedSubtitle": "Se unió a EcoMind",
   "invitationStatusFriend": "Amigo",
-  "invitationStatusJoined": "¡Tu amigo se unió!"
+  "invitationStatusJoined": "¡Tu amigo se unió!",
+  "profileShareSubject": "Mi perfil de EcoMind",
+  "profileShareText": "{name} · {role} en EcoMind\nDías de racha: {streak} · EcoPoints: {ecopoints}",
+  "profileShareCode": "Agrégame como amigo con mi código de invitación {code}."
 }

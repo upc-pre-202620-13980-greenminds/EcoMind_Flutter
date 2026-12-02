@@ -3810,6 +3810,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your friend joined!'**
   String get invitationStatusJoined;
+
+  /// No description provided for @profileShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My EcoMind profile'**
+  String get profileShareSubject;
+
+  /// No description provided for @profileShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}'**
+  String profileShareText(String name, String role, int streak, int ecopoints);
+
+  /// No description provided for @profileShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend with my invitation code {code}.'**
+  String profileShareCode(String code);
 }
 
 class _AppLocalizationsDelegate

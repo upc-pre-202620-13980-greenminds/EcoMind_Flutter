@@ -1057,5 +1057,31 @@
   "invitationStatusNoResponseMessage": "You can send a new invitation\nafter the 7-day waiting period.",
   "invitationStatusJoinedSubtitle": "Joined EcoMind",
   "invitationStatusFriend": "Friend",
-  "invitationStatusJoined": "Your friend joined!"
+  "invitationStatusJoined": "Your friend joined!",
+  "profileShareSubject": "My EcoMind profile",
+  "profileShareText": "{name} · {role} on EcoMind\nDay streak: {streak} · EcoPoints: {ecopoints}",
+  "@profileShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "ecopoints": {
+        "type": "int"
+      }
+    }
+  },
+  "profileShareCode": "Add me as a friend with my invitation code {code}.",
+  "@profileShareCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }
