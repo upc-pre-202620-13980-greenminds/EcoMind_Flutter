@@ -42,8 +42,13 @@ class LanguagePage extends StatelessWidget {
                 ],
               ),
             ),
-            if (state.saveFailed)
+            if (state.languageSaveFailed) ...[
               SettingsErrorText(text: l10n.settingsSaveFailed),
+              TextButton(
+                onPressed: () => viewModel.selectLanguage(selected),
+                child: Text(l10n.profileTryAgain),
+              ),
+            ],
           ],
         );
       },

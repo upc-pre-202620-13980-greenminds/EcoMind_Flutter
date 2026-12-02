@@ -13,9 +13,14 @@ import 'package:flutter/material.dart';
 // EcoTopBar with the balances and the unread notifications of the parent;
 // used by the tabs and the secondary screens
 class MainTopBar extends StatelessWidget {
-  const new({super.key, this.isInsideInbox = false});
+  const new({
+    super.key,
+    this.isInsideInbox = false,
+    this.isInsideSettings = false,
+  });
   // True in the inbox and its preferences: the bell must not open another inbox
   final bool isInsideInbox;
+  final bool isInsideSettings;
 
   void openNotifications(
     BuildContext context,
@@ -55,6 +60,7 @@ class MainTopBar extends StatelessWidget {
       MaterialPageRoute(
         builder: (context) => NotificationPreferencesPage(
           viewModel: getIt<NotificationPreferencesViewModel>(),
+          isInsideSettings: true,
         ),
       ),
     );
@@ -79,7 +85,9 @@ class MainTopBar extends StatelessWidget {
           onNotificationsTap: isInsideInbox
               ? null
               : () => openNotifications(context, notificationsViewModel),
-          onSettingsTap: () => openSettings(context, notificationsViewModel),
+          onSettingsTap: isInsideSettings
+              ? null
+              : () => openSettings(context, notificationsViewModel),
         );
       },
     );

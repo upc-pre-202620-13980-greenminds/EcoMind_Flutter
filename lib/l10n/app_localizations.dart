@@ -4057,6 +4057,42 @@ abstract class AppLocalizations {
   /// **'Help & support'**
   String get helpSupportTitle;
 
+  /// No description provided for @helpContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get helpContactTitle;
+
+  /// No description provided for @helpContactDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'For help with your account or with EcoMind, choose a contact method.'**
+  String get helpContactDetails;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supportEmail;
+
+  /// No description provided for @supportPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get supportPhone;
+
+  /// No description provided for @supportCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get supportCopy;
+
+  /// No description provided for @supportAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No app is available to open this contact.'**
+  String get supportAppUnavailable;
+
   /// No description provided for @helpSupportQuestion.
   ///
   /// In en, this message translates to:

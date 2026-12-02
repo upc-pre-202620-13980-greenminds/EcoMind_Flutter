@@ -6,7 +6,8 @@ class AppPreferencesState {
     this.language,
     this.theme = AppTheme.system,
     this.isLoading = false,
-    this.saveFailed = false,
+    this.languageSaveFailed = false,
+    this.themeSaveFailed = false,
   });
 
   // Null follows the language of the phone
@@ -14,7 +15,8 @@ class AppPreferencesState {
   final AppTheme theme;
   final bool isLoading;
   // The choice is applied, but it could not be stored on the device
-  final bool saveFailed;
+  final bool languageSaveFailed;
+  final bool themeSaveFailed;
 
   // English uses en_US and Spanish es_419, as the ARB files of the application
   Locale? get locale => switch (language) {
@@ -29,18 +31,19 @@ class AppPreferencesState {
     AppTheme.system => ThemeMode.system,
   };
 
-  // The error is not kept by copyWith: a new change clears it
   AppPreferencesState copyWith({
     AppLanguage? language,
     AppTheme? theme,
     bool? isLoading,
-    bool? saveFailed,
+    bool? languageSaveFailed,
+    bool? themeSaveFailed,
   }) {
     return AppPreferencesState(
       language: language ?? this.language,
       theme: theme ?? this.theme,
       isLoading: isLoading ?? this.isLoading,
-      saveFailed: saveFailed ?? false,
+      languageSaveFailed: languageSaveFailed ?? this.languageSaveFailed,
+      themeSaveFailed: themeSaveFailed ?? this.themeSaveFailed,
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/domain/app_notification.dart';
 import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
@@ -18,26 +19,44 @@ class ShowNewNotificationsUseCase {
 
   Future<void> execute(
     List<AppNotification> notifications,
-    String languageTag,
-  ) async {
+    String languageTag, {
+    Session? expectedSession,
+  }) async {
     final session = await sessionRepository.getSession();
-    if (session == null || notifications.isEmpty) {
+    if (session == null ||
+        (expectedSession != null && !expectedSession.matches(session))) {
       return;
     }
-    final newest = notifications
-        .map((notification) => notification.id)
-        .reduce((a, b) => a > b ? a : b);
+    var newest = 0;
+    for (final notification in notifications) {
+      if (notification.id > newest) newest = notification.id;
+    }
     final lastShown = await shownRepository.getLastShownId(session.accountId);
-
-    // The first time nothing is shown, so an old inbox does not fill the phone with alerts
+    var checkpoint = lastShown;
     if (lastShown != null) {
-      for (final notification in notifications) {
-        if (!notification.isRead && notification.id > lastShown) {
-          await pushNotifier.show(notification, languageTag);
-        }
+      final pending =
+          notifications
+              .where((item) => !item.isRead && item.id > lastShown)
+              .toList()
+            ..sort((first, second) => first.id.compareTo(second.id));
+      for (final notification in pending) {
+        if (!session.matches(await sessionRepository.getSession())) return;
+        final handled = await pushNotifier.show(
+          notification,
+          languageTag,
+          session,
+        );
+        if (!handled) return;
+        await shownRepository.saveLastShownId(
+          session.accountId,
+          notification.id,
+        );
+        checkpoint = notification.id;
       }
     }
-    if (lastShown == null || newest > lastShown) {
+    // An empty first inbox establishes a baseline for the next alert.
+    if ((checkpoint == null || newest > checkpoint) &&
+        session.matches(await sessionRepository.getSession())) {
       await shownRepository.saveLastShownId(session.accountId, newest);
     }
   }

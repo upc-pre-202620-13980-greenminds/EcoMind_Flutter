@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ecomind_parents/features/gamification/progress/presentation/gamification_summary_page.dart';
 import 'package:ecomind_parents/features/gamification/progress/presentation/gamification_summary_view_model.dart';
 import 'package:ecomind_parents/features/gamification/rewards/presentation/reward_history_page.dart';
@@ -37,7 +39,7 @@ class MainPage extends StatefulWidget {
   State<MainPage> createState() => _MainPageState();
 }
 
-class _MainPageState extends State<MainPage> {
+class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   static const _rankingTabIndex = 1;
   static const _questsTabIndex = 2;
   static const _communityTabIndex = 4;
@@ -52,6 +54,7 @@ class _MainPageState extends State<MainPage> {
       getIt<NotificationsViewModel>();
   final StoreViewModel storeViewModel = getIt<StoreViewModel>();
   String? loadedLanguageTag;
+  Timer? _notificationRefresh;
 
   late final questsHomeViewModel = getIt<QuestsHomeViewModel>();
   late final questProgressViewModel = getIt<QuestProgressViewModel>();
@@ -100,6 +103,7 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     profileViewModel.addListener(onProfileChanged);
     familyViewModel.addListener(onFamilyChanged);
     notificationsViewModel.addListener(onNotificationsChanged);
@@ -115,10 +119,35 @@ class _MainPageState extends State<MainPage> {
       loadedLanguageTag = languageTag;
       notificationsViewModel.loadNotifications(languageTag);
     }
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (lifecycle == null || lifecycle == AppLifecycleState.resumed) {
+      _startNotificationRefresh();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _notificationRefresh?.cancel();
+      _notificationRefresh = null;
+      return;
+    }
+    if (loadedLanguageTag == null) return;
+    notificationsViewModel.refresh();
+    _startNotificationRefresh();
+  }
+
+  void _startNotificationRefresh() {
+    _notificationRefresh ??= Timer.periodic(const Duration(seconds: 30), (_) {
+      notificationsViewModel.refresh();
+    });
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _notificationRefresh?.cancel();
+    notificationsViewModel.stop();
     profileViewModel.removeListener(onProfileChanged);
     familyViewModel.removeListener(onFamilyChanged);
     notificationsViewModel.removeListener(onNotificationsChanged);

@@ -2349,6 +2349,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpSupportTitle => 'Ayuda y soporte';
 
   @override
+  String get helpContactTitle => 'Contactar con soporte';
+
+  @override
+  String get helpContactDetails =>
+      'Si necesitas ayuda con tu cuenta o con EcoMind, elige cómo contactar al equipo.';
+
+  @override
+  String get supportEmail => 'Correo';
+
+  @override
+  String get supportPhone => 'Teléfono';
+
+  @override
+  String get supportCopy => 'Copiar';
+
+  @override
+  String get supportAppUnavailable =>
+      'No hay una aplicación disponible para abrir este contacto.';
+
+  @override
   String get helpSupportQuestion => '¿Cómo podemos ayudarte?';
 
   @override

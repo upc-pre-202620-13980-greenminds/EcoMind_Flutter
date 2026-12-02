@@ -9,6 +9,9 @@ class Session {
     required this.accountId,
   });
 
+  bool matches(Session? other) =>
+      accountId == other?.accountId && accessToken == other?.accessToken;
+
   bool isExpired(DateTime now) {
     return !now.isBefore(expiresAt);
   }

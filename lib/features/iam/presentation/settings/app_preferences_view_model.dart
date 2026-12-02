@@ -20,6 +20,9 @@ class AppPreferencesViewModel extends ChangeNotifier {
 
   AppPreferencesState _state = AppPreferencesState();
   AppPreferencesState get state => _state;
+  Future<void> _pendingSave = Future<void>.value();
+  int _languageRevision = 0;
+  int _themeRevision = 0;
 
   // Called once in main(), before the first screen
   Future<void> load() async {
@@ -40,27 +43,46 @@ class AppPreferencesViewModel extends ChangeNotifier {
   }
 
   // The change is shown at once; then it is stored for the next start
-  Future<void> selectLanguage(AppLanguage language) async {
-    _state = _state.copyWith(language: language);
-    notifyListeners();
-
-    try {
-      await setLanguage.execute(language);
-    } catch (e) {
-      _state = _state.copyWith(saveFailed: true);
-      notifyListeners();
-    }
+  Future<void> selectLanguage(AppLanguage language) {
+    final revision = ++_languageRevision;
+    _state = _state.copyWith(language: language, languageSaveFailed: false);
+    return _save(() => setLanguage.execute(language), () {
+      if (revision == _languageRevision) {
+        _state = _state.copyWith(languageSaveFailed: true);
+        notifyListeners();
+      }
+    });
   }
 
-  Future<void> selectTheme(AppTheme theme) async {
-    _state = _state.copyWith(theme: theme);
-    notifyListeners();
+  Future<void> selectTheme(AppTheme theme) {
+    final revision = ++_themeRevision;
+    _state = _state.copyWith(theme: theme, themeSaveFailed: false);
+    return _save(() => setTheme.execute(theme), () {
+      if (revision == _themeRevision) {
+        _state = _state.copyWith(themeSaveFailed: true);
+        notifyListeners();
+      }
+    });
+  }
 
+  Future<void> _save(Future<void> Function() write, VoidCallback onFailure) {
+    final saving = _saveAfter(_pendingSave, write, onFailure);
+    _pendingSave = saving;
+    notifyListeners();
+    return saving;
+  }
+
+  Future<void> _saveAfter(
+    Future<void> previous,
+    Future<void> Function() write,
+    VoidCallback onFailure,
+  ) async {
+    // A slow write from an earlier selection must finish before the next one.
+    await previous;
     try {
-      await setTheme.execute(theme);
-    } catch (e) {
-      _state = _state.copyWith(saveFailed: true);
-      notifyListeners();
+      await write();
+    } catch (_) {
+      onFailure();
     }
   }
 }

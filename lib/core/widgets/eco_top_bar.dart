@@ -13,7 +13,7 @@ class EcoTopBar extends StatelessWidget {
   });
   // Null inside the inbox: the bell is shown but does not open anything
   final VoidCallback? onNotificationsTap;
-  final VoidCallback onSettingsTap;
+  final VoidCallback? onSettingsTap;
   // Null while the profile is not loaded: the counters are hidden
   final int? gemBalance;
   final int? streak;
@@ -86,7 +86,7 @@ class EcoTopBar extends StatelessWidget {
                     tooltip: unreadNotifications > 0
                         ? l10n.topBarNotificationsUnread(unreadNotifications)
                         : l10n.topBarNotifications,
-                    icon: bell(context),
+                    icon: ExcludeSemantics(child: bell(context)),
                   )
                 else
                   // Inside the inbox the bell has no action, so it is not a button
@@ -99,16 +99,17 @@ class EcoTopBar extends StatelessWidget {
                       child: Center(child: bell(context)),
                     ),
                   ),
-                IconButton(
-                  onPressed: onSettingsTap,
-                  tooltip: l10n.topBarSettings,
-                  icon: Image.asset(
-                    'assets/images/ic_settings.png',
-                    width: 24,
-                    height: 24,
-                    excludeFromSemantics: true,
+                if (onSettingsTap != null)
+                  IconButton(
+                    onPressed: onSettingsTap,
+                    tooltip: l10n.topBarSettings,
+                    icon: Image.asset(
+                      'assets/images/ic_settings.png',
+                      width: 24,
+                      height: 24,
+                      excludeFromSemantics: true,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

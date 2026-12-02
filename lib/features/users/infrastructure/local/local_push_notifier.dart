@@ -1,8 +1,11 @@
+import 'package:ecomind_parents/features/iam/domain/session.dart';
+import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/domain/app_notification.dart';
 import 'package:ecomind_parents/features/users/domain/push_notifier.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 // Alerts of the phone with flutter_local_notifications. Same channel as the
@@ -12,7 +15,9 @@ class LocalPushNotifier implements PushNotifier {
 
   final FlutterLocalNotificationsPlugin plugin;
 
-  new({required this.plugin});
+  final SessionRepository sessions;
+
+  new({required this.plugin, required this.sessions});
 
   Future<bool?>? _initialization;
 
@@ -38,11 +43,23 @@ class LocalPushNotifier implements PushNotifier {
     }
     await _initialize();
     // Android shows the dialog only from version 13 and until the parent answers
-    await plugin
+    final android = plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
+        >();
+    if (android != null) {
+      final locale = WidgetsBinding.instance.platformDispatcher.locale;
+      final l10n = lookupAppLocalizations(_localeOf(locale.languageCode));
+      await android.createNotificationChannel(
+        AndroidNotificationChannel(
+          _channelId,
+          l10n.notificationsChannelName,
+          description: l10n.notificationsChannelDescription,
+          importance: Importance.defaultImportance,
+        ),
+      );
+      await android.requestNotificationsPermission();
+    }
     await plugin
         .resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin
@@ -51,9 +68,13 @@ class LocalPushNotifier implements PushNotifier {
   }
 
   @override
-  Future<void> show(AppNotification notification, String languageTag) async {
+  Future<bool> show(
+    AppNotification notification,
+    String languageTag,
+    Session session,
+  ) async {
     if (kIsWeb) {
-      return;
+      return true;
     }
     await _initialize();
 
@@ -64,10 +85,11 @@ class LocalPushNotifier implements PushNotifier {
           AndroidFlutterLocalNotificationsPlugin
         >();
     if (android != null && await android.areNotificationsEnabled() != true) {
-      return;
+      return true;
     }
 
     final l10n = lookupAppLocalizations(_localeOf(languageTag));
+    if (!session.matches(await sessions.getSession())) return false;
     try {
       await plugin.show(
         id: notification.id,
@@ -82,12 +104,15 @@ class LocalPushNotifier implements PushNotifier {
             priority: Priority.defaultPriority,
             styleInformation: BigTextStyleInformation(notification.message),
             autoCancel: true,
+            onlyAlertOnce: true,
+            visibility: NotificationVisibility.private,
           ),
           iOS: const DarwinNotificationDetails(),
         ),
       );
-    } catch (e) {
-      // The permission was removed while the app was open
+      return true;
+    } on PlatformException {
+      return false;
     }
   }
 

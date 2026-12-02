@@ -24,11 +24,48 @@ void main() {
   });
 
   group('ShowNewNotificationsUseCase', () {
+    test('no further alerts after signing out during a batch', () async {
+      final sessions = _SessionRepositoryFake();
+      final active = await sessions.getSession();
+      shown.lastShown[7] = 3;
+      notifier.afterPost = () {
+        sessions.loggedOut = true;
+      };
+      final alerts = ShowNewNotificationsUseCase(
+        pushNotifier: notifier,
+        shownRepository: shown,
+        sessionRepository: sessions,
+      );
+      await alerts.execute(
+        [_notification(4), _notification(5)],
+        'en',
+        expectedSession: active,
+      );
+      expect(notifier.shownIds, [4]);
+      expect(shown.lastShown[7], 4);
+      sessions.loggedOut = false;
+      notifier.afterPost = null;
+      await alerts.execute(
+        [_notification(5), _notification(4)],
+        'en',
+        expectedSession: active,
+      );
+      expect(notifier.shownIds, [4, 5]);
+    });
     test('the first time only remembers the newest one', () async {
       await useCase.execute([_notification(3), _notification(5)], 'en');
 
       expect(notifier.shownIds, isEmpty);
       expect(shown.lastShown[7], 5);
+    });
+
+    test('an empty inbox still allows the first new alert', () async {
+      await useCase.execute([], 'en');
+      expect(shown.lastShown[7], 0);
+
+      await useCase.execute([_notification(1)], 'en');
+
+      expect(notifier.shownIds, [1]);
     });
 
     test('shows only the unread ones newer than the last alert', () async {
@@ -74,13 +111,20 @@ AppNotification _notification(int id, {bool isRead = false}) {
 
 class _PushNotifierFake implements PushNotifier {
   final List<int> shownIds = [];
+  void Function()? afterPost;
 
   @override
   Future<void> requestPermission() async {}
 
   @override
-  Future<void> show(AppNotification notification, String languageTag) async {
+  Future<bool> show(
+    AppNotification notification,
+    String languageTag,
+    Session session,
+  ) async {
     shownIds.add(notification.id);
+    afterPost?.call();
+    return true;
   }
 }
 
@@ -97,8 +141,10 @@ class _ShownNotificationRepositoryFake implements ShownNotificationRepository {
 }
 
 class _SessionRepositoryFake implements SessionRepository {
+  bool loggedOut = false;
   @override
   Future<Session?> getSession() async {
+    if (loggedOut) return null;
     return Session(
       accessToken: 'token',
       expiresAt: DateTime(2100),
