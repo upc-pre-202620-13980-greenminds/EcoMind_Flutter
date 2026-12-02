@@ -8,6 +8,10 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import '../domain/community.dart';
+import '../domain/community_event_repository.dart';
+import '../domain/event_participation.dart';
+import '../domain/event_chat.dart';
+import 'mappers/event_mapper.dart';
 import '../domain/community_goal_repository.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
@@ -18,11 +22,119 @@ import '../domain/new_topic_community.dart';
 import 'mappers/community_mapper.dart';
 
 class CommunityRepository
-    implements CommunityDirectoryRepository, CommunityGoalRepository {
+    implements
+        CommunityDirectoryRepository,
+        CommunityGoalRepository,
+        CommunityEventRepository {
   CommunityRepository({required SessionRepository sessionRepository})
     : _sessions = sessionRepository;
 
   final SessionRepository _sessions;
+
+  @override
+  Future<bool> canCreateEvents() => canCreateTopicCommunity();
+
+  @override
+  Future<String> uploadEventImage(CommunityIcon image) =>
+      uploadCommunityIcon(image);
+
+  @override
+  Future<CommunityEvent> createEvent(NewCommunityEvent event) async =>
+      eventFromJson(
+        await _request(
+          '/Events',
+          post: true,
+          body: {
+            'community_id': event.communityId,
+            'name': event.name,
+            'description': event.description.isEmpty ? null : event.description,
+            'date': event.date,
+            'start_time': event.startTime,
+            'location': event.location.isEmpty ? null : event.location,
+            'latitude': event.latitude,
+            'longitude': event.longitude,
+            'capacity': event.capacity,
+            'image_url': event.imageUrl,
+          },
+        ) as Map<String, dynamic>,
+      );
+
+  @override
+  Future<List<EventParticipation>> getEventParticipation({
+    int? communityId,
+  }) async {
+    final data = await _request(
+      communityId == null ? '/Events/Mine' : '/Events/Participation',
+      query: communityId == null ? null : {'community_id': '$communityId'},
+    );
+    return (data as List)
+        .map((item) => participationFromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  @override
+  Future<void> registerForEvent(int eventId, {int? familyId}) async {
+    await _request(
+      '/Events/$eventId/Registrations',
+      post: true,
+      body: {
+        'registration_type': familyId == null ? 'INDIVIDUAL' : 'FAMILY',
+        'family_id': ?familyId,
+      },
+    );
+  }
+
+  @override
+  Future<void> leaveEvent(int eventId) async {
+    await _request('/Events/$eventId/Registrations/me', delete: true);
+  }
+
+  @override
+  Future<void> cancelEventGroup(int eventId, int registrationId) async {
+    await _request(
+      '/Events/$eventId/Registrations/$registrationId/cancel',
+      patch: true,
+    );
+  }
+
+  @override
+  Future<void> deleteEvent(int eventId) async {
+    await _request('/Events/$eventId', delete: true);
+  }
+
+  Future<EventChatPageData> getEventMessages(int eventId, int afterId) async {
+    final json = await _request(
+      '/Events/$eventId/Chat/Messages',
+      query: {'after_id': '$afterId'},
+    ) as Map<String, dynamic>;
+    return EventChatPageData(
+      authorId: (json['author_id'] as num).toInt(),
+      expiresAt: DateTime.parse(json['expires_at'] as String).toUtc(),
+      messages: (json['messages'] as List)
+          .map((item) => _chatMessage(item as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  Future<EventChatMessage> sendEventMessage(
+    int eventId,
+    String text,
+    String clientId,
+  ) async => _chatMessage(
+    await _request(
+      '/Events/$eventId/Chat/Messages',
+      post: true,
+      body: {'text': text, 'client_id': clientId},
+    ) as Map<String, dynamic>,
+  );
+
+  EventChatMessage _chatMessage(Map<String, dynamic> json) => EventChatMessage(
+    id: (json['id'] as num).toInt(),
+    senderName: json['sender_name'] as String,
+    senderId: (json['sender_id'] as num).toInt(),
+    text: json['text'] as String,
+    isMine: json['is_mine'] as bool,
+  );
 
   Future<CommunityDirectory> getDirectory(String locality) async {
     final results = await Future.wait<Object?>([
@@ -336,6 +448,7 @@ class CommunityRepository
     Map<String, String>? query,
     bool post = false,
     bool delete = false,
+    bool patch = false,
     Map<String, dynamic>? body,
     Session? requestSession,
   }) async {
@@ -351,6 +464,8 @@ class CommunityRepository
     final response =
         await (delete
                 ? http.delete(uri, headers: headers)
+                : patch
+                ? http.patch(uri, headers: headers)
                 : post
                 ? http.post(
                     uri,

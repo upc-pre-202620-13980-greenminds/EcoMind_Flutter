@@ -1,0 +1,325 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:ecomind_parents/features/community/application/community_event_use_cases.dart';
+import 'package:ecomind_parents/features/community/domain/community.dart';
+import 'package:ecomind_parents/features/community/domain/community_goal_repository.dart';
+import 'package:ecomind_parents/features/community/domain/community_icon.dart';
+import 'package:ecomind_parents/features/community/domain/event_participation.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/presentation/create_event/create_event_view_model.dart';
+import 'package:ecomind_parents/features/community/presentation/local_community_page.dart';
+import 'package:ecomind_parents/features/iam/domain/session.dart';
+import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
+import 'package:ecomind_parents/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+void main() {
+  test('Mine is global and retains external family participation', () async {
+    final remote = CommunityRepository(sessionRepository: _Sessions());
+    await http.runWithClient(
+      () async {
+        final items = await remote.getEventParticipation();
+        expect(items.single.joined, isTrue);
+        expect(items.single.creator, isFalse);
+        expect(items.single.communityName, 'Other community');
+        expect(items.single.totalCapacity, 16);
+        expect(items.single.event.availablePlaces, 13);
+      },
+      () => MockClient((request) async {
+        expect(request.url.path, '/api/v1/Community/Events/Mine');
+        expect(request.url.queryParameters, isEmpty);
+        expect(request.headers['Authorization'], 'Bearer synthetic');
+        return http.Response(jsonEncode([_participationJson()]), 200);
+      }),
+    );
+  });
+
+  test(
+    'creation posts total capacity once without a second registration',
+    () async {
+      final remote = CommunityRepository(sessionRepository: _Sessions());
+      final requests = <http.Request>[];
+      await http.runWithClient(
+        () async {
+          await remote.createEvent(
+            const NewCommunityEvent(
+              communityId: 7,
+              name: 'Cleanup',
+              description: '',
+              date: '2027-01-10',
+              startTime: '16:45:00',
+              location: '',
+              latitude: -13.51806,
+              longitude: -71.96222,
+              capacity: 16,
+            ),
+          );
+          expect(requests, hasLength(1));
+          final body = jsonDecode(requests.single.body) as Map<String, dynamic>;
+          expect(body['capacity'], 16);
+          expect(body.containsKey('user_id'), isFalse);
+          expect(body.containsKey('author_id'), isFalse);
+          expect(body['start_time'], '16:45:00');
+        },
+        () => MockClient((request) async {
+          requests.add(request);
+          expect(request.method, 'POST');
+          expect(request.url.path, '/api/v1/Community/Events');
+          return http.Response(jsonEncode(_eventJson()), 201);
+        }),
+      );
+    },
+  );
+
+  test('community list uses personalized participation', () async {
+    final remote = CommunityRepository(sessionRepository: _Sessions());
+    await http.runWithClient(
+      () => remote.getEventParticipation(communityId: 7),
+      () => MockClient((request) async {
+        expect(request.url.path, '/api/v1/Community/Events/Participation');
+        expect(request.url.queryParameters, {'community_id': '7'});
+        return http.Response('[]', 200);
+      }),
+    );
+  });
+
+  test('a child cannot submit a creation', () async {
+    final api = _Events()..parent = false;
+    final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+    addTearDown(vm.dispose);
+    await vm.checkPermission();
+    await _submit(vm);
+    expect(api.creations, 0);
+  });
+
+  test('invalid coordinates and capacity cannot reach the API', () async {
+    final api = _Events();
+    final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+    addTearDown(vm.dispose);
+    await vm.checkPermission();
+    await _submit(vm, latitude: 'NaN');
+    expect(vm.validation, EventFormError.coordinates);
+    await _submit(vm, capacity: '0');
+    expect(vm.validation, EventFormError.capacity);
+    expect(api.creations, 0);
+  });
+
+  test(
+    'double submit is ignored and an uploaded image survives a failed POST',
+    () async {
+      final api = _Events()..failCreation = true;
+      final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+      addTearDown(vm.dispose);
+      await vm.checkPermission();
+      vm.selectImage(
+        CommunityIcon(Uint8List.fromList([137, 80, 78, 71, 13, 10, 26, 10])),
+      );
+      await _submit(vm);
+      expect(vm.error, isNotNull);
+      expect(api.uploads, 1);
+      api.failCreation = false;
+      api.pending = Completer<void>();
+      final saving = _submit(vm);
+      await _submit(vm);
+      expect(api.creations, 2);
+      expect(api.uploads, 1);
+      api.pending!.complete();
+      await saving;
+      expect(vm.created, isNotNull);
+      expect(api.lastCreated!.imageUrl, 'https://example.test/event.png');
+    },
+  );
+
+  testWidgets(
+    'create form finishes in global My events with the creator registered',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final api = _Events();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: LocalCommunityPage(
+              community: const Community(
+                id: 7,
+                name: 'Cusco Green Community',
+                description: '',
+                locality: 'Cusco',
+              ),
+              repository: api,
+              onBack: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('+ Create'));
+      await tester.pumpAndSettle();
+      for (final entry in {
+        'Event name': 'Cleanup',
+        'Limit': '16',
+        'Description': 'Clean a park',
+        'Date': '2027-01-10',
+        'Time': '16:45',
+        'Address': 'Paseo de los Héroes 570',
+        'Latitude': '-13.51806',
+        'Longitude': '-71.96222',
+      }.entries) {
+        final field = find.byKey(ValueKey(entry.key));
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+        tester.widget<TextField>(field).controller!.text = entry.value;
+      }
+      final submit = find.widgetWithText(FilledButton, 'Create event');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(api.creations, 1);
+      expect(api.queries.last, isNull);
+      await tester.ensureVisible(find.text('Cleanup'));
+      expect(find.text('Participants: 1 of 16'), findsOneWidget);
+      expect(find.text('Delete'), findsOneWidget);
+      expect(find.text('Chat'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+    variant: TargetPlatformVariant({TargetPlatform.windows}),
+  );
+}
+
+Future<void> _submit(
+  CreateEventViewModel vm, {
+  String latitude = '-13.51806',
+  String capacity = '16',
+}) => vm.submit(
+  name: 'Cleanup',
+  capacity: capacity,
+  description: '',
+  date: '2027-01-10',
+  time: '16:45',
+  address: '',
+  latitude: latitude,
+  longitude: '-71.96222',
+);
+
+Map<String, dynamic> _eventJson() => {
+  'id': 8,
+  'community_id': 99,
+  'author_id': 2,
+  'name': 'Cleanup',
+  'description': '',
+  'location': '',
+  'date': '2027-01-10',
+  'start_time': '16:45:00',
+  'capacity': 13,
+};
+
+Map<String, dynamic> _participationJson() => {
+  'event': _eventJson(),
+  'community_name': 'Other community',
+  'creator_name': 'Parent',
+  'participant_count': 3,
+  'total_capacity': 16,
+  'joined': true,
+  'creator': false,
+  'can_cancel_group': false,
+  'chat_available': true,
+  'chat_expires_at': '2027-01-11T21:45:00Z',
+  'registration_id': 10,
+  'family_id': null,
+};
+
+class _Sessions implements SessionRepository {
+  @override
+  Future<Session?> getSession() async => Session(
+    accessToken: 'synthetic',
+    accountId: 1,
+    expiresAt: DateTime.now().add(const Duration(hours: 1)),
+  );
+  @override
+  Future<void> saveSession(Session session) async {}
+  @override
+  Future<void> clearSession() async {}
+}
+
+class _Events extends CommunityRepository {
+  _Events() : super(sessionRepository: _Sessions());
+  bool parent = true;
+  bool failCreation = false;
+  int creations = 0;
+  int uploads = 0;
+  Completer<void>? pending;
+  NewCommunityEvent? lastCreated;
+  final queries = <int?>[];
+
+  @override
+  Future<bool> canCreateEvents() async => parent;
+  @override
+  Future<CommunityEvent> createEvent(NewCommunityEvent event) async {
+    creations++;
+    lastCreated = event;
+    if (failCreation) throw StateError('Failed');
+    if (pending != null) await pending!.future;
+    return const CommunityEvent(
+      id: 8,
+      name: 'Cleanup',
+      description: '',
+      location: '',
+      availablePlaces: 15,
+    );
+  }
+
+  @override
+  Future<String> uploadEventImage(CommunityIcon image) async {
+    uploads++;
+    return 'https://example.test/event.png';
+  }
+
+  @override
+  Future<List<EventParticipation>> getEventParticipation({
+    int? communityId,
+  }) async {
+    queries.add(communityId);
+    if (creations == 0) return [];
+    return [
+      EventParticipation(
+        event: const CommunityEvent(
+          id: 8,
+          name: 'Cleanup',
+          description: '',
+          location: '',
+          availablePlaces: 15,
+        ),
+        communityName: 'Cusco Green Community',
+        participantCount: 1,
+        totalCapacity: 16,
+        joined: true,
+        creator: true,
+        canCancelGroup: false,
+        chatAvailable: true,
+        chatExpiresAt: DateTime.now().toUtc().add(const Duration(days: 1)),
+      ),
+    ];
+  }
+
+  @override
+  Future<CommunityGoalPanel> getGoalPanel(int communityId) async =>
+      const CommunityGoalPanel(
+        goal: null,
+        canCreate: false,
+        joined: false,
+        otherGoalActive: false,
+        memberCount: 1,
+        targetPreview: 10,
+      );
+}

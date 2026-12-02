@@ -1,3 +1,5 @@
+import 'package:ecomind_parents/features/community/domain/event_participation.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -399,7 +401,9 @@ class _PageGoals extends CommunityRepository {
   Future<CommunityGoalPanel> getGoalPanel(int communityId) =>
       api.getGoalPanel(communityId);
   @override
-  Future<List<CommunityEvent>> getEvents(int communityId) async => [];
+  Future<List<EventParticipation>> getEventParticipation({
+    int? communityId,
+  }) async => [];
   @override
   Future<bool> canCreateTopicCommunity() async => false;
 }

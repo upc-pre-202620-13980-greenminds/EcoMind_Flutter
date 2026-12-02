@@ -14,6 +14,7 @@ import 'community_directory_card.dart';
 import 'community_join_dialog.dart';
 import 'community_leave_dialog.dart';
 import 'local_community_page.dart';
+import 'my_events_page.dart';
 import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
 
@@ -44,6 +45,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   Community? _localCommunity;
   bool _leaving = false;
   bool _isCreating = false;
+  bool _creatingEvent = false;
+  bool _showMyEvents = false;
   bool _detectingLocality = false;
   LocalityFailure? _localityFailure;
   int _localityRequest = 0;
@@ -368,19 +371,32 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   @override
   Widget build(BuildContext context) {
     final selected = _selected;
+    final creatingEvent = _creatingEvent;
 
     return PopScope(
       canPop:
-          !_leaving && !_isCreating && (selected == null || !selected.isTopic),
+          !_leaving &&
+          !_isCreating &&
+          !_creatingEvent &&
+          !_showMyEvents &&
+          (selected == null || !selected.isTopic),
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        if (_isCreating) {
+        if (creatingEvent) return;
+        if (_showMyEvents) {
+          setState(() => _showMyEvents = false);
+        } else if (_isCreating) {
           _closeCreation();
         } else if (_selected?.isTopic == true) {
           _backToDirectory();
         }
       },
-      child: _isCreating
+      child: _showMyEvents
+          ? MyEventsPage(
+              repository: widget.repository,
+              onBack: () => setState(() => _showMyEvents = false),
+            )
+          : _isCreating
           ? CreateCommunityPage(
               viewModel: _createViewModel!,
               onCancel: _closeCreation,
@@ -395,6 +411,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                 community: selected,
                 repository: widget.repository,
                 isActive: widget.isActive,
+                onCreatingChanged: (value) =>
+                    setState(() => _creatingEvent = value),
                 onBack: _backToDirectory,
                 onLocal: () => _showDirectory(false),
                 onMore: () => _showDirectory(true),
@@ -423,7 +441,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () => communityComingSoon(context),
+                onPressed: () => setState(() => _showMyEvents = true),
                 style: TextButton.styleFrom(
                   foregroundColor: communityPrimary,
                   minimumSize: const Size(0, 30),
