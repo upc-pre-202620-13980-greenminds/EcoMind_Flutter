@@ -1,0 +1,263 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../application/get_quest_details_use_case.dart';
+import '../application/start_quest_use_case.dart';
+import '../application/submit_quest_activity_use_case.dart';
+import '../application/complete_quest_use_case.dart';
+import '../domain/quest.dart';
+import '../domain/quest_exception.dart';
+import 'quest_details_state.dart';
+import 'quest_load_state.dart';
+
+class QuestDetailsViewModel extends ChangeNotifier {
+  QuestDetailsViewModel({
+    required this.quest,
+    this.initialAssignmentId,
+    required this.getDetails,
+    required this.startQuest,
+    required this.submitActivity,
+    required this.completeQuest,
+  }) {
+    _assignmentId = initialAssignmentId;
+    _stage = initialAssignmentId == null || quest.type == 'MINIGAME'
+        ? QuestStage.detail
+        : QuestStage.activities;
+  }
+  final Quest quest;
+  final int? initialAssignmentId;
+  final GetQuestDetailsUseCase getDetails;
+  final StartQuestUseCase startQuest;
+  final SubmitQuestActivityUseCase submitActivity;
+  final CompleteQuestUseCase completeQuest;
+  int? _assignmentId;
+  late QuestStage _stage;
+  QuestDetails? _details;
+  bool _busy = false,
+      _error = false,
+      _finishAttempted = false,
+      _disposed = false;
+  QuestError? _failure;
+  ({int activityId, bool checked})? _pendingCheck;
+  final _drafts = <int, String>{};
+  Timer? _autosave;
+  bool get isActive => !_disposed;
+  QuestDetailsState get state => QuestDetailsState(
+    stage: _stage,
+    details: _details,
+    isBusy: _busy,
+    error: _error ? _failure ?? QuestError.unknown : null,
+    finishAttempted: _finishAttempted,
+    pendingCheck: _pendingCheck,
+  );
+  void _update(VoidCallback action) {
+    if (_disposed) return;
+    action();
+    notifyListeners();
+  }
+
+  Future<void> initialize() async {
+    if (initialAssignmentId != null && quest.type != 'MINIGAME') {
+      await _run(_load);
+    }
+  }
+
+  Future<void> refresh() => _run(_load);
+  Future<void> start() => _start();
+  Future<void> retry() => _retry();
+  void showSavedActivities() => _update(() => _stage = QuestStage.activities);
+  Future<void> submit(int id, Map<String, Object> value) => _submit(id, value);
+  bool get supportsActivities => _supportsActivities;
+  bool get canWrite => _canWrite;
+  String answer(QuestActivity activity) => _answer(activity);
+  bool validAnswer(QuestActivity activity) => _validAnswer(activity);
+  void editAnswer(QuestActivity activity, String value) {
+    if (!_canWrite || activity.assignmentId == null) return;
+    _update(() => _drafts[activity.assignmentId!] = value);
+    _scheduleAutosave();
+  }
+
+  bool get hasIncompleteAnswers =>
+      _canWrite && _written.any((a) => !_validAnswer(a));
+  bool get canFinish =>
+      (quest.type == 'FAMILY' ||
+          _details?.assignment?.status == 'READY_TO_COMPLETE') &&
+      (_details?.assignment?.progress ?? 0) >= 100 &&
+      _supportsActivities &&
+      _details!.activities.every((a) => a.isComplete) &&
+      (!_canWrite || !_written.any(_needsSave));
+  Future<bool> finish() async {
+    if (_busy || _error) return false;
+    if (hasIncompleteAnswers) {
+      _update(() => _finishAttempted = true);
+      return false;
+    }
+    if (!canFinish) return false;
+    if (quest.type == 'FAMILY') return true;
+    await _finish(_details!.assignment!);
+    return false;
+  }
+
+  bool backToDetails() {
+    if (_stage != QuestStage.activities || initialAssignmentId != null) {
+      return false;
+    }
+    _autosave?.cancel();
+    _update(() => _stage = QuestStage.detail);
+    return true;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _autosave?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load({QuestAssignment? knownAssignment}) async {
+    final details = await getDetails.execute(
+      quest,
+      assignmentId: _assignmentId,
+      knownAssignment: knownAssignment,
+    );
+    if (isActive) _update(() => _details = details);
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy || _disposed) return;
+    _update(() {
+      _busy = true;
+      _error = false;
+    });
+    try {
+      await action();
+    } catch (error) {
+      if (isActive) {
+        _update(() {
+          _error = true;
+          _failure = questErrorFor(error);
+        });
+      }
+    } finally {
+      if (isActive) {
+        _update(() => _busy = false);
+        _scheduleAutosave();
+      }
+    }
+  }
+
+  Future<void> _start() => _run(() async {
+    if (_details == null) await _load();
+    if (!isActive) return;
+    if (!_supportsActivities) return;
+    final previous = _details?.assignment;
+    if (previous?.isPending == true) {
+      _assignmentId = previous!.id;
+      _update(() => _stage = QuestStage.activities);
+      return;
+    }
+    // Re-read the assignment on retry if creating it timed out.
+    _update(() => _details = null);
+    final assignment = await startQuest.execute(quest.id);
+    if (!isActive) return;
+    _assignmentId = assignment.id;
+    await _load(knownAssignment: assignment);
+    if (!isActive) return;
+    _drafts.clear();
+    _finishAttempted = false;
+    _update(() => _stage = QuestStage.activities);
+  });
+
+  bool get _canWrite =>
+      _stage == QuestStage.activities &&
+      _details?.assignment?.isPending == true &&
+      _details?.assignment?.collaborativeSessionId == null &&
+      (quest.type == 'ACTIVITIES' || quest.type == 'DAILY_QUEST');
+
+  String _answer(QuestActivity activity) =>
+      _drafts[activity.assignmentId] ?? activity.response ?? '';
+
+  bool _validAnswer(QuestActivity activity) =>
+      _answer(activity).trim().runes.length >= activity.minCharacters;
+
+  Iterable<QuestActivity> get _written => (_details?.activities ?? []).where(
+    (activity) => activity.type == 'WRITE' && activity.assignmentId != null,
+  );
+
+  bool _needsSave(QuestActivity activity) =>
+      _drafts.containsKey(activity.assignmentId) &&
+      _validAnswer(activity) &&
+      _answer(activity).trim() != activity.response;
+
+  void _scheduleAutosave() {
+    _autosave?.cancel();
+    if (!_canWrite || _busy || _error || !_written.any(_needsSave)) return;
+    _autosave = Timer(const Duration(milliseconds: 700), () {
+      final activity = _written.firstWhere(_needsSave);
+      _submit(activity.assignmentId!, {'text': _answer(activity).trim()});
+    });
+  }
+
+  Future<void> _submit(int activityId, Map<String, Object> value) =>
+      _run(() async {
+        final details = _details!;
+        final checked = value['checked'];
+        if (checked is bool) {
+          _update(
+            () => _pendingCheck = (activityId: activityId, checked: checked),
+          );
+        }
+        try {
+          final saved = await submitActivity.execute(activityId, value);
+          if (!isActive) return;
+          _update(() {
+            _details = (
+              assignment: saved.assignment,
+              activities: [
+                for (final activity in details.activities)
+                  if (activity.assignmentId == activityId)
+                    QuestActivity(
+                      description: activity.description,
+                      type: activity.type,
+                      assignmentId: activityId,
+                      isComplete: saved.isComplete,
+                      minCharacters: activity.minCharacters,
+                      response: saved.response,
+                    )
+                  else
+                    activity,
+              ],
+            );
+          });
+        } finally {
+          if (isActive) _update(() => _pendingCheck = null);
+        }
+      });
+
+  Future<void> _finish(QuestAssignment assignment) => _run(() async {
+    await completeQuest.execute(assignment.id);
+    if (isActive) _update(() => _stage = QuestStage.finished);
+  });
+
+  Future<void> _retry() => _run(() async {
+    await _load();
+    if (isActive &&
+        _stage == QuestStage.activities &&
+        _details?.assignment?.status == 'COMPLETED' &&
+        _details?.assignment?.id == _assignmentId) {
+      _update(() => _stage = QuestStage.finished);
+    }
+  });
+
+  bool get _supportsActivities {
+    final activities = _details?.activities ?? [];
+    return activities.isNotEmpty &&
+        activities.every(
+          (activity) =>
+              activity.type == 'CHECKBOX' ||
+              (activity.type == 'WRITE' &&
+                  (quest.type == 'ACTIVITIES' || quest.type == 'DAILY_QUEST')),
+        );
+  }
+}

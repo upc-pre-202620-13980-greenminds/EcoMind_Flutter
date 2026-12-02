@@ -80,3 +80,9 @@ typedef QuestDetails = ({
   QuestAssignment? assignment,
   List<QuestActivity> activities,
 });
+
+typedef QuestActivitySubmission = ({
+  QuestAssignment assignment,
+  bool isComplete,
+  String? response,
+});

@@ -1,23 +1,34 @@
+import 'package:ecomind_parents/features/quests/infrastructure/remote/quest_api.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/minigame_api.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/minigame_reward_api.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/quests_http_client.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/mappers/minigame_mapper.dart';
+
 import 'dart:convert';
 
-import 'package:ecomind_parents/core/api_exception.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_exception.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/minigame.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository_impl.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/quest_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  final repository = MinigameRepository(sessionRepository: TestSessions());
+  final repository = MinigameRepositoryImpl(
+    api: MinigameApi(client: QuestsHttpClient()),
+    rewards: MinigameRewardApi(client: QuestsHttpClient()),
+    sessionRepository: TestSessions(),
+  );
   test(
     'catalog retains the minigame ID and both Android routes are supported',
     () async {
       await http.runWithClient(
         () async {
-          final quests = await QuestRepository(
+          final quests = await QuestRepositoryImpl(
+            api: QuestApi(client: QuestsHttpClient()),
             sessionRepository: TestSessions(),
           ).getCatalog();
           expect(quests.single.minigameId, 8);
@@ -108,7 +119,7 @@ void main() {
         expect((await repository.start(2, 8)).id, 3);
         await expectLater(
           repository.start(99, 8),
-          throwsA(isA<ApiException>()),
+          throwsA(isA<QuestException>()),
         );
       },
       () => MockClient(
@@ -129,7 +140,7 @@ void main() {
         await repository.cancel(4, 8);
         await expectLater(
           repository.finish(5, 8, 12),
-          throwsA(isA<ApiException>()),
+          throwsA(isA<QuestException>()),
         );
       },
       () => MockClient(
@@ -144,7 +155,7 @@ void main() {
   });
 
   test('reward lookup matches the Java UUID, paginates, and distinguishes zero from pending', () async {
-    final completed = MinigameAttempt.fromJson(
+    final completed = minigameAttemptFromJson(
       attemptJson(status: 'COMPLETED', score: 12, successful: true),
     );
     final pages = <String>[];
@@ -185,11 +196,13 @@ void main() {
   });
 
   test('expired sessions do not send requests', () async {
-    final expired = MinigameRepository(
+    final expired = MinigameRepositoryImpl(
+      api: MinigameApi(client: QuestsHttpClient()),
+      rewards: MinigameRewardApi(client: QuestsHttpClient()),
       sessionRepository: TestSessions(expired: true),
     );
     await http.runWithClient(
-      () => expectLater(expired.start(2, 8), throwsA(isA<ApiException>())),
+      () => expectLater(expired.start(2, 8), throwsA(isA<QuestException>())),
       () => MockClient(
         (_) async => throw StateError('Unexpected network request'),
       ),

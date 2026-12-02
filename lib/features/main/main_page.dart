@@ -7,7 +7,8 @@ import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_view_m
 import 'package:ecomind_parents/features/main/main_top_bar.dart';
 import 'package:ecomind_parents/features/monetization/presentation/store/store_page.dart';
 import 'package:ecomind_parents/features/monetization/presentation/store/store_view_model.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quests_home_view_model.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_progress_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_progress_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quests_home_page.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
@@ -42,9 +43,8 @@ class _MainPageState extends State<MainPage> {
   // Language used to load the inbox; it is loaded again if the language changes
   String? loadedLanguageTag;
 
-  late final questRepository = QuestRepository(
-    sessionRepository: getIt<SessionRepository>(),
-  );
+  late final questsHomeViewModel = getIt<QuestsHomeViewModel>();
+  late final questProgressViewModel = getIt<QuestProgressViewModel>();
 
   late final communityRepository = CommunityRepository(
     sessionRepository: getIt<SessionRepository>(),
@@ -59,11 +59,11 @@ class _MainPageState extends State<MainPage> {
     QuestsHomePage(
       profile: profileViewModel,
       familyViewModel: familyViewModel,
-      repository: questRepository,
+      viewModel: questsHomeViewModel,
       isActive: selectedIndex == _questsTabIndex,
     ),
     QuestProgressPage(
-      repository: questRepository,
+      viewModel: questProgressViewModel,
       isActive: selectedIndex == 3,
     ),
     CommunityHomePage(repository: communityRepository),
@@ -102,6 +102,8 @@ class _MainPageState extends State<MainPage> {
     profileViewModel.removeListener(onProfileChanged);
     familyViewModel.removeListener(onFamilyChanged);
     notificationsViewModel.removeListener(onNotificationsChanged);
+    questsHomeViewModel.dispose();
+    questProgressViewModel.dispose();
     super.dispose();
   }
 

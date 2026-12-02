@@ -1,9 +1,8 @@
-import 'dart:async';
-
 import 'package:ecomind_parents/features/main/secondary_scaffold.dart';
-import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_details_view_model.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_search_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_filter_panel.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_tile.dart';
@@ -11,9 +10,9 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestSearchPage extends StatefulWidget {
-  const new({super.key, required this.repository});
+  const new({super.key, required this.viewModel});
 
-  final QuestRepository repository;
+  final QuestSearchViewModel viewModel;
 
   @override
   State<QuestSearchPage> createState() => _QuestSearchPageState();
@@ -21,38 +20,38 @@ class QuestSearchPage extends StatefulWidget {
 
 class _QuestSearchPageState extends State<QuestSearchPage> {
   final _query = TextEditingController();
-  QuestFilters _filters = const QuestFilters();
+  late final viewModel = widget.viewModel;
+  QuestFilters get _filters => viewModel.state.filters;
   bool _showFilters = false;
-  late Future<List<Quest>> _results = widget.repository.search('');
-  Timer? _debounce;
-
-  void _search() {
-    _debounce?.cancel();
-    setState(() {
-      _results = widget.repository.search(
-        _query.text.trim(),
-        filters: _filters,
-      );
-    });
+  @override
+  void initState() {
+    super.initState();
+    viewModel.addListener(_changed);
+    viewModel.load();
   }
 
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  void _search() => viewModel.load();
   void _toggleFilters() {
     FocusScope.of(context).unfocus();
-    _debounce?.cancel();
+    viewModel.cancelDebounce();
     setState(() => _showFilters = !_showFilters);
     if (!_showFilters) _search();
   }
 
   void _applyFilters(QuestFilters filters) {
     FocusScope.of(context).unfocus();
-    _filters = filters;
-    _showFilters = false;
-    _search();
+    setState(() => _showFilters = false);
+    viewModel.applyFilters(filters);
   }
 
   @override
   void dispose() {
-    _debounce?.cancel();
+    viewModel.removeListener(_changed);
+    viewModel.dispose();
     _query.dispose();
     super.dispose();
   }
@@ -94,11 +93,8 @@ class _QuestSearchPageState extends State<QuestSearchPage> {
                   ),
                   border: const OutlineInputBorder(),
                 ),
-                onChanged: (_) {
-                  if (_showFilters) return;
-                  _debounce?.cancel();
-                  _debounce = Timer(const Duration(milliseconds: 350), _search);
-                },
+                onChanged: (query) =>
+                    viewModel.changeQuery(query, search: !_showFilters),
                 onSubmitted: (_) => _applyFilters(_filters),
               ),
               Expanded(
@@ -107,11 +103,10 @@ class _QuestSearchPageState extends State<QuestSearchPage> {
                         initial: _filters,
                         onApply: _applyFilters,
                       )
-                    : FutureBuilder<List<Quest>>(
-                        future: _results,
-                        builder: (context, snapshot) {
-                          if (snapshot.connectionState !=
-                              ConnectionState.done) {
+                    : Builder(
+                        builder: (context) {
+                          final snapshot = viewModel.state.results;
+                          if (snapshot.isLoading) {
                             return Center(
                               child: CircularProgressIndicator(
                                 semanticsLabel: l10n.loading,
@@ -147,8 +142,9 @@ class _QuestSearchPageState extends State<QuestSearchPage> {
                                   Navigator.of(context).push<void>(
                                     MaterialPageRoute(
                                       builder: (_) => QuestDetailsPage(
-                                        quest: quest,
-                                        repository: widget.repository,
+                                        viewModel: getIt<QuestDetailsViewModel>(
+                                          param1: quest,
+                                        ),
                                       ),
                                     ),
                                   );

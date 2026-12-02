@@ -1,3 +1,5 @@
+import 'quest_test_dependencies.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/service_locator.dart';
@@ -5,7 +7,7 @@ import 'package:ecomind_parents/core/theme.dart';
 import 'package:ecomind_parents/features/iam/domain/social_role.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_repository.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_progress_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quests_home_page.dart';
 import 'package:ecomind_parents/features/users/domain/family.dart';
@@ -30,6 +32,9 @@ void main() {
     _Quests quests, {
     Family? family,
   }) async {
+    registerQuestNavigation(quests);
+    final viewModel = homeModel(quests);
+    addTearDown(viewModel.dispose);
     final familyViewModel = _FamilyViewModel(family);
     addTearDown(familyViewModel.dispose);
     tester.view.physicalSize = const Size(360, 800);
@@ -52,7 +57,7 @@ void main() {
             child: QuestsHomePage(
               profile: profile,
               familyViewModel: familyViewModel,
-              repository: quests,
+              viewModel: viewModel,
             ),
           ),
         ),
@@ -75,7 +80,9 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: QuestProgressPage(repository: _Quests(hasPending: true)),
+            body: QuestProgressPage(
+              viewModel: progressModel(_Quests(hasPending: true)),
+            ),
           ),
         ),
       );
@@ -115,6 +122,8 @@ void main() {
     addTearDown(active.dispose);
     final quests = _Quests(hasPending: true)
       ..loadingProgress = Completer<void>();
+    final viewModel = progressModel(quests);
+    addTearDown(viewModel.dispose);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -124,7 +133,7 @@ void main() {
           body: ValueListenableBuilder(
             valueListenable: active,
             builder: (context, isActive, _) =>
-                QuestProgressPage(repository: quests, isActive: isActive),
+                QuestProgressPage(viewModel: viewModel, isActive: isActive),
           ),
         ),
       ),

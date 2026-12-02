@@ -1,7 +1,9 @@
+import 'package:ecomind_parents/features/quests/infrastructure/remote/quest_api.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/quests_http_client.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/quest_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -9,7 +11,10 @@ import 'package:http/testing.dart';
 void main() {
   test('general search excludes family quests and filters the title response locally', () async {
     final paths = <String>[];
-    final repository = QuestRepository(sessionRepository: _SessionRepository());
+    final repository = QuestRepositoryImpl(
+      api: QuestApi(client: QuestsHttpClient()),
+      sessionRepository: _SessionRepository(),
+    );
     await http.runWithClient(
       () async {
         final all = await repository.search('agua');

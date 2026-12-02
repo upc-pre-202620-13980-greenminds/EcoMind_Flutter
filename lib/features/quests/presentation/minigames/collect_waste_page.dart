@@ -1,21 +1,16 @@
 import 'dart:async';
 
-import 'package:ecomind_parents/core/api_exception.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_exception.dart';
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
-import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository.dart';
-import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_controller.dart';
+import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_state.dart';
+
+import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class CollectWastePage extends StatefulWidget {
-  const CollectWastePage({
-    super.key,
-    required this.quest,
-    required this.repository,
-  });
-  final Quest quest;
-  final MinigameRepository repository;
+  const CollectWastePage({super.key, required this.viewModel});
+  final CollectWasteViewModel viewModel;
 
   @override
   State<CollectWastePage> createState() => _CollectWastePageState();
@@ -23,11 +18,7 @@ class CollectWastePage extends StatefulWidget {
 
 class _CollectWastePageState extends State<CollectWastePage> {
   bool _closing = false;
-  late final game = CollectWasteController(
-    repository: widget.repository,
-    questId: widget.quest.id,
-    minigameId: widget.quest.minigameId,
-  );
+  late final game = widget.viewModel;
 
   @override
   void initState() {
@@ -39,7 +30,7 @@ class _CollectWastePageState extends State<CollectWastePage> {
   void _changed() {
     if (!mounted) return;
     setState(() {});
-    if (game.phase == WastePhase.closed && !_closing) {
+    if (game.state.phase == WastePhase.closed && !_closing) {
       _closing = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) Navigator.of(context).pop();
@@ -57,9 +48,9 @@ class _CollectWastePageState extends State<CollectWastePage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final busy = game.phase == WastePhase.loading;
+    final busy = game.state.phase == WastePhase.loading;
     return PopScope(
-      canPop: game.phase == WastePhase.closed,
+      canPop: game.state.phase == WastePhase.closed,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(game.back());
       },
@@ -87,10 +78,10 @@ class _CollectWastePageState extends State<CollectWastePage> {
                           semanticsLabel: l.loading,
                         ),
                       ),
-                    if (game.phase == WastePhase.unsupported)
+                    if (game.state.phase == WastePhase.unsupported)
                       Text(l.minigameUnavailable),
-                    if (game.phase == WastePhase.playing) ...[
-                      Text(l.minigameInstructions(game.minScore)),
+                    if (game.state.phase == WastePhase.playing) ...[
+                      Text(l.minigameInstructions(game.state.minScore)),
                       const SizedBox(height: 16),
                       Wrap(
                         alignment: WrapAlignment.spaceBetween,
@@ -98,11 +89,11 @@ class _CollectWastePageState extends State<CollectWastePage> {
                         runSpacing: 8,
                         children: [
                           Text(
-                            l.minigameTime(game.seconds),
+                            l.minigameTime(game.state.seconds),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           Text(
-                            l.minigameScore(game.score),
+                            l.minigameScore(game.state.score),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ],
@@ -110,9 +101,9 @@ class _CollectWastePageState extends State<CollectWastePage> {
                       const SizedBox(height: 20),
                       _board(l),
                     ],
-                    if (game.phase == WastePhase.result) ...[
+                    if (game.state.phase == WastePhase.result) ...[
                       Icon(
-                        game.result!.successful!
+                        game.state.result!.successful!
                             ? Icons.emoji_events
                             : Icons.recycling,
                         size: 88,
@@ -126,38 +117,38 @@ class _CollectWastePageState extends State<CollectWastePage> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        l.minigameScore(game.result!.score!),
+                        l.minigameScore(game.state.result!.score!),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 16),
-                      if (!game.result!.successful!)
+                      if (!game.state.result!.successful!)
                         Text(l.minigameUnsuccessful)
-                      else if (game.reward == null) ...[
+                      else if (game.state.reward == null) ...[
                         Text(
                           l.minigameRewardPending,
                           textAlign: TextAlign.center,
                         ),
                         TextButton(
-                          onPressed: game.checkingReward
+                          onPressed: game.state.checkingReward
                               ? null
                               : game.checkReward,
                           child: Text(
-                            game.checkingReward
+                            game.state.checkingReward
                                 ? l.loading
                                 : l.minigameCheckReward,
                           ),
                         ),
                       ] else ...[
                         Text(
-                          l.questsRewardPoints(game.reward!.ecopoints),
+                          l.questsRewardPoints(game.state.reward!.ecopoints),
                           textAlign: TextAlign.center,
                         ),
-                        if (game.reward!.gems > 0)
+                        if (game.state.reward!.gems > 0)
                           Text(
-                            l.questsRewardGems(game.reward!.gems),
+                            l.questsRewardGems(game.state.reward!.gems),
                             textAlign: TextAlign.center,
                           ),
-                        if (game.reward!.ecopoints == 0)
+                        if (game.state.reward!.ecopoints == 0)
                           Text(
                             l.minigameZeroReward,
                             textAlign: TextAlign.center,
@@ -167,10 +158,10 @@ class _CollectWastePageState extends State<CollectWastePage> {
                       PillButton(
                         text: l.minigameReplay,
                         onPressed: game.replay,
-                        enabled: !game.checkingReward,
+                        enabled: !game.state.checkingReward,
                       ),
                     ],
-                    if (game.phase == WastePhase.error) ...[
+                    if (game.state.phase == WastePhase.error) ...[
                       Text(
                         _errorText(l),
                         style: TextStyle(
@@ -191,13 +182,13 @@ class _CollectWastePageState extends State<CollectWastePage> {
   }
 
   String _errorText(AppLocalizations l) {
-    final error = game.error;
-    if (error is ApiException && error.statusCode == 401) {
+    final error = game.state.error;
+    if (error == QuestError.sessionExpired) {
       return l.minigameSessionExpired;
     }
-    return switch (game.action) {
+    return switch (game.state.action) {
       WasteAction.start =>
-        error is ApiException && error.statusCode == 409
+        error == QuestError.conflict
             ? l.minigameActiveAttempt
             : l.minigameStartError,
       WasteAction.finish => l.minigameFinishError,
@@ -206,7 +197,7 @@ class _CollectWastePageState extends State<CollectWastePage> {
   }
 
   Widget _board(AppLocalizations l) {
-    final target = game.target;
+    final target = game.state.target;
     final labels = [l.minigameBottle, l.minigameCan, l.minigamePaper];
     const icons = ['🧴', '🥫', '📰'];
     return Container(

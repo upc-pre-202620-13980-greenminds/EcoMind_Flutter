@@ -1,22 +1,24 @@
+import 'quest_test_dependencies.dart';
+
+import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_state.dart';
+
 import 'dart:math';
 
 import 'package:ecomind_parents/features/quests/domain/minigame.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
-import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_controller.dart';
+import 'package:ecomind_parents/features/quests/domain/minigame_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_repository.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'minigame_repository_test.dart' show TestSessions;
-
 void main() {
   test('collecting advances the target, ignores stale taps, and enforces deadlines', () async {
     var now = 0;
     final repository = FakeMinigames();
-    final game = CollectWasteController(
+    final game = wasteModel(
       repository: repository,
       questId: 2,
       minigameId: 8,
@@ -25,25 +27,25 @@ void main() {
     );
     addTearDown(game.dispose);
     await game.start();
-    final first = game.target;
+    final first = game.state.target;
     game.collect(first);
     game.collect(first);
-    expect(game.score, 1);
-    expect(game.target.cell, isNot(first.cell));
+    expect(game.state.score, 1);
+    expect(game.state.target.cell, isNot(first.cell));
     now = 1400;
-    final expired = game.target;
+    final expired = game.state.target;
     game.collect(expired);
-    expect(game.score, 1);
+    expect(game.state.score, 1);
     game.tick();
-    expect(game.target.sequence, 2);
+    expect(game.state.target.sequence, 2);
     now = 20000;
-    game.collect(game.target);
-    expect(game.score, 1);
+    game.collect(game.state.target);
+    expect(game.state.score, 1);
     game.tick();
     await Future<void>.delayed(Duration.zero);
-    expect(game.phase, WastePhase.result);
+    expect(game.state.phase, WastePhase.result);
     expect(repository.scores, [1]);
-    expect(game.result!.successful, isFalse);
+    expect(game.state.result!.successful, isFalse);
   });
 
   test(
@@ -51,7 +53,7 @@ void main() {
     () async {
       var now = 0;
       final repository = FakeMinigames()..failFinish = true;
-      final game = CollectWasteController(
+      final game = wasteModel(
         repository: repository,
         questId: 2,
         minigameId: 8,
@@ -59,56 +61,48 @@ void main() {
       );
       addTearDown(game.dispose);
       await game.start();
-      game.collect(game.target);
-      game.collect(game.target);
+      game.collect(game.state.target);
+      game.collect(game.state.target);
       now = 20000;
       game.tick();
       await Future<void>.delayed(Duration.zero);
-      expect(game.phase, WastePhase.error);
-      expect(game.action, WasteAction.finish);
+      expect(game.state.phase, WastePhase.error);
+      expect(game.state.action, WasteAction.finish);
       repository.failFinish = false;
       await game.retry();
       await Future<void>.delayed(Duration.zero);
       expect(repository.starts, 1);
       expect(repository.scores, [2, 2]);
-      expect(game.result!.score, 2);
-      expect(game.reward, (ecopoints: 0, gems: 0));
+      expect(game.state.result!.score, 2);
+      expect(game.state.reward, (ecopoints: 0, gems: 0));
       await game.replay();
       expect(repository.starts, 2);
-      expect(game.phase, WastePhase.playing);
-      expect(game.score, 0);
+      expect(game.state.phase, WastePhase.playing);
+      expect(game.state.score, 0);
     },
   );
 
   test('leaving retries a failed cancellation before closing', () async {
     final repository = FakeMinigames()..failCancel = true;
-    final game = CollectWasteController(
-      repository: repository,
-      questId: 2,
-      minigameId: 8,
-    );
+    final game = wasteModel(repository: repository, questId: 2, minigameId: 8);
     addTearDown(game.dispose);
     await game.start();
     await game.back();
-    expect(game.phase, WastePhase.error);
-    expect(game.action, WasteAction.cancel);
+    expect(game.state.phase, WastePhase.error);
+    expect(game.state.action, WasteAction.cancel);
     repository.failCancel = false;
     await game.retry();
-    expect(game.phase, WastePhase.closed);
+    expect(game.state.phase, WastePhase.closed);
     expect(repository.cancellations, 2);
     expect(repository.scores, isEmpty);
   });
 
   test('unknown games never create attempts', () async {
     final repository = FakeMinigames()..url = '/games/other';
-    final game = CollectWasteController(
-      repository: repository,
-      questId: 2,
-      minigameId: 8,
-    );
+    final game = wasteModel(repository: repository, questId: 2, minigameId: 8);
     addTearDown(game.dispose);
     await game.start();
-    expect(game.phase, WastePhase.unsupported);
+    expect(game.state.phase, WastePhase.unsupported);
     expect(repository.starts, 0);
   });
 
@@ -116,21 +110,26 @@ void main() {
     tester,
   ) async {
     final repository = FakeQuests();
+    final minigames = FakeMinigames();
+    registerQuestNavigation(repository, minigames: minigames);
+    addTearDown(getIt.reset);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('es'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: QuestDetailsPage(
-          quest: const Quest(
-            id: 2,
-            title: 'Recoge residuos',
-            description: 'Limpia el parque',
-            theme: 'MINIGAME',
-            type: 'MINIGAME',
-            minigameId: 8,
+          viewModel: detailsModel(
+            repository,
+            const Quest(
+              id: 2,
+              title: 'Recoge residuos',
+              description: 'Limpia el parque',
+              theme: 'MINIGAME',
+              type: 'MINIGAME',
+              minigameId: 8,
+            ),
           ),
-          repository: repository,
         ),
       ),
     );
@@ -138,7 +137,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GridView), findsOneWidget);
     expect(find.text('Quedan 20 s'), findsOneWidget);
-    expect(repository.minigames.starts, 1);
+    expect(minigames.starts, 1);
     final waste = find.byWidgetPredicate(
       (w) => w is InkWell && w.key == const ValueKey('waste-0'),
     );
@@ -148,19 +147,18 @@ void main() {
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
     expect(find.byType(GridView), findsNothing);
-    expect(repository.minigames.cancellations, 1);
+    expect(minigames.cancellations, 1);
   });
 }
 
-class FakeQuests extends QuestRepository {
-  FakeQuests() : super(sessionRepository: TestSessions());
-  final _fakeMinigames = FakeMinigames();
+class FakeQuests implements QuestRepository {
   @override
-  FakeMinigames get minigames => _fakeMinigames;
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class FakeMinigames extends MinigameRepository {
-  FakeMinigames() : super(sessionRepository: TestSessions());
+class FakeMinigames implements MinigameRepository {
+  @override
+  Future<List<MinigameAttempt>> attempts(int minigameId) async => [];
   int starts = 0;
   int cancellations = 0;
   bool failFinish = false;

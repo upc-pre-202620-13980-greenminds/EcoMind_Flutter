@@ -1,15 +1,17 @@
 import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
 import 'package:ecomind_parents/core/widgets/primary_button.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_details_view_model.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_progress_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestProgressPage extends StatefulWidget {
-  const new({super.key, required this.repository, this.isActive = true});
+  const new({super.key, required this.viewModel, this.isActive = true});
 
-  final QuestRepository repository;
+  final QuestProgressViewModel viewModel;
   final bool isActive;
 
   @override
@@ -17,21 +19,31 @@ class QuestProgressPage extends StatefulWidget {
 }
 
 class _QuestProgressPageState extends State<QuestProgressPage> {
-  late Future<List<QuestProgressEntry>> _progress = widget.repository
-      .getProgress();
+  late final viewModel = widget.viewModel;
+  @override
+  void initState() {
+    super.initState();
+    viewModel.addListener(_changed);
+    viewModel.load();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    viewModel.removeListener(_changed);
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(QuestProgressPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!oldWidget.isActive && widget.isActive) {
-      _progress = widget.repository.getProgress();
-    }
+    if (!oldWidget.isActive && widget.isActive) viewModel.load();
   }
 
-  Future<void> _refresh() async {
-    setState(() => _progress = widget.repository.getProgress());
-    await _progress.then<void>((_) {}, onError: (Object _) {});
-  }
+  Future<void> _refresh() => viewModel.load();
 
   void _showComingSoon() {
     Navigator.of(context)
@@ -44,9 +56,10 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => QuestDetailsPage(
-          quest: quest,
-          repository: widget.repository,
-          assignmentId: entry.assignment.id,
+          viewModel: getIt<QuestDetailsViewModel>(
+            param1: quest,
+            param2: entry.assignment.id,
+          ),
         ),
       ),
     );
@@ -72,35 +85,16 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return FutureBuilder(
-      future: _progress,
-      builder: (context, snapshot) {
-        if (!snapshot.hasData &&
-            snapshot.connectionState == ConnectionState.waiting) {
+    return Builder(
+      builder: (context) {
+        final snapshot = viewModel.state;
+        if (!snapshot.hasData && snapshot.isLoading) {
           return Center(
             child: CircularProgressIndicator(semanticsLabel: l10n.loading),
           );
         }
-        final entries = snapshot.data ?? const <QuestProgressEntry>[];
-        final pending =
-            entries.where((entry) => entry.assignment.isPending).toList()
-              ..sort((a, b) => b.assignment.id.compareTo(a.assignment.id));
-        final completed = <int, List<QuestProgressEntry>>{};
-        for (final entry in entries) {
-          if (entry.assignment.status == 'COMPLETED') {
-            completed
-                .putIfAbsent(entry.assignment.questId, () => [])
-                .add(entry);
-          }
-        }
-        final history = completed.values.toList();
-        for (final attempts in history) {
-          attempts.sort(_compareCompletions);
-        }
-        history.sort(
-          (a, b) => _compareCompletions(a.first, b.first, latestFirst: true),
-        );
-
+        final overview = snapshot.data;
+        final history = overview?.history ?? const <List<QuestProgressEntry>>[];
         List<Widget> pendingRows(Iterable<QuestProgressEntry> items) => [
           for (final entry in items)
             _ProgressRow(
@@ -114,16 +108,15 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
             _ProgressRow(
               key: ValueKey(attempts.first.assignment.id),
               entry: attempts.first,
-              otherCompletions: attempts.skip(1).toList()
-                ..sort((a, b) => _compareCompletions(a, b, latestFirst: true)),
+              otherCompletions: attempts.skip(1).toList(),
               onOpen: attempts.first.quest == null
                   ? null
                   : () => _openQuest(attempts.first),
             ),
         ];
 
-        final active = pending.where((entry) => entry.quest?.type != 'FAMILY');
-        final family = pending.where((entry) => entry.quest?.type == 'FAMILY');
+        final active = overview?.active ?? const <QuestProgressEntry>[];
+        final family = overview?.family ?? const <QuestProgressEntry>[];
         final loaded = snapshot.hasData;
 
         return RefreshIndicator(
@@ -197,22 +190,6 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
       },
     );
   }
-}
-
-int _compareCompletions(
-  QuestProgressEntry a,
-  QuestProgressEntry b, {
-  bool latestFirst = false,
-}) {
-  final aDate = a.assignment.endDate;
-  final bDate = b.assignment.endDate;
-  if (aDate == null && bDate != null) return 1;
-  if (bDate == null && aDate != null) return -1;
-  final byDate = aDate?.compareTo(bDate!) ?? 0;
-  final order = byDate == 0
-      ? a.assignment.id.compareTo(b.assignment.id)
-      : byDate;
-  return latestFirst ? -order : order;
 }
 
 class _ProgressCard extends StatelessWidget {

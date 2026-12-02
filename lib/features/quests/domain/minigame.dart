@@ -20,16 +20,6 @@ class MinigameAttempt {
     this.endDate,
   });
 
-  factory MinigameAttempt.fromJson(Map<String, dynamic> json) =>
-      MinigameAttempt(
-        id: json['id'] as int,
-        questId: json['questId'] as int,
-        status: json['status'] as String,
-        score: json['score'] as int?,
-        successful: json['successful'] as bool?,
-        endDate: DateTime.tryParse(json['endDate'] as String? ?? ''),
-      );
-
   final int id;
   final int questId;
   final String status;
