@@ -952,5 +952,34 @@
   "friendErrorCodeNotFound": "Nobody has this invitation code.",
   "friendErrorOwnCode": "This is your own invitation code.",
   "friendErrorForbidden": "Only the two friends can remove this friendship.",
-  "friendErrorWaitingPeriod": "This request cannot be removed until its 7-day waiting period ends."
+  "friendErrorWaitingPeriod": "This request cannot be removed until its 7-day waiting period ends.",
+  "friendProfileTitle": "Profile",
+  "friendProfileYouAreFriends": "You are friends",
+  "friendProfileRemove": "Remove friend",
+  "friendProfileRemoveTitle": "Remove {name}?",
+  "@friendProfileRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveDescription": "Remove {name} from your friends",
+  "@friendProfileRemoveDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendProfileRemoveMessage": "You will no longer appear in each other’s friends list.",
+  "friendProfileRemoveFailed": "Couldn’t remove your friend. Try again.",
+  "friendProfileRemoved": "{name} is no longer your friend.",
+  "@friendProfileRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

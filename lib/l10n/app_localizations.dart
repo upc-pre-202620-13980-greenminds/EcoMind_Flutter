@@ -3516,6 +3516,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This request cannot be removed until its 7-day waiting period ends.'**
   String get friendErrorWaitingPeriod;
+
+  /// No description provided for @friendProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get friendProfileTitle;
+
+  /// No description provided for @friendProfileYouAreFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You are friends'**
+  String get friendProfileYouAreFriends;
+
+  /// No description provided for @friendProfileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendProfileRemove;
+
+  /// No description provided for @friendProfileRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String friendProfileRemoveTitle(String name);
+
+  /// No description provided for @friendProfileRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from your friends'**
+  String friendProfileRemoveDescription(String name);
+
+  /// No description provided for @friendProfileRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer appear in each other’s friends list.'**
+  String get friendProfileRemoveMessage;
+
+  /// No description provided for @friendProfileRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove your friend. Try again.'**
+  String get friendProfileRemoveFailed;
+
+  /// No description provided for @friendProfileRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer your friend.'**
+  String friendProfileRemoved(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -2014,4 +2014,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get friendErrorWaitingPeriod =>
       'This request cannot be removed until its 7-day waiting period ends.';
+
+  @override
+  String get friendProfileTitle => 'Profile';
+
+  @override
+  String get friendProfileYouAreFriends => 'You are friends';
+
+  @override
+  String get friendProfileRemove => 'Remove friend';
+
+  @override
+  String friendProfileRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String friendProfileRemoveDescription(String name) {
+    return 'Remove $name from your friends';
+  }
+
+  @override
+  String get friendProfileRemoveMessage =>
+      'You will no longer appear in each other’s friends list.';
+
+  @override
+  String get friendProfileRemoveFailed =>
+      'Couldn’t remove your friend. Try again.';
+
+  @override
+  String friendProfileRemoved(String name) {
+    return '$name is no longer your friend.';
+  }
 }

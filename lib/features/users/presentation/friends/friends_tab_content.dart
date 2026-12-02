@@ -7,6 +7,8 @@ import 'package:ecomind_parents/features/users/domain/friend.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_page.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_messages.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_page.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_page.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
@@ -64,6 +66,22 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
     }
   }
 
+  Future<void> openFriendProfile(int friendId) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FriendProfilePage(
+          viewModel: getIt<FriendProfileViewModel>(),
+          friendId: friendId,
+        ),
+      ),
+    );
+    // The friend may have been removed there
+    if (mounted) {
+      viewModel.loadFriends();
+    }
+  }
+
   Future<void> openFriendRequests() async {
     await openRequests(context);
     if (mounted) {
@@ -94,6 +112,7 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
           overview: overview,
           onFindFriends: openFindFriends,
           onOpenRequests: openFriendRequests,
+          onOpenFriend: openFriendProfile,
         );
       },
     );
@@ -105,10 +124,12 @@ class _FriendsContent extends StatelessWidget {
     required this.overview,
     required this.onFindFriends,
     required this.onOpenRequests,
+    required this.onOpenFriend,
   });
   final FriendsOverview overview;
   final VoidCallback onFindFriends;
   final VoidCallback onOpenRequests;
+  final ValueChanged<int> onOpenFriend;
 
   @override
   Widget build(BuildContext context) {
@@ -155,6 +176,7 @@ class _FriendsContent extends StatelessWidget {
               name: friend.name,
               subtitle: friend.socialRole.text(l10n),
               avatarImageReference: friend.avatarImageReference,
+              onTap: () => onOpenFriend(friend.userId),
             ),
       ],
     );

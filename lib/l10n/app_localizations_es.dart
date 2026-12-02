@@ -2038,6 +2038,38 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get friendErrorWaitingPeriod =>
       'No puedes eliminar esta solicitud hasta que terminen sus 7 días de espera.';
+
+  @override
+  String get friendProfileTitle => 'Perfil';
+
+  @override
+  String get friendProfileYouAreFriends => 'Son amigos';
+
+  @override
+  String get friendProfileRemove => 'Eliminar amigo';
+
+  @override
+  String friendProfileRemoveTitle(String name) {
+    return '¿Eliminar a $name?';
+  }
+
+  @override
+  String friendProfileRemoveDescription(String name) {
+    return 'Eliminar a $name de tus amigos';
+  }
+
+  @override
+  String get friendProfileRemoveMessage =>
+      'Ya no aparecerán en la lista de amigos del otro.';
+
+  @override
+  String get friendProfileRemoveFailed =>
+      'No se pudo eliminar a tu amigo. Inténtalo de nuevo.';
+
+  @override
+  String friendProfileRemoved(String name) {
+    return '$name ya no es tu amigo.';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

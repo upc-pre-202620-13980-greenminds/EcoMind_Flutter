@@ -84,6 +84,7 @@ import 'package:ecomind_parents/features/users/infrastructure/remote/friend_api.
 import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_profile/friend_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -382,6 +383,13 @@ void setupDependencies() {
     () => FindFriendsViewModel(
       searchUsers: getIt<SearchUsersUseCase>(),
       sendFriendRequest: getIt<SendFriendRequestUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<FriendProfileViewModel>(
+    () => FriendProfileViewModel(
+      getFriendProfile: getIt<GetFriendProfileUseCase>(),
+      removeFriend: getIt<RemoveFriendUseCase>(),
     ),
   );
 

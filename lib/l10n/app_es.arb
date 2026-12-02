@@ -621,5 +621,13 @@
   "friendErrorCodeNotFound": "Nadie tiene este código de invitación.",
   "friendErrorOwnCode": "Este es tu propio código de invitación.",
   "friendErrorForbidden": "Solo los dos amigos pueden eliminar esta amistad.",
-  "friendErrorWaitingPeriod": "No puedes eliminar esta solicitud hasta que terminen sus 7 días de espera."
+  "friendErrorWaitingPeriod": "No puedes eliminar esta solicitud hasta que terminen sus 7 días de espera.",
+  "friendProfileTitle": "Perfil",
+  "friendProfileYouAreFriends": "Son amigos",
+  "friendProfileRemove": "Eliminar amigo",
+  "friendProfileRemoveTitle": "¿Eliminar a {name}?",
+  "friendProfileRemoveDescription": "Eliminar a {name} de tus amigos",
+  "friendProfileRemoveMessage": "Ya no aparecerán en la lista de amigos del otro.",
+  "friendProfileRemoveFailed": "No se pudo eliminar a tu amigo. Inténtalo de nuevo.",
+  "friendProfileRemoved": "{name} ya no es tu amigo."
 }
