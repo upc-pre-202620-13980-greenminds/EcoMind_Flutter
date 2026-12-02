@@ -2353,7 +2353,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpContactDetails =>
-      'Contacta al coordinador de EcoMind por el canal donde recibiste la aplicación. Indica en qué pantalla ocurrió el problema y qué pasos seguiste. Mantén en privado tu contraseña y tus códigos de verificación.';
+      'Si necesitas ayuda con tu cuenta o con EcoMind, elige cómo contactar al equipo.';
+
+  @override
+  String get supportEmail => 'Correo';
+
+  @override
+  String get supportPhone => 'Teléfono';
+
+  @override
+  String get supportCopy => 'Copiar';
+
+  @override
+  String get supportAppUnavailable =>
+      'No hay una aplicación disponible para abrir este contacto.';
 
   @override
   String get helpSupportQuestion => '¿Cómo podemos ayudarte?';

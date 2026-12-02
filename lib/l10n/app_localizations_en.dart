@@ -2327,7 +2327,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpContactDetails =>
-      'Contact the EcoMind project coordinator through the channel where you received the app. Share the screen where the problem occurred and the steps to reproduce it. Keep your password and verification codes private.';
+      'For help with your account or with EcoMind, choose a contact method.';
+
+  @override
+  String get supportEmail => 'Email';
+
+  @override
+  String get supportPhone => 'Phone';
+
+  @override
+  String get supportCopy => 'Copy';
+
+  @override
+  String get supportAppUnavailable =>
+      'No app is available to open this contact.';
 
   @override
   String get helpSupportQuestion => 'How can we help you?';

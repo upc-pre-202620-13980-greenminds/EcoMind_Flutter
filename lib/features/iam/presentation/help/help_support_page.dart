@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/iam/presentation/help/contact_support_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/help/faq_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/settings/settings_widgets.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
@@ -28,15 +29,7 @@ class HelpSupportPage extends StatelessWidget {
               title: l10n.helpContactTitle,
               onTap: () => Navigator.push<void>(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => SettingsScaffold(
-                    title: l10n.helpContactTitle,
-                    children: [
-                      const SizedBox(height: 16),
-                      SettingsDescription(text: l10n.helpContactDetails),
-                    ],
-                  ),
-                ),
+                MaterialPageRoute(builder: (_) => const ContactSupportPage()),
               ),
             ),
           ],
