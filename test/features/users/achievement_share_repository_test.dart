@@ -1,7 +1,8 @@
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+
 import 'dart:convert';
 
 import 'package:ecomind_parents/core/app_database.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/users/domain/achievement_share.dart';
@@ -20,7 +21,7 @@ void main() {
       final storage = _Shares();
       final repository = AchievementShareRepositoryImpl(
         sessions: sessions,
-        communities: CommunityRepository(sessionRepository: sessions),
+        communities: CommunityRepositoryImpl(sessionRepository: sessions),
         api: GamificationApi(),
         dao: storage,
       );

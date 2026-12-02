@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import '../domain/community.dart';
-import '../domain/community_event_repository.dart';
+import '../domain/community_repository.dart';
 import '../domain/event_participation.dart';
 import '../domain/event_chat.dart';
 import 'mappers/event_mapper.dart';
@@ -16,17 +16,12 @@ import '../domain/community_goal_repository.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
 import '../domain/post_reactions.dart';
-import '../domain/community_directory_repository.dart';
 import '../domain/community_icon.dart';
 import '../domain/new_topic_community.dart';
 import 'mappers/community_mapper.dart';
 
-class CommunityRepository
-    implements
-        CommunityDirectoryRepository,
-        CommunityGoalRepository,
-        CommunityEventRepository {
-  CommunityRepository({required SessionRepository sessionRepository})
+class CommunityRepositoryImpl implements CommunityRepository {
+  CommunityRepositoryImpl({required SessionRepository sessionRepository})
     : _sessions = sessionRepository;
 
   final SessionRepository _sessions;
@@ -102,6 +97,7 @@ class CommunityRepository
     await _request('/Events/$eventId', delete: true);
   }
 
+  @override
   Future<EventChatPageData> getEventMessages(int eventId, int afterId) async {
     final json = await _request(
       '/Events/$eventId/Chat/Messages',
@@ -116,6 +112,7 @@ class CommunityRepository
     );
   }
 
+  @override
   Future<EventChatMessage> sendEventMessage(
     int eventId,
     String text,
@@ -136,6 +133,7 @@ class CommunityRepository
     isMine: json['is_mine'] as bool,
   );
 
+  @override
   Future<CommunityDirectory> getDirectory(String locality) async {
     final results = await Future.wait<Object?>([
       _request(
@@ -151,6 +149,7 @@ class CommunityRepository
     );
   }
 
+  @override
   Future<List<Community>> getMyCommunities() async {
     final memberships = _membershipIds(await _request('/Memberships'));
     if (memberships.isEmpty) return const [];
@@ -193,6 +192,7 @@ class CommunityRepository
     return (json['socialRole'] as String?)?.toUpperCase() == 'PARENT';
   }
 
+  @override
   Future<String?> getCommunityCreatorName(int accountId) async {
     final session = await _requireSession();
     final response = await http
@@ -262,14 +262,17 @@ class CommunityRepository
     }
   }
 
+  @override
   Future<void> join(int communityId) async {
     await _request('/Communities/$communityId/Memberships', post: true);
   }
 
+  @override
   Future<void> leave(int communityId) async {
     await _request('/Communities/$communityId/Memberships', delete: true);
   }
 
+  @override
   Future<List<CommunityEvent>> getEvents(int communityId) async {
     final data = await _request(
       '/Events',
@@ -289,6 +292,7 @@ class CommunityRepository
     }).toList();
   }
 
+  @override
   Future<CommunityGoal?> getGoal(int communityId) async {
     return (await getGoalPanel(communityId)).goal;
   }
@@ -336,6 +340,7 @@ class CommunityRepository
     await _request('/Community-goals/$goalId/Participants', post: true);
   }
 
+  @override
   Future<List<CommunityAchievement>> getAchievements(int communityId) async {
     final data = await _request(
       '/Achievements',
@@ -351,6 +356,7 @@ class CommunityRepository
     }).toList();
   }
 
+  @override
   Future<List<CommunityPost>> getPosts(int communityId) async {
     final data = await _request(
       '/Posts',
@@ -390,6 +396,7 @@ class CommunityRepository
     return posts;
   }
 
+  @override
   Future<PostReactions> getPostReactions(int postId) async {
     final session = await _requireSession();
     final data = await _request(
@@ -410,6 +417,7 @@ class CommunityRepository
     return PostReactions(counts: counts, ownReaction: ownReaction);
   }
 
+  @override
   Future<void> setPostReaction(int postId, PostReactionType type) async {
     final session = await _requireSession();
     await _request(
@@ -421,6 +429,7 @@ class CommunityRepository
     await _checkReactionSession(session);
   }
 
+  @override
   Future<void> removePostReaction(int postId) async {
     final session = await _requireSession();
     await _request(

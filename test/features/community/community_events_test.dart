@@ -1,12 +1,14 @@
+import 'package:ecomind_parents/features/community/domain/event_chat.dart';
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:ecomind_parents/features/community/application/community_event_use_cases.dart';
 import 'package:ecomind_parents/features/community/domain/community.dart';
 import 'package:ecomind_parents/features/community/domain/community_goal_repository.dart';
 import 'package:ecomind_parents/features/community/domain/community_icon.dart';
 import 'package:ecomind_parents/features/community/domain/event_participation.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/community/infrastructure/mappers/event_mapper.dart';
 import 'package:ecomind_parents/features/community/presentation/event_participation_dialog.dart';
 import 'package:ecomind_parents/features/community/presentation/community_event_card.dart';
@@ -22,6 +24,60 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  test(
+    'chat GET cursor is preserved when a POST acknowledgement arrives first',
+    () async {
+      final api = _ChatRepository();
+      final pending = Completer<EventChatPageData>();
+      final afterIds = <int>[];
+      api.read = (eventId, afterId) {
+        afterIds.add(afterId);
+        return afterIds.length == 1
+            ? pending.future
+            : Future.value(_chatPage([]));
+      };
+      final vm = CommunityViewModelFactory(repository: api).chat(_chatItem());
+      addTearDown(vm.dispose);
+      final loading = vm.load();
+      expect(await vm.send('Hello'), isTrue);
+      pending.complete(_chatPage([_chatMessage(10)]));
+      await loading;
+      await vm.load();
+      expect(afterIds, [0, 10]);
+      expect(vm.messages.map((message) => message.id), [100, 10]);
+    },
+  );
+
+  test('closing a chat discards a late message response', () async {
+    final api = _ChatRepository();
+    final pending = Completer<EventChatPageData>();
+    api.read = (_, _) => pending.future;
+    final vm = CommunityViewModelFactory(repository: api).chat(_chatItem());
+    addTearDown(vm.dispose);
+    final loading = vm.load();
+    vm.close();
+    pending.complete(_chatPage([_chatMessage(10)]));
+    await loading;
+    expect(vm.closed, isTrue);
+    expect(vm.messages, isEmpty);
+  });
+
+  test('retrying an unchanged chat draft reuses its client ID', () async {
+    final api = _ChatRepository();
+    final clientIds = <String>[];
+    api.send = (eventId, text, clientId) async {
+      clientIds.add(clientId);
+      if (clientIds.length == 1) throw StateError('Network unavailable');
+      return _chatMessage(100);
+    };
+    final vm = CommunityViewModelFactory(repository: api).chat(_chatItem());
+    addTearDown(vm.dispose);
+    expect(await vm.send('Hello'), isFalse);
+    expect(await vm.send('Hello'), isTrue);
+    expect(clientIds, hasLength(2));
+    expect(clientIds.first, clientIds.last);
+  });
+
   for (final asFamily in [false, true]) {
     testWidgets(
       'shows the correct success dialog after registration completes, family=$asFamily',
@@ -139,7 +195,7 @@ void main() {
   }
 
   test('Mine is global and retains external family participation', () async {
-    final remote = CommunityRepository(sessionRepository: _Sessions());
+    final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
     await http.runWithClient(
       () async {
         final items = await remote.getEventParticipation();
@@ -162,7 +218,7 @@ void main() {
   test(
     'creation posts total capacity once without a second registration',
     () async {
-      final remote = CommunityRepository(sessionRepository: _Sessions());
+      final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
       final requests = <http.Request>[];
       await http.runWithClient(
         () async {
@@ -197,7 +253,7 @@ void main() {
   );
 
   test('community list uses personalized participation', () async {
-    final remote = CommunityRepository(sessionRepository: _Sessions());
+    final remote = CommunityRepositoryImpl(sessionRepository: _Sessions());
     await http.runWithClient(
       () => remote.getEventParticipation(communityId: 7),
       () => MockClient((request) async {
@@ -210,7 +266,7 @@ void main() {
 
   test('a child cannot submit a creation', () async {
     final api = _Events()..parent = false;
-    final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+    final vm = CommunityViewModelFactory(repository: api).createEvent(7);
     addTearDown(vm.dispose);
     await vm.checkPermission();
     await _submit(vm);
@@ -219,7 +275,7 @@ void main() {
 
   test('invalid coordinates and capacity cannot reach the API', () async {
     final api = _Events();
-    final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+    final vm = CommunityViewModelFactory(repository: api).createEvent(7);
     addTearDown(vm.dispose);
     await vm.checkPermission();
     await _submit(vm, latitude: 'NaN');
@@ -233,7 +289,7 @@ void main() {
     'double submit is ignored and an uploaded image survives a failed POST',
     () async {
       final api = _Events()..failCreation = true;
-      final vm = CreateEventViewModel(CommunityEventUseCases(api), 7);
+      final vm = CommunityViewModelFactory(repository: api).createEvent(7);
       addTearDown(vm.dispose);
       await vm.checkPermission();
       vm.selectImage(
@@ -276,7 +332,7 @@ void main() {
                 description: '',
                 locality: 'Cusco',
               ),
-              repository: api,
+              viewModels: CommunityViewModelFactory(repository: api),
               onBack: () {},
             ),
           ),
@@ -381,7 +437,7 @@ Future<void> _openEventCard(
       home: Scaffold(
         body: CommunityEventCard(
           item: item,
-          repository: api,
+          viewModels: CommunityViewModelFactory(repository: api),
           onChanged: onChanged,
         ),
       ),
@@ -404,7 +460,7 @@ class _Sessions implements SessionRepository {
   Future<void> clearSession() async {}
 }
 
-class _Events extends CommunityRepository {
+class _Events extends CommunityRepositoryImpl {
   _Events() : super(sessionRepository: _Sessions());
   bool parent = true;
   bool failCreation = false;
@@ -484,4 +540,47 @@ class _Events extends CommunityRepository {
         memberCount: 1,
         targetPreview: 10,
       );
+}
+
+EventParticipation _chatItem() => participationFromJson({
+  ..._participationJson(),
+  'chat_expires_at': DateTime.now()
+      .toUtc()
+      .add(const Duration(days: 1))
+      .toIso8601String(),
+});
+
+EventChatMessage _chatMessage(int id) => EventChatMessage(
+  id: id,
+  senderName: 'Parent',
+  text: 'Hello',
+  isMine: true,
+  senderId: 1,
+);
+
+EventChatPageData _chatPage(List<EventChatMessage> messages) =>
+    EventChatPageData(
+      authorId: 1,
+      expiresAt: DateTime.now().toUtc().add(const Duration(days: 1)),
+      messages: messages,
+    );
+
+class _ChatRepository extends CommunityRepositoryImpl {
+  _ChatRepository() : super(sessionRepository: _Sessions());
+  Future<EventChatPageData> Function(int, int) read = (_, _) async =>
+      _chatPage([]);
+  Future<EventChatMessage> Function(int, String, String) send = (
+    _,
+    _,
+    _,
+  ) async => _chatMessage(100);
+  @override
+  Future<EventChatPageData> getEventMessages(int eventId, int afterId) =>
+      read(eventId, afterId);
+  @override
+  Future<EventChatMessage> sendEventMessage(
+    int eventId,
+    String text,
+    String clientId,
+  ) => send(eventId, text, clientId);
 }

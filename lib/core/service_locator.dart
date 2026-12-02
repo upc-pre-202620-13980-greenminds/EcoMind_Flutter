@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/community/community_dependencies.dart';
 import 'package:ecomind_parents/features/gamification/gamification_dependencies.dart';
 import 'package:ecomind_parents/core/quests_dependencies.dart';
 import 'package:ecomind_parents/core/app_database.dart';
@@ -110,9 +111,6 @@ import 'package:ecomind_parents/features/users/presentation/commitment/commitmen
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
 import 'package:get_it/get_it.dart';
-import 'package:ecomind_parents/features/community/domain/community_locality_repository.dart';
-import 'package:ecomind_parents/features/community/infrastructure/local/community_locality_dao.dart';
-import 'package:ecomind_parents/features/community/infrastructure/local_community_locality_repository.dart';
 
 final getIt = GetIt.instance;
 
@@ -128,14 +126,8 @@ void setupDependencies() {
   );
 
   registerQuestsDependencies(getIt);
+  registerCommunityDependencies(getIt);
   registerGamificationDependencies(getIt);
-
-  getIt.registerLazySingleton<CommunityLocalityRepository>(
-    () => LocalCommunityLocalityRepository(
-      sessions: getIt<SessionRepository>(),
-      dao: CommunityLocalityDao(getIt<AppDatabase>()),
-    ),
-  );
 
   getIt.registerLazySingleton<LearningApi>(() => LearningApi());
   getIt.registerLazySingleton<LearningCacheDao>(

@@ -3,20 +3,18 @@ import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/post_reactions.dart';
-import '../infrastructure/community_repository.dart';
+import 'post_reactions_view_model.dart';
 import 'community_widgets.dart';
 
 class PostReactionsDialog extends StatefulWidget {
   const PostReactionsDialog({
     super.key,
-    required this.postId,
-    required this.repository,
+    required this.viewModel,
     required this.showPicker,
     required this.onTotalChanged,
   });
 
-  final int postId;
-  final CommunityRepository repository;
+  final PostReactionsViewModel viewModel;
   final bool showPicker;
   final ValueChanged<int> onTotalChanged;
 
@@ -25,10 +23,7 @@ class PostReactionsDialog extends StatefulWidget {
 }
 
 class _PostReactionsDialogState extends State<PostReactionsDialog> {
-  PostReactions? _summary;
-  Object? _error;
-  bool _loading = true;
-  bool _saving = false;
+  PostReactionsViewModel get _vm => widget.viewModel;
   late bool _showPicker = widget.showPicker;
 
   @override
@@ -38,57 +33,24 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
   }
 
   Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-      _summary = null;
-    });
-    try {
-      final summary = await widget.repository.getPostReactions(widget.postId);
-      if (!mounted) return;
-      setState(() {
-        _summary = summary;
-        _loading = false;
-      });
-      widget.onTotalChanged(summary.total);
-    } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _error = error;
-        _loading = false;
-      });
+    await _vm.load();
+    if (mounted && _vm.summary != null) {
+      widget.onTotalChanged(_vm.summary!.total);
     }
   }
 
   Future<void> _mutate(PostReactionType? type) async {
-    if (_saving || _loading || !_showPicker || _summary == null) return;
-    if (_summary!.ownReaction == type) return;
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
-    try {
-      if (type == null) {
-        await widget.repository.removePostReaction(widget.postId);
-      } else {
-        await widget.repository.setPostReaction(widget.postId, type);
-      }
-      if (!mounted) return;
-      final summary = await widget.repository.getPostReactions(widget.postId);
-      if (!mounted) return;
-      setState(() {
-        _summary = summary;
-        _saving = false;
-      });
-      widget.onTotalChanged(summary.total);
-    } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _summary = null;
-        _saving = false;
-        _error = error;
-      });
+    if (!_showPicker) return;
+    final changed = await _vm.mutate(type);
+    if (changed && mounted && _vm.summary != null) {
+      widget.onTotalChanged(_vm.summary!.total);
     }
+  }
+
+  @override
+  void dispose() {
+    _vm.dispose();
+    super.dispose();
   }
 
   String _label(AppLocalizations l10n, PostReactionType type) => switch (type) {
@@ -101,11 +63,14 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
   };
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _vm, builder: _buildDialog);
+
+  Widget _buildDialog(BuildContext context, Widget? child) {
     final l10n = AppLocalizations.of(context);
-    final summary = _summary;
+    final summary = _vm.summary;
     return PopScope(
-      canPop: !_saving,
+      canPop: !_vm.saving,
       child: Dialog(
         insetPadding: EdgeInsets.symmetric(
           horizontal: MediaQuery.sizeOf(context).width * 0.05,
@@ -128,12 +93,12 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
                       : l10n.communityReactionsTitle,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                if (_loading)
+                if (_vm.loading)
                   const Center(child: CircularProgressIndicator())
-                else if (_error != null) ...[
+                else if (_vm.error != null) ...[
                   Text(
-                    _error is ApiException
-                        ? communityError(_error)
+                    _vm.error is ApiException
+                        ? communityError(_vm.error)
                         : l10n.communityReactionsError,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
@@ -165,7 +130,7 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
                       borderRadius: BorderRadius.circular(12),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
-                        onTap: _showPicker && !_saving
+                        onTap: _showPicker && !_vm.saving
                             ? () => _mutate(type)
                             : null,
                         child: Padding(
@@ -202,12 +167,12 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton(
-                        onPressed: _saving ? null : () => _mutate(null),
+                        onPressed: _vm.saving ? null : () => _mutate(null),
                         child: Text(l10n.communityRemoveReaction),
                       ),
                     ),
                 ],
-                if (_saving)
+                if (_vm.saving)
                   const Center(
                     child: SizedBox.square(
                       dimension: 24,
@@ -217,7 +182,7 @@ class _PostReactionsDialogState extends State<PostReactionsDialog> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: _saving
+                    onPressed: _vm.saving
                         ? null
                         : () => Navigator.of(context).pop(),
                     child: Text(l10n.communityReactionsClose),

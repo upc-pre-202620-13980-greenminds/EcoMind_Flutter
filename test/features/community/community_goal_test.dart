@@ -1,3 +1,8 @@
+import 'package:ecomind_parents/features/community/application/get_community_goal_panel_use_case.dart';
+import 'package:ecomind_parents/features/community/application/create_community_goal_use_case.dart';
+import 'package:ecomind_parents/features/community/application/join_community_goal_use_case.dart';
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
 import 'package:ecomind_parents/features/community/domain/event_participation.dart';
 
 import 'dart:async';
@@ -5,7 +10,6 @@ import 'dart:convert';
 
 import 'package:ecomind_parents/features/community/domain/community.dart';
 import 'package:ecomind_parents/features/community/domain/community_goal_repository.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/community/presentation/community_goal_card.dart';
 import 'package:ecomind_parents/features/community/presentation/community_goal_view_model.dart';
 import 'package:ecomind_parents/features/community/presentation/local_community_page.dart';
@@ -39,7 +43,7 @@ void main() {
                 description: '',
                 locality: 'Lima',
               ),
-              repository: repository,
+              viewModels: CommunityViewModelFactory(repository: repository),
               isActive: isActive,
               onBack: () {},
             ),
@@ -159,7 +163,7 @@ void main() {
   });
 
   test('authenticated API parses panel flags and sends only supported command fields', () async {
-    final repository = CommunityRepository(sessionRepository: _Sessions());
+    final repository = CommunityRepositoryImpl(sessionRepository: _Sessions());
     await http.runWithClient(
       () async {
         final panel = await repository.getGoalPanel(7);
@@ -319,7 +323,9 @@ CommunityGoalViewModel _vm(_Goals api, {bool isTopic = true}) =>
     CommunityGoalViewModel(
       communityId: 7,
       isTopicCommunity: isTopic,
-      repository: api,
+      getPanel: GetCommunityGoalPanelUseCase(repository: api),
+      createGoal: CreateCommunityGoalUseCase(repository: api),
+      joinGoal: JoinCommunityGoalUseCase(repository: api),
     );
 
 CommunityGoal _goal({int progress = 38, int participants = 4}) => CommunityGoal(
@@ -394,7 +400,7 @@ class _Sessions implements SessionRepository {
   Future<void> clearSession() async {}
 }
 
-class _PageGoals extends CommunityRepository {
+class _PageGoals extends CommunityRepositoryImpl {
   _PageGoals(this.api) : super(sessionRepository: _Sessions());
   final _Goals api;
   @override

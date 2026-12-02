@@ -1,4 +1,4 @@
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
+import 'package:ecomind_parents/features/community/domain/community_repository.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 
 import '../../domain/group_achievements/group_achievement.dart';

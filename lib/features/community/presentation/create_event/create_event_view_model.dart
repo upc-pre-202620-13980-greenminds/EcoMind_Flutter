@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-import '../../application/community_event_use_cases.dart';
+import '../../application/can_create_community_events_use_case.dart';
+import '../../application/create_community_event_use_case.dart';
+import '../../application/upload_event_image_use_case.dart';
 import '../../domain/community.dart';
 import '../../domain/community_icon.dart';
 import '../../domain/event_participation.dart';
@@ -8,9 +10,15 @@ import '../../domain/event_participation.dart';
 enum EventFormError { name, capacity, schedule, coordinates }
 
 class CreateEventViewModel extends ChangeNotifier {
-  CreateEventViewModel(this.useCases, this.communityId);
-
-  final CommunityEventUseCases useCases;
+  CreateEventViewModel({
+    required this.checkCreationPermission,
+    required this.createEvent,
+    required this.uploadImage,
+    required this.communityId,
+  });
+  final CanCreateCommunityEventsUseCase checkCreationPermission;
+  final CreateCommunityEventUseCase createEvent;
+  final UploadEventImageUseCase uploadImage;
   final int communityId;
   bool checkingPermission = true;
   bool canCreate = false;
@@ -32,7 +40,7 @@ class CreateEventViewModel extends ChangeNotifier {
     error = null;
     _notify();
     try {
-      final allowed = await useCases.canCreate();
+      final allowed = await checkCreationPermission.execute();
       if (_disposed) return;
       canCreate = allowed;
     } catch (failure) {
@@ -104,10 +112,10 @@ class CreateEventViewModel extends ChangeNotifier {
     _notify();
     try {
       if (image != null && _uploadedUrl == null) {
-        _uploadedUrl = await useCases.uploadImage(image!);
+        _uploadedUrl = await uploadImage.execute(image!);
         if (_disposed) return;
       }
-      created = await useCases.create(
+      created = await createEvent.execute(
         NewCommunityEvent(
           communityId: communityId,
           name: name.trim(),

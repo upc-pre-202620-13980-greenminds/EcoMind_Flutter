@@ -2,18 +2,19 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/event_participation.dart';
-import '../infrastructure/community_repository.dart';
+import '../community_view_model_factory.dart';
+import 'community_events_view_model.dart';
 import 'community_event_card.dart';
 import 'community_widgets.dart';
 
 class MyEventsPage extends StatefulWidget {
   const MyEventsPage({
     super.key,
-    required this.repository,
+    required this.viewModels,
     required this.onBack,
   });
 
-  final CommunityRepository repository;
+  final CommunityViewModelFactory viewModels;
   final VoidCallback onBack;
 
   @override
@@ -22,9 +23,9 @@ class MyEventsPage extends StatefulWidget {
 
 class _MyEventsPageState extends State<MyEventsPage>
     with WidgetsBindingObserver {
-  late Future<List<EventParticipation>> _events = widget.repository
-      .getEventParticipation();
-  String _query = '';
+  late final CommunityEventsViewModel _vm = widget.viewModels.events(
+    mine: true,
+  );
 
   @override
   void initState() {
@@ -40,18 +41,17 @@ class _MyEventsPageState extends State<MyEventsPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _vm.dispose();
     super.dispose();
   }
 
-  Future<void> _refresh() async {
-    setState(() => _events = widget.repository.getEventParticipation());
-    try {
-      await _events;
-    } catch (_) {}
-  }
+  Future<void> _refresh() => _vm.refresh();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _vm, builder: _buildPage);
+
+  Widget _buildPage(BuildContext context, Widget? child) {
     final l10n = AppLocalizations.of(context);
     return RefreshIndicator(
       onRefresh: _refresh,
@@ -77,8 +77,7 @@ class _MyEventsPageState extends State<MyEventsPage>
           ),
           const SizedBox(height: 12),
           TextField(
-            onChanged: (value) =>
-                setState(() => _query = value.trim().toLowerCase()),
+            onChanged: _vm.search,
             decoration: InputDecoration(
               hintText: l10n.communitySearch,
               prefixIcon: const Icon(Icons.search),
@@ -86,7 +85,7 @@ class _MyEventsPageState extends State<MyEventsPage>
           ),
           const SizedBox(height: 16),
           FutureBuilder<List<EventParticipation>>(
-            future: _events,
+            future: _vm.events,
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return CommunityFailure(
@@ -99,11 +98,7 @@ class _MyEventsPageState extends State<MyEventsPage>
                   child: CircularProgressIndicator(color: communityPrimary),
                 );
               }
-              final items = snapshot.data!
-                  .where(
-                    (item) => item.event.name.toLowerCase().contains(_query),
-                  )
-                  .toList();
+              final items = _vm.filtered(snapshot.data!);
               if (items.isEmpty) return Text(l10n.eventNoMine);
               return Column(
                 children: [
@@ -113,7 +108,7 @@ class _MyEventsPageState extends State<MyEventsPage>
                       child: CommunityEventCard(
                         key: ValueKey(item.event.id),
                         item: item,
-                        repository: widget.repository,
+                        viewModels: widget.viewModels,
                         onChanged: _refresh,
                       ),
                     ),

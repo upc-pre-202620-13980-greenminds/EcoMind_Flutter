@@ -79,7 +79,7 @@ class EventParticipationDialog extends StatelessWidget {
                               style: _detailStyle,
                             ),
                             _detail(
-                            l10n.eventCreator,
+                              l10n.eventCreator,
                               item.creatorName.trim().isEmpty
                                   ? l10n.communityCreatorUnavailable
                                   : item.creatorName,

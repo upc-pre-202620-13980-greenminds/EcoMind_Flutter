@@ -4,7 +4,8 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/event_participation.dart';
-import '../infrastructure/community_repository.dart';
+import '../community_view_model_factory.dart';
+import 'event_actions_view_model.dart';
 import 'community_widgets.dart';
 import 'event_chat_page.dart';
 import 'event_participation_dialog.dart';
@@ -14,12 +15,12 @@ class CommunityEventCard extends StatefulWidget {
   const CommunityEventCard({
     super.key,
     required this.item,
-    required this.repository,
+    required this.viewModels,
     required this.onChanged,
   });
 
   final EventParticipation item;
-  final CommunityRepository repository;
+  final CommunityViewModelFactory viewModels;
   final VoidCallback onChanged;
 
   @override
@@ -28,7 +29,8 @@ class CommunityEventCard extends StatefulWidget {
 
 class _CommunityEventCardState extends State<CommunityEventCard> {
   Timer? _clock;
-  bool _busy = false;
+  late final EventActionsViewModel _vm = widget.viewModels.eventActions();
+  bool get _busy => _vm.busy;
 
   @override
   void initState() {
@@ -41,30 +43,23 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
   @override
   void dispose() {
     _clock?.cancel();
+    _vm.dispose();
     super.dispose();
   }
 
   Future<void> _run(
-    Future<void> Function() operation, {
+    Future<bool> Function() operation, {
     Future<void> Function()? onSuccess,
   }) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      await operation();
-      if (mounted) {
-        setState(() => _busy = false);
-        await onSuccess?.call();
-      }
+    final success = await operation();
+    if (!mounted) return;
+    if (success) {
+      await onSuccess?.call();
       if (mounted) widget.onChanged();
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(communityError(error))));
-        widget.onChanged();
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
+    } else if (_vm.error != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(communityError(_vm.error))));
+      widget.onChanged();
     }
   }
 
@@ -77,10 +72,7 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
     );
     if (family == null || !mounted || !item.active) return;
     await _run(
-      () => widget.repository.registerForEvent(
-        item.event.id,
-        familyId: family ? item.familyId : null,
-      ),
+      () => _vm.join(item, asFamily: family),
       onSuccess: () => showDialog<void>(
         context: context,
         barrierDismissible: false,
@@ -112,16 +104,7 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
       ),
     );
     if (confirmed != true || !mounted) return;
-    await _run(
-      () => group
-          ? widget.repository.cancelEventGroup(
-              item.event.id,
-              item.registrationId!,
-            )
-          : item.creator
-          ? widget.repository.deleteEvent(item.event.id)
-          : widget.repository.leaveEvent(item.event.id),
-    );
+    await _run(() => _vm.leave(item, group: group));
   }
 
   Widget _button(String label, VoidCallback? onPressed, {bool red = false}) =>
@@ -138,7 +121,10 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _vm, builder: _buildCard);
+
+  Widget _buildCard(BuildContext context, Widget? child) {
     final l10n = AppLocalizations.of(context);
     final item = widget.item;
     return Container(
@@ -222,8 +208,7 @@ class _CommunityEventCardState extends State<CommunityEventCard> {
                               await Navigator.of(context).push(
                                 MaterialPageRoute<void>(
                                   builder: (_) => EventChatPage(
-                                    item: item,
-                                    repository: widget.repository,
+                                    viewModel: widget.viewModels.chat(item),
                                   ),
                                 ),
                               );

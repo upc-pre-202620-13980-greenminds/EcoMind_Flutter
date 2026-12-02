@@ -25,8 +25,7 @@ import 'package:ecomind_parents/features/users/presentation/notifications/notifi
 import 'package:ecomind_parents/features/users/presentation/profile/profile_page.dart';
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/report/weekly_report_view_model.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
-import 'package:ecomind_parents/features/community/domain/community_locality_repository.dart';
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
 import 'package:ecomind_parents/features/community/presentation/community_home_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +61,7 @@ class _MainPageState extends State<MainPage> {
     families: getIt<FamilyApi>(),
   );
 
-  late final communityRepository = getIt<CommunityRepository>();
+  late final communityViewModels = getIt<CommunityViewModelFactory>();
 
   List<Widget> get pages => [
     StorePage(
@@ -88,8 +87,7 @@ class _MainPageState extends State<MainPage> {
       isActive: selectedIndex == 3,
     ),
     CommunityHomePage(
-      repository: communityRepository,
-      localityRepository: getIt<CommunityLocalityRepository>(),
+      viewModels: communityViewModels,
       isActive: selectedIndex == _communityTabIndex,
     ),
     ProfilePage(

@@ -1,3 +1,6 @@
+import 'package:ecomind_parents/features/community/community_view_model_factory.dart';
+import 'package:ecomind_parents/features/community/infrastructure/community_repository_impl.dart';
+
 import 'dart:async';
 
 import 'package:ecomind_parents/core/app_database.dart';
@@ -7,7 +10,6 @@ import 'package:ecomind_parents/features/community/infrastructure/local_communit
 import 'package:ecomind_parents/features/community/domain/community.dart';
 import 'package:ecomind_parents/features/community/domain/community_locality_repository.dart';
 import 'package:ecomind_parents/features/community/domain/community_location_repository.dart';
-import 'package:ecomind_parents/features/community/infrastructure/community_repository.dart';
 import 'package:ecomind_parents/features/community/presentation/community_home_page.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
@@ -229,9 +231,11 @@ Future<void> _open(
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: CommunityHomePage(
-          repository: directory,
-          locationRepository: locations,
-          localityRepository: preferences,
+          viewModels: CommunityViewModelFactory(
+            repository: directory,
+            locationRepository: locations,
+            localityRepository: preferences,
+          ),
         ),
       ),
     ),
@@ -265,7 +269,7 @@ class _Locations implements CommunityLocationRepository {
   }
 }
 
-class _Directory extends CommunityRepository {
+class _Directory extends CommunityRepositoryImpl {
   _Directory() : super(sessionRepository: _Sessions());
   final localities = <String>[];
 
