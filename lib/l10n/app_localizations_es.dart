@@ -1265,6 +1265,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get communityChangeLocality => 'Cambiar';
 
   @override
+  String get communityDetectLocation => 'Detectar ubicación';
+
+  @override
+  String get communityLocationPrecisionRequired =>
+      'No se recibió una ubicación con el acceso aproximado. Activa la ubicación precisa en los ajustes de la app y reintenta, o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityDetectingLocation => 'Detectando localidad...';
+
+  @override
+  String get communityLocationPermissionDenied =>
+      'No se concedió el permiso de ubicación. Reintenta o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityLocationPermissionPermanent =>
+      'Activa el permiso de ubicación en los ajustes de la app y reintenta. También puedes ingresar tu localidad manualmente.';
+
+  @override
+  String get communityLocationDisabled =>
+      'Activa la ubicación del dispositivo y reintenta, o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityLocationUnavailable =>
+      'No se pudo obtener tu ubicación. Reintenta o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityGeocodingUnavailable =>
+      'No se pudo identificar tu localidad. Reintenta o ingrésala manualmente.';
+
+  @override
+  String get communityLocationSettings => 'Abrir ajustes';
+
+  @override
+  String get communityLocationSettingsError =>
+      'No se pudieron abrir los ajustes. Ábrelos manualmente desde tu dispositivo.';
+
+  @override
   String get communityJoin => 'Unirme';
 
   @override

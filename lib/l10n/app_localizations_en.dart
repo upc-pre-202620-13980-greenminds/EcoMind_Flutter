@@ -1252,6 +1252,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityChangeLocality => 'Change';
 
   @override
+  String get communityDetectLocation => 'Detect location';
+
+  @override
+  String get communityLocationPrecisionRequired =>
+      'No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.';
+
+  @override
+  String get communityDetectingLocation => 'Detecting locality...';
+
+  @override
+  String get communityLocationPermissionDenied =>
+      'Location permission was denied. Try again or enter your locality manually.';
+
+  @override
+  String get communityLocationPermissionPermanent =>
+      'Enable location permission in app settings, then try again. You can also enter your locality manually.';
+
+  @override
+  String get communityLocationDisabled =>
+      'Turn on location services, then try again, or enter your locality manually.';
+
+  @override
+  String get communityLocationUnavailable =>
+      'Could not obtain your location. Try again or enter your locality manually.';
+
+  @override
+  String get communityGeocodingUnavailable =>
+      'Could not identify your locality. Try again or enter it manually.';
+
+  @override
+  String get communityLocationSettings => 'Open settings';
+
+  @override
+  String get communityLocationSettingsError =>
+      'Could not open settings. Open your device settings manually.';
+
+  @override
   String get communityJoin => 'Join';
 
   @override

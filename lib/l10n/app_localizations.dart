@@ -2185,6 +2185,66 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get communityChangeLocality;
 
+  /// No description provided for @communityDetectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect location'**
+  String get communityDetectLocation;
+
+  /// No description provided for @communityLocationPrecisionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.'**
+  String get communityLocationPrecisionRequired;
+
+  /// No description provided for @communityDetectingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting locality...'**
+  String get communityDetectingLocation;
+
+  /// No description provided for @communityLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied. Try again or enter your locality manually.'**
+  String get communityLocationPermissionDenied;
+
+  /// No description provided for @communityLocationPermissionPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable location permission in app settings, then try again. You can also enter your locality manually.'**
+  String get communityLocationPermissionPermanent;
+
+  /// No description provided for @communityLocationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services, then try again, or enter your locality manually.'**
+  String get communityLocationDisabled;
+
+  /// No description provided for @communityLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not obtain your location. Try again or enter your locality manually.'**
+  String get communityLocationUnavailable;
+
+  /// No description provided for @communityGeocodingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not identify your locality. Try again or enter it manually.'**
+  String get communityGeocodingUnavailable;
+
+  /// No description provided for @communityLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get communityLocationSettings;
+
+  /// No description provided for @communityLocationSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open settings. Open your device settings manually.'**
+  String get communityLocationSettingsError;
+
   /// No description provided for @communityJoin.
   ///
   /// In en, this message translates to:

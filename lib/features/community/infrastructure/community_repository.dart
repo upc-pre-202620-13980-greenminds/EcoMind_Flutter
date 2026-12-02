@@ -23,17 +23,17 @@ class CommunityRepository implements CommunityDirectoryRepository {
   final SessionRepository _sessions;
 
   Future<CommunityDirectory> getDirectory(String locality) async {
-    final (communities, memberships) = await (
+    final results = await Future.wait<Object?>([
       _request(
         '/Communities',
         query: {'type': 'local', if (locality.isNotEmpty) 'locality': locality},
       ),
       _request('/Memberships'),
-    ).wait;
+    ], eagerError: true);
 
     return (
-      communities: _parseCommunities(communities),
-      membershipIds: _membershipIds(memberships),
+      communities: _parseCommunities(results[0]),
+      membershipIds: _membershipIds(results[1]),
     );
   }
 
@@ -56,13 +56,13 @@ class CommunityRepository implements CommunityDirectoryRepository {
 
   @override
   Future<CommunityDirectory> getTopicDirectory() async {
-    final (communities, memberships) = await (
+    final results = await Future.wait<Object?>([
       _request('/Communities', query: {'type': 'topic'}),
       _request('/Memberships'),
-    ).wait;
+    ], eagerError: true);
     return (
-      communities: _parseCommunities(communities),
-      membershipIds: _membershipIds(memberships),
+      communities: _parseCommunities(results[0]),
+      membershipIds: _membershipIds(results[1]),
     );
   }
 
