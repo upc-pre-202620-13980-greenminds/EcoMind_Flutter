@@ -22,6 +22,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navRanking => 'Ranking';
 
   @override
+  String get rankingLocal => 'Local';
+
+  @override
+  String get rankingGlobal => 'Global';
+
+  @override
+  String get rankingFriends => 'Friends';
+
+  @override
+  String get rankingFamilies => 'Families';
+
+  @override
+  String get rankingDaily => 'Daily';
+
+  @override
+  String get rankingWeekly => 'Weekly';
+
+  @override
+  String get rankingMonthly => 'Monthly';
+
+  @override
+  String get rankingAllTime => 'All-time';
+
+  @override
+  String get rankingLoading => 'Loading rankings…';
+
+  @override
+  String get rankingLocked => 'Complete an activity to access the ranking';
+
+  @override
+  String get rankingLockedDescription =>
+      'You need to have completed an activity in the last seven days.';
+
+  @override
+  String get rankingSessionRequired => 'Sign in again to view the ranking';
+
+  @override
+  String get rankingLoadFailed => 'Couldn’t load the ranking';
+
+  @override
+  String get rankingLoadFailedDescription =>
+      'Check your connection and try again.';
+
+  @override
+  String get rankingRetry => 'Try again';
+
+  @override
+  String get rankingEmpty => 'No information available';
+
+  @override
+  String get rankingLocalityRequired =>
+      'Choose your locality to see the local ranking';
+
+  @override
+  String get rankingLocalityDescription =>
+      'Join a local community to compare EcoPoints with nearby members.';
+
+  @override
+  String get rankingChooseLocality => 'Open Communities';
+
+  @override
+  String get rankingYourFamily => 'Your family';
+
+  @override
+  String get rankingYourPosition => 'Your position';
+
+  @override
+  String rankingPosition(String position, String points) {
+    return '#$position · $points EcoPoints';
+  }
+
+  @override
+  String get rankingNoPosition => 'No position in this period';
+
+  @override
+  String get rankingToday => 'Today';
+
+  @override
+  String get rankingThisWeek => 'This week';
+
+  @override
+  String get rankingThisMonth => 'This month';
+
+  @override
+  String rankingTopForPeriod(String period) {
+    return 'Top 20 · $period';
+  }
+
+  @override
+  String get rankingEcopoints => 'EcoPoints';
+
+  @override
+  String rankingCurrentName(String name) {
+    return '$name (You)';
+  }
+
+  @override
   String get navMainMenu => 'Quests';
 
   @override
@@ -286,6 +383,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get medalsEmpty => 'You have no medals yet.';
+
+  @override
+  String get achievementViewAll => 'View all';
+
+  @override
+  String get achievementViewAllLabel => 'View all medals and achievements';
+
+  @override
+  String get achievementDetailTitle => 'Achievement details';
+
+  @override
+  String get achievementEarned => 'Earned';
+
+  @override
+  String get achievementPending => 'Pending';
+
+  @override
+  String get achievementArchived => 'Archived';
+
+  @override
+  String achievementEarnedCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Earned · $countString';
+  }
+
+  @override
+  String achievementPendingCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Pending · $countString';
+  }
+
+  @override
+  String get achievementPendingEmpty => 'You have no pending achievements.';
+
+  @override
+  String get achievementLoadFailed => 'Could not load achievements. Try again.';
+
+  @override
+  String get achievementNotFound => 'This achievement is no longer available.';
+
+  @override
+  String get achievementSessionExpired =>
+      'Your session has expired. Sign in again.';
+
+  @override
+  String get achievementUntitled => 'Achievement';
+
+  @override
+  String get achievementRequirement => 'Requirement';
+
+  @override
+  String get achievementAwardDate => 'Date earned';
+
+  @override
+  String achievementQuestTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Complete $countString quests',
+      one: 'Complete 1 quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementStreakTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reach a streak of $countString days',
+      one: 'Reach a streak of 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementEcoPointsTarget(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Earn $countString EcoPoints',
+      one: 'Earn 1 EcoPoint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achievementMetricTarget(String metric, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$metric · Target: $countString';
+  }
 
   @override
   String get familyEmptyStudentMessage =>
@@ -1491,4 +1700,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get questsOfflineEdited =>
       'Changes saved on this device. They will sync when a connection is available.';
+
+  @override
+  String get gamificationProgressLink => 'Gamification progress';
+
+  @override
+  String get gamificationRewardLink => 'Reward history';
+
+  @override
+  String get gamificationGroupsLink => 'Group achievements';
+
+  @override
+  String get shareAchievement => 'Share achievement';
+
+  @override
+  String get confirmAchievementShare => 'Share this achievement?';
+
+  @override
+  String get confirmAchievementShareBody =>
+      'Members of the selected community will be able to see it.';
+
+  @override
+  String get achievementSharePublished => 'Achievement published';
+
+  @override
+  String get achievementSharePending => 'Publication pending';
+
+  @override
+  String get achievementSharePendingBody =>
+      'We received your request. Refresh for the latest status.';
+
+  @override
+  String get refreshAchievementShare => 'Check publication status';
+
+  @override
+  String get achievementShareNoCommunities =>
+      'Join a community to share your achievement.';
+
+  @override
+  String get achievementShareSelectCommunity => 'Choose a community';
+
+  @override
+  String get previousAchievementDestination =>
+      'Retrying uses the community selected for the original request.';
+
+  @override
+  String get gamificationNextWeeklyBonus => 'Next weekly streak bonus';
+
+  @override
+  String gamificationWeeklyBonusProgress(int goal, int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: '$remaining more active days',
+      one: '1 more active day',
+    );
+    return 'Reach a $goal-day streak. $_temp0.';
+  }
+
+  @override
+  String gamificationWeeklyBonusAmount(int points) {
+    return '+$points EcoPoints';
+  }
+
+  @override
+  String get gamificationWeeklyBonusPending => 'Awaiting streak update';
 }

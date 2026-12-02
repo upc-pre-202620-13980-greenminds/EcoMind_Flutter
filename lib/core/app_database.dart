@@ -11,8 +11,8 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      // Version 4 adds per-account quest snapshots and their pending changes.
-      version: 4,
+      // Version 5 stores in-flight achievement shares alongside offline quests.
+      version: 5,
       onCreate: (db, version) async {
         // A single row with the session of the signed in user
         await db.execute(
@@ -36,6 +36,7 @@ class AppDatabase {
         await _createCommitmentTable(db);
         await _createLearningTables(db);
         await _createQuestTables(db);
+        await _createAchievementShareTable(db);
       },
       // A phone that already had version 1 keeps its session and preferences
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -50,11 +51,13 @@ class AppDatabase {
           );
           await _createCommitmentTable(db);
         }
-        if (oldVersion < 4) {
-          await _createQuestTables(db);
-        }
         if (oldVersion < 3) {
           await _createLearningTables(db);
+        }
+        if (oldVersion < 5) {
+          // Version 4 preview builds could have either table.
+          await _createQuestTables(db);
+          await _createAchievementShareTable(db);
         }
       },
     );
@@ -72,8 +75,17 @@ class AppDatabase {
 
   Future<void> _createQuestTables(Database db) async {
     await db.execute(
-      'create table quest_offline ('
+      'create table if not exists quest_offline ('
       'account_id integer primary key, data text not null)',
+    );
+  }
+
+  Future<void> _createAchievementShareTable(Database db) async {
+    await db.execute(
+      'create table if not exists achievement_share_request ('
+      'account_id integer not null, award_id text not null, '
+      'community_id integer not null, request_id text not null, '
+      'primary key (account_id, award_id))',
     );
   }
 

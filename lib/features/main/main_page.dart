@@ -1,6 +1,14 @@
+import 'package:ecomind_parents/features/gamification/progress/presentation/gamification_summary_page.dart';
+import 'package:ecomind_parents/features/gamification/progress/presentation/gamification_summary_view_model.dart';
+import 'package:ecomind_parents/features/gamification/rewards/presentation/reward_history_page.dart';
+import 'package:ecomind_parents/features/gamification/rewards/presentation/reward_history_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_routes.dart';
+import 'package:ecomind_parents/features/users/presentation/group_achievements/group_achievements_page.dart';
+import 'package:ecomind_parents/features/users/presentation/group_achievements/group_achievements_view_model.dart';
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/learning/presentation/tutorial_overlay.dart';
-import 'package:ecomind_parents/core/widgets/coming_soon_view.dart';
+import 'package:ecomind_parents/features/gamification/infrastructure/ranking_repository.dart';
+import 'package:ecomind_parents/features/gamification/presentation/ranking_page.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_view_model.dart';
@@ -11,6 +19,7 @@ import 'package:ecomind_parents/features/quests/presentation/quests_home_view_mo
 import 'package:ecomind_parents/features/quests/presentation/quest_progress_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_progress_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quests_home_page.dart';
+import 'package:ecomind_parents/features/users/infrastructure/remote/family_api.dart';
 import 'package:ecomind_parents/features/users/presentation/family/family_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/notifications/notifications_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/profile/profile_page.dart';
@@ -29,7 +38,9 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
+  static const _rankingTabIndex = 1;
   static const _questsTabIndex = 2;
+  static const _communityTabIndex = 4;
   int selectedIndex = _questsTabIndex;
   final visitedTabs = <int>{_questsTabIndex};
 
@@ -46,16 +57,25 @@ class _MainPageState extends State<MainPage> {
   late final questsHomeViewModel = getIt<QuestsHomeViewModel>();
   late final questProgressViewModel = getIt<QuestProgressViewModel>();
 
-  late final communityRepository = CommunityRepository(
-    sessionRepository: getIt<SessionRepository>(),
+  late final rankingRepository = RankingRepository(
+    sessions: getIt<SessionRepository>(),
+    families: getIt<FamilyApi>(),
   );
+
+  late final communityRepository = getIt<CommunityRepository>();
 
   List<Widget> get pages => [
     StorePage(
       viewModel: storeViewModel,
       onBalanceChanged: profileViewModel.loadProfile,
     ),
-    const ComingSoonView(),
+    RankingPage(
+      repository: rankingRepository,
+      isActive: selectedIndex == _rankingTabIndex,
+      onSignIn: _openSignIn,
+      onOpenProgress: _openGamification,
+      onChooseLocality: () => _selectTab(_communityTabIndex),
+    ),
     QuestsHomePage(
       profile: profileViewModel,
       familyViewModel: familyViewModel,
@@ -120,24 +140,71 @@ class _MainPageState extends State<MainPage> {
   void onNotificationsChanged() {
     final tab = notificationsViewModel.takeRequestedTab();
     if (tab != null && mounted) {
-      setState(() {
-        visitedTabs.add(tab.mainTabIndex);
-        selectedIndex = tab.mainTabIndex;
-      });
+      _selectTab(tab.mainTabIndex);
     }
+  }
+
+  void _selectTab(int index) {
+    setState(() {
+      visitedTabs.add(index);
+      selectedIndex = index;
+    });
   }
 
   // An expired token sends the parent back to Sign in
   void onProfileChanged() {
     if (profileViewModel.state.isSessionExpired && mounted) {
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(
-          builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
-        ),
-        (route) => false,
-      );
+      _openSignIn();
     }
+  }
+
+  void _openSignIn() {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
+      ),
+      (route) => false,
+    );
+  }
+
+  Future<void> _openGamification() async {
+    final model = getIt<GamificationSummaryViewModel>();
+    final route = MaterialPageRoute<void>(
+      builder: (context) => GamificationSummaryPage(
+        viewModel: model,
+        topBar: const MainTopBar(),
+        onSessionExpired: _openSignIn,
+        onOpenCatalog: () => openAchievementCatalog(context, _openSignIn),
+        onOpenRewards: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => RewardHistoryPage(
+              viewModel: getIt<RewardHistoryViewModel>(),
+              onSessionExpired: _openSignIn,
+            ),
+          ),
+        ),
+        onOpenGroups: () => _openGroupAchievements(context),
+      ),
+    );
+    await Navigator.of(context).push(route);
+    await route.completed;
+    model.dispose();
+  }
+
+  Future<void> _openGroupAchievements(BuildContext context) async {
+    final model = getIt<GroupAchievementsViewModel>();
+    final route = MaterialPageRoute<void>(
+      builder: (context) => Scaffold(
+        appBar: AppBar(),
+        body: SafeArea(
+          child: GroupAchievementsPage(viewModel: model, onSignIn: _openSignIn),
+        ),
+      ),
+    );
+    await Navigator.of(context).push(route);
+    await route.completed;
+    model.dispose();
   }
 
   @override
@@ -180,12 +247,7 @@ class _MainPageState extends State<MainPage> {
               ),
               NavigationBar(
                 selectedIndex: selectedIndex,
-                onDestinationSelected: (value) {
-                  setState(() {
-                    visitedTabs.add(value);
-                    selectedIndex = value;
-                  });
-                },
+                onDestinationSelected: _selectTab,
                 height: 62,
                 // The design only shows the icons; the label is still read by the screen reader
                 labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,

@@ -7,66 +7,117 @@ import 'package:ecomind_parents/features/users/infrastructure/remote/achievement
 import 'package:ecomind_parents/features/users/infrastructure/remote/achievement_dto.dart';
 import 'package:http/http.dart' as http;
 
-// Endpoints of the Gamification context that the weekly report and the medals read
 class GamificationApi {
+  static const pageSize = 100;
+  static const _basePath = '/api/v1/gamification';
+
   // The newest awards come first; 100 is the largest page the backend allows
   Future<List<AchievementAwardDto>> getFamilyAchievements(
     String accessToken,
     int familyId,
   ) async {
-    final http.Response response = await http
-        .get(
-          ApiConfig.uri(
-            '/api/v1/gamification/families/$familyId/achievements',
-            {'page': '0', 'size': '100'},
-          ),
-          headers: {'Authorization': 'Bearer $accessToken'},
-        )
-        .timeout(ApiConfig.timeout);
+    final json = await _get('/families/$familyId/achievements', accessToken, {
+      'page': '0',
+      'size': '$pageSize',
+    }) as List<dynamic>;
+    return json.map((item) => AchievementAwardDto.fromJson(item)).toList();
+  }
 
-    if (response.statusCode == HttpStatus.ok) {
-      final List jsons = jsonDecode(utf8.decode(response.bodyBytes));
-      return jsons.map((e) => AchievementAwardDto.fromJson(e)).toList();
-    }
-    throw ApiException.fromResponse(response);
+  Future<List<AchievementAwardDto>> getCommunityAchievements(
+    String accessToken,
+    int communityId, {
+    required int page,
+  }) async {
+    final json = await _get(
+      '/communities/$communityId/achievements',
+      accessToken,
+      {'page': '$page', 'size': '$pageSize'},
+    ) as List<dynamic>;
+    return json.map((item) => AchievementAwardDto.fromJson(item)).toList();
   }
 
   // Awards of the user of the token
   Future<List<AchievementAwardDto>> getMyAchievements(
-    String accessToken,
-  ) async {
-    final http.Response response = await http
-        .get(
-          ApiConfig.uri('/api/v1/gamification/me/achievements', {
-            'page': '0',
-            'size': '100',
-          }),
-          headers: {'Authorization': 'Bearer $accessToken'},
-        )
-        .timeout(ApiConfig.timeout);
-
-    if (response.statusCode == HttpStatus.ok) {
-      final List jsons = jsonDecode(utf8.decode(response.bodyBytes));
-      return jsons.map((e) => AchievementAwardDto.fromJson(e)).toList();
-    }
-    throw ApiException.fromResponse(response);
+    String accessToken, {
+    int page = 0,
+    int size = pageSize,
+  }) async {
+    final json = await _get('/me/achievements', accessToken, {
+      'page': '$page',
+      'size': '$size',
+    }) as List<dynamic>;
+    return json.map((item) => AchievementAwardDto.fromJson(item)).toList();
   }
 
-  // The awards only have the id of the achievement, so the names come from the catalog
-  Future<List<AchievementDto>> getAchievementCatalog(String accessToken) async {
+  Future<List<AchievementDto>> getAchievementCatalog(
+    String accessToken, {
+    int page = 0,
+    int size = pageSize,
+    String? scope,
+  }) async {
+    final json = await _get('/achievements', accessToken, {
+      'page': '$page',
+      'size': '$size',
+      'scope': ?scope,
+    }) as List<dynamic>;
+    return json.map((item) => AchievementDto.fromJson(item)).toList();
+  }
+
+  Future<AchievementDto> getAchievement(
+    String accessToken,
+    String achievementId,
+  ) async {
+    final json = await _get(
+      '/achievements/$achievementId',
+      accessToken,
+    ) as Map<String, dynamic>;
+    return AchievementDto.fromJson(json);
+  }
+
+  Future<Map<String, dynamic>> getShare(String token, String requestId) async =>
+      await _get('/achievement-shares/$requestId', token)
+          as Map<String, dynamic>;
+
+  Future<Map<String, dynamic>> requestShare(
+    String token, {
+    required String requestId,
+    required String awardId,
+    required int communityId,
+  }) async {
+    final response = await http
+        .post(
+          ApiConfig.uri('$_basePath/achievement-shares'),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode({
+            'requestId': requestId,
+            'awardId': awardId,
+            'communityId': communityId,
+          }),
+        )
+        .timeout(ApiConfig.timeout);
+    if (response.statusCode != HttpStatus.accepted) {
+      throw ApiException.fromResponse(response);
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+  }
+
+  Future<Object?> _get(
+    String path,
+    String accessToken, [
+    Map<String, String>? query,
+  ]) async {
     final http.Response response = await http
         .get(
-          ApiConfig.uri('/api/v1/gamification/achievements', {
-            'page': '0',
-            'size': '100',
-          }),
+          ApiConfig.uri('$_basePath$path', query),
           headers: {'Authorization': 'Bearer $accessToken'},
         )
         .timeout(ApiConfig.timeout);
 
     if (response.statusCode == HttpStatus.ok) {
-      final List jsons = jsonDecode(utf8.decode(response.bodyBytes));
-      return jsons.map((e) => AchievementDto.fromJson(e)).toList();
+      return jsonDecode(utf8.decode(response.bodyBytes));
     }
     throw ApiException.fromResponse(response);
   }

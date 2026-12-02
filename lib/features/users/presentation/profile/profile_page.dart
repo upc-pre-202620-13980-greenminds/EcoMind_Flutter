@@ -1,3 +1,7 @@
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_routes.dart';
+
+import 'dart:async';
+
 import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/learning/presentation/learning_page.dart';
 import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
@@ -10,7 +14,13 @@ import 'package:ecomind_parents/features/iam/domain/social_role.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_page.dart';
 import 'package:ecomind_parents/features/iam/presentation/sign_in/sign_in_view_model.dart';
 import 'package:ecomind_parents/features/iam/presentation/terms/terms_page.dart';
+import 'package:ecomind_parents/features/users/domain/achievement.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile.dart';
+import 'package:ecomind_parents/features/users/domain/users_exception.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_page.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_page.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_page.dart';
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_page.dart';
@@ -29,7 +39,7 @@ import 'package:ecomind_parents/features/users/presentation/profile/profile_view
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   final ProfileViewModel viewModel;
   final FamilyViewModel familyViewModel;
   final WeeklyReportViewModel weeklyReportViewModel;
@@ -38,6 +48,135 @@ class ProfilePage extends StatelessWidget {
     required this.viewModel,
     required this.familyViewModel,
     required this.weeklyReportViewModel,
+  });
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  AchievementCatalogViewModel? _catalog;
+  AchievementDetailViewModel? _detail;
+  bool _signingOut = false;
+
+  void _openCatalog() {
+    if (_catalog != null) return;
+    final catalog = getIt<AchievementCatalogViewModel>();
+    setState(() => _catalog = catalog);
+    catalog.addListener(_onAchievementChanged);
+    unawaited(catalog.load());
+  }
+
+  void _openDetail(Achievement selected) {
+    if (_detail != null) return;
+    final detail = getIt<AchievementDetailViewModel>(param1: selected);
+    setState(() => _detail = detail);
+    detail.addListener(_onAchievementChanged);
+    unawaited(detail.load());
+  }
+
+  void _onAchievementChanged() {
+    if (_detail?.state.error == UsersError.sessionExpired ||
+        _catalog?.state.error == UsersError.sessionExpired) {
+      unawaited(_signOut());
+    }
+  }
+
+  void _backFromAchievements() {
+    if (_detail case final detail?) {
+      setState(() => _detail = null);
+      detail.dispose();
+    } else if (_catalog case final catalog?) {
+      setState(() => _catalog = null);
+      catalog.dispose();
+    }
+  }
+
+  Future<void> _signOut() async {
+    if (_signingOut) return;
+    setState(() => _signingOut = true);
+    await widget.viewModel.signOut();
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
+      ),
+      (route) => false,
+    );
+  }
+
+  @override
+  void dispose() {
+    _detail?.dispose();
+    _catalog?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_signingOut) {
+      return Center(
+        child: CircularProgressIndicator(
+          semanticsLabel: AppLocalizations.of(context).loading,
+        ),
+      );
+    }
+    final catalog = _catalog;
+    final detail = _detail;
+    final isShowingAchievements =
+        catalog != null && TickerMode.valuesOf(context).enabled;
+
+    // Keep the catalog mounted behind its detail and let the main shell own the bars.
+    return PopScope(
+      canPop: !isShowingAchievements,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && isShowingAchievements) _backFromAchievements();
+      },
+      child: IndexedStack(
+        sizing: StackFit.expand,
+        index: detail != null
+            ? 2
+            : catalog != null
+            ? 1
+            : 0,
+        children: [
+          _ProfileContent(
+            viewModel: widget.viewModel,
+            familyViewModel: widget.familyViewModel,
+            weeklyReportViewModel: widget.weeklyReportViewModel,
+            onOpenCatalog: _openCatalog,
+            onSignOut: _signOut,
+          ),
+          if (catalog != null)
+            AchievementCatalogPage(
+              viewModel: catalog,
+              onOpenDetail: _openDetail,
+            ),
+          if (detail != null)
+            AchievementDetailPage(
+              viewModel: detail,
+              onShare: (item) => openAchievementShare(context, item, _signOut),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileContent extends StatelessWidget {
+  final ProfileViewModel viewModel;
+  final FamilyViewModel familyViewModel;
+  final WeeklyReportViewModel weeklyReportViewModel;
+  final VoidCallback onOpenCatalog;
+  final VoidCallback onSignOut;
+
+  const new({
+    required this.viewModel,
+    required this.familyViewModel,
+    required this.weeklyReportViewModel,
+    required this.onOpenCatalog,
+    required this.onSignOut,
   });
 
   void openWeeklyReport(BuildContext context) {
@@ -89,21 +228,6 @@ class ProfilePage extends StatelessWidget {
     if (saved != null) {
       viewModel.onCommitmentSaved(saved);
     }
-  }
-
-  Future<void> signOut(BuildContext context) async {
-    await viewModel.signOut();
-    if (!context.mounted) {
-      return;
-    }
-    // Nothing of the session stays behind Sign in
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => SignInPage(viewModel: getIt<SignInViewModel>()),
-      ),
-      (route) => false,
-    );
   }
 
   @override
@@ -170,6 +294,7 @@ class ProfilePage extends StatelessWidget {
                       achievements: state.achievements,
                       isLoading: state.isLoadingAchievements,
                       failed: state.achievementsFailed,
+                      onViewAll: onOpenCatalog,
                     ),
                     const SizedBox(height: 16),
                     TextLink(
@@ -181,7 +306,7 @@ class ProfilePage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    _SignOutButton(onPressed: () => signOut(context)),
+                    _SignOutButton(onPressed: onSignOut),
                   ],
                 ),
                 // Friends belongs to another member

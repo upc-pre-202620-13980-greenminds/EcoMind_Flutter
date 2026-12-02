@@ -2,6 +2,7 @@
 class MyAchievement {
   final String awardId;
   final String name;
+  final String? metric;
 
-  const new({required this.awardId, required this.name});
+  const new({required this.awardId, required this.name, this.metric});
 }

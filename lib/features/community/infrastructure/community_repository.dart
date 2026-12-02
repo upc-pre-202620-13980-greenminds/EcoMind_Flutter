@@ -31,15 +31,27 @@ class CommunityRepository implements CommunityDirectoryRepository {
     ).wait;
 
     return (
-      communities: (communities as List).map((item) {
-        final json = item as Map<String, dynamic>;
-        return communityFromJson(json);
-      }).toList(),
-      membershipIds: (memberships as List)
-          .map((item) => (item['community_id'] as num).toInt())
-          .toSet(),
+      communities: _parseCommunities(communities),
+      membershipIds: _membershipIds(memberships),
     );
   }
+
+  Future<List<Community>> getMyCommunities() async {
+    final memberships = _membershipIds(await _request('/Memberships'));
+    if (memberships.isEmpty) return const [];
+    final communities = _parseCommunities(await _request('/Communities'));
+    return communities.where((item) => memberships.contains(item.id)).toList();
+  }
+
+  Set<int> _membershipIds(Object? payload) => (payload as List)
+      .map((item) => (item['community_id'] as num).toInt())
+      .toSet();
+
+  List<Community> _parseCommunities(Object? payload) =>
+      (payload as List).map((item) {
+        final json = item as Map<String, dynamic>;
+        return communityFromJson(json);
+      }).toList();
 
   @override
   Future<CommunityDirectory> getTopicDirectory() async {
@@ -48,12 +60,8 @@ class CommunityRepository implements CommunityDirectoryRepository {
       _request('/Memberships'),
     ).wait;
     return (
-      communities: (communities as List)
-          .map((item) => communityFromJson(item as Map<String, dynamic>))
-          .toList(),
-      membershipIds: (memberships as List)
-          .map((item) => (item['community_id'] as num).toInt())
-          .toSet(),
+      communities: _parseCommunities(communities),
+      membershipIds: _membershipIds(memberships),
     );
   }
 

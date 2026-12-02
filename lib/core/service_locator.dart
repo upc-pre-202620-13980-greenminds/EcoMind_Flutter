@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/features/gamification/gamification_dependencies.dart';
 import 'package:ecomind_parents/core/quests_dependencies.dart';
 import 'package:ecomind_parents/core/app_database.dart';
 import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
@@ -73,14 +74,19 @@ import 'package:ecomind_parents/features/users/infrastructure/user_profile_repos
 import 'package:ecomind_parents/features/users/presentation/edit_profile/edit_profile_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/profile/profile_view_model.dart';
 import 'package:ecomind_parents/features/users/application/get_commitment_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_achievement_catalog_use_case.dart';
+import 'package:ecomind_parents/features/users/application/get_achievement_detail_use_case.dart';
 import 'package:ecomind_parents/features/users/application/get_my_achievements_use_case.dart';
 import 'package:ecomind_parents/features/users/application/save_commitment_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/achievement_repository.dart';
+import 'package:ecomind_parents/features/users/domain/achievement.dart';
 import 'package:ecomind_parents/features/users/domain/commitment_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/achievement_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/commitment_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/local/commitment_dao.dart';
 import 'package:ecomind_parents/features/users/presentation/commitment/commitment_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_catalog_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/achievements/achievement_detail_view_model.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -97,6 +103,7 @@ void setupDependencies() {
   );
 
   registerQuestsDependencies(getIt);
+  registerGamificationDependencies(getIt);
 
   getIt.registerLazySingleton<LearningApi>(() => LearningApi());
   getIt.registerLazySingleton<LearningCacheDao>(
@@ -202,6 +209,27 @@ void setupDependencies() {
 
   getIt.registerLazySingleton<GetMyAchievementsUseCase>(
     () => GetMyAchievementsUseCase(repository: getIt<AchievementRepository>()),
+  );
+
+  getIt.registerLazySingleton<GetAchievementCatalogUseCase>(
+    () => GetAchievementCatalogUseCase(
+      repository: getIt<AchievementRepository>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetAchievementDetailUseCase>(
+    () =>
+        GetAchievementDetailUseCase(repository: getIt<AchievementRepository>()),
+  );
+  getIt.registerFactory<AchievementCatalogViewModel>(
+    () => AchievementCatalogViewModel(
+      getCatalog: getIt<GetAchievementCatalogUseCase>(),
+    ),
+  );
+  getIt.registerFactoryParam<AchievementDetailViewModel, Achievement, void>(
+    (selected, _) => AchievementDetailViewModel(
+      getDetail: getIt<GetAchievementDetailUseCase>(),
+      selected: selected,
+    ),
   );
 
   // Shared by MainPage, the top bar and the Profile tab
