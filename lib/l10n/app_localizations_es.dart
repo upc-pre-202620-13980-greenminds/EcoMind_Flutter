@@ -1357,6 +1357,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get minigameSessionExpired =>
       'Tu sesión venció. Vuelve a iniciar sesión.';
+
+  @override
+  String minigameConfirmedReward(int count) {
+    return '+$count ecopuntos';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

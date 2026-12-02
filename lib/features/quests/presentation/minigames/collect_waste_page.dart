@@ -49,81 +49,185 @@ class _CollectWastePageState extends State<CollectWastePage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final busy = game.state.phase == WastePhase.loading;
+    final completed =
+        game.state.phase == WastePhase.result &&
+        game.state.result?.successful == true;
     return PopScope(
       canPop: game.state.phase == WastePhase.closed,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(game.back());
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l.minigameTitle),
-          leading: IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: busy ? null : game.back,
-            icon: const Icon(Icons.chevron_left),
-          ),
-        ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (busy)
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: l.loading,
-                        ),
-                      ),
-                    if (game.state.phase == WastePhase.unsupported)
-                      Text(l.minigameUnavailable),
-                    if (game.state.phase == WastePhase.playing) ...[
-                      Text(l.minigameInstructions(game.state.minScore)),
-                      const SizedBox(height: 16),
-                      Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        spacing: 16,
-                        runSpacing: 8,
+      child: completed
+          ? _completion(l)
+          : Scaffold(
+              appBar: AppBar(
+                title: Text(l.minigameTitle),
+                leading: IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: busy ? null : game.back,
+                  icon: const Icon(Icons.chevron_left),
+                ),
+              ),
+              body: SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            l.minigameTime(game.state.seconds),
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          Text(
-                            l.minigameScore(game.state.score),
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
+                          if (busy)
+                            Center(
+                              child: CircularProgressIndicator(
+                                semanticsLabel: l.loading,
+                              ),
+                            ),
+                          if (game.state.phase == WastePhase.unsupported)
+                            Text(l.minigameUnavailable),
+                          if (game.state.phase == WastePhase.playing) ...[
+                            Text(l.minigameInstructions(game.state.minScore)),
+                            const SizedBox(height: 16),
+                            Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              spacing: 16,
+                              runSpacing: 8,
+                              children: [
+                                Text(
+                                  l.minigameTime(game.state.seconds),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium,
+                                ),
+                                Text(
+                                  l.minigameScore(game.state.score),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 20),
+                            _board(l),
+                          ],
+                          if (game.state.phase == WastePhase.result) ...[
+                            Text(
+                              l.minigameResult,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              l.minigameScore(game.state.result!.score!),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(l.minigameUnsuccessful),
+                            const SizedBox(height: 24),
+                            PillButton(
+                              text: l.minigameReplay,
+                              onPressed: game.replay,
+                              buttonHeight: 58,
+                              faceColor: const Color(0xff3dadff),
+                              shadowColor: const Color(0xff496be7),
+                            ),
+                          ],
+                          if (game.state.phase == WastePhase.error) ...[
+                            Text(
+                              _errorText(l),
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            PillButton(
+                              text: l.questsRetry,
+                              onPressed: game.retry,
+                            ),
+                          ],
                         ],
                       ),
-                      const SizedBox(height: 20),
-                      _board(l),
-                    ],
-                    if (game.state.phase == WastePhase.result) ...[
-                      Icon(
-                        game.state.result!.successful!
-                            ? Icons.emoji_events
-                            : Icons.recycling,
-                        size: 88,
-                        color: const Color(0xff66b96d),
-                      ),
-                      const SizedBox(height: 16),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+    );
+  }
+
+  Widget _completion(AppLocalizations l) {
+    final reward = game.state.reward;
+    return Scaffold(
+      body: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(28, 0, 28, 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: IconButton(
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                onPressed: game.back,
+                icon: const Icon(Icons.chevron_left, size: 32),
+              ),
+            ),
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                       Text(
-                        l.minigameResult,
+                        l.questsCelebration,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineSmall,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 24),
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: 1),
+                        duration: const Duration(milliseconds: 520),
+                        curve: Curves.fastOutSlowIn,
+                        builder: (context, value, child) => Opacity(
+                          opacity: value,
+                          child: Transform.rotate(
+                            angle: -.05236 * (1 - value),
+                            child: Transform.scale(
+                              scale: .82 + .18 * value,
+                              child: child,
+                            ),
+                          ),
+                        ),
+                        child: Image.asset(
+                          'assets/quests/img_quest_completed.png',
+                          width: 240,
+                          height: 240,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                      if (reward != null) ...[
+                        Text(
+                          l.minigameConfirmedReward(reward.ecopoints),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(0xff69a44e),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (reward.gems > 0)
+                          Text(
+                            '+${l.questsRewardGems(reward.gems)}',
+                            textAlign: TextAlign.center,
+                          ),
+                      ],
                       Text(
                         l.minigameScore(game.state.result!.score!),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 16),
-                      if (!game.state.result!.successful!)
-                        Text(l.minigameUnsuccessful)
-                      else if (game.state.reward == null) ...[
+                      if (reward == null) ...[
                         Text(
                           l.minigameRewardPending,
                           textAlign: TextAlign.center,
@@ -138,44 +242,22 @@ class _CollectWastePageState extends State<CollectWastePage> {
                                 : l.minigameCheckReward,
                           ),
                         ),
-                      ] else ...[
-                        Text(
-                          l.questsRewardPoints(game.state.reward!.ecopoints),
-                          textAlign: TextAlign.center,
-                        ),
-                        if (game.state.reward!.gems > 0)
-                          Text(
-                            l.questsRewardGems(game.state.reward!.gems),
-                            textAlign: TextAlign.center,
-                          ),
-                        if (game.state.reward!.ecopoints == 0)
-                          Text(
-                            l.minigameZeroReward,
-                            textAlign: TextAlign.center,
-                          ),
-                      ],
-                      const SizedBox(height: 24),
-                      PillButton(
-                        text: l.minigameReplay,
-                        onPressed: game.replay,
-                        enabled: !game.state.checkingReward,
-                      ),
+                      ] else if (reward.ecopoints == 0)
+                        Text(l.minigameZeroReward, textAlign: TextAlign.center),
                     ],
-                    if (game.state.phase == WastePhase.error) ...[
-                      Text(
-                        _errorText(l),
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      PillButton(text: l.questsRetry, onPressed: game.retry),
-                    ],
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
+            PillButton(
+              text: l.minigameReplay,
+              onPressed: game.replay,
+              enabled: !game.state.checkingReward,
+              buttonHeight: 58,
+              faceColor: const Color(0xff66d575),
+              shadowColor: const Color(0xff159e67),
+            ),
+          ],
         ),
       ),
     );

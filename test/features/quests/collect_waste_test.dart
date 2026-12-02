@@ -1,6 +1,8 @@
 import 'quest_test_dependencies.dart';
 
 import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/core/widgets/pill_button.dart';
+import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_state.dart';
 
 import 'dart:math';
@@ -106,6 +108,68 @@ void main() {
     expect(repository.starts, 0);
   });
 
+  testWidgets(
+    'completion uses Globilini, keeps replay at the bottom and confirms rewards separately',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      var now = 0;
+      final repository = PendingRewardMinigames();
+      final model = wasteModel(
+        repository: repository,
+        questId: 2,
+        minigameId: 8,
+        elapsedMilliseconds: () => now,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.5)),
+            child: child!,
+          ),
+          home: CollectWastePage(viewModel: model),
+        ),
+      );
+      await tester.pumpAndSettle();
+      model.collect(model.state.target);
+      model.collect(model.state.target);
+      now = 20000;
+      model.tick();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('¡Reto completado!\n¡Buen trabajo!'), findsOneWidget);
+      final image = tester.widget<Image>(find.byType(Image));
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/quests/img_quest_completed.png',
+      );
+      expect(find.byIcon(Icons.emoji_events), findsNothing);
+      expect(find.byType(AppBar), findsNothing);
+      final replay = find.widgetWithText(PillButton, 'Volver a jugar');
+      expect(tester.getBottomRight(replay).dy, closeTo(612, 1));
+      expect(tester.widget<PillButton>(replay).buttonHeight, 58);
+      expect(find.text('+7 ecopuntos'), findsNothing);
+      final checkReward = find.text('Consultar recompensa de nuevo');
+      await tester.ensureVisible(checkReward);
+      await tester.tap(checkReward);
+      await tester.pumpAndSettle();
+      expect(find.text('+7 ecopuntos'), findsOneWidget);
+      expect(find.text('+2 gemas'), findsOneWidget);
+      expect(repository.scores, [2]);
+      await tester.tap(replay);
+      await tester.pumpAndSettle();
+      expect(repository.starts, 2);
+      expect(find.byType(GridView), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
   testWidgets('mission detail opens the game and back cancels its attempt', (
     tester,
   ) async {
@@ -200,4 +264,11 @@ class FakeMinigames implements MinigameRepository {
   @override
   Future<MinigameReward?> rewardFor(MinigameAttempt attempt) async =>
       (ecopoints: 0, gems: 0);
+}
+
+class PendingRewardMinigames extends FakeMinigames {
+  int _lookups = 0;
+  @override
+  Future<MinigameReward?> rewardFor(MinigameAttempt attempt) async =>
+      ++_lookups == 1 ? null : (ecopoints: 7, gems: 2);
 }

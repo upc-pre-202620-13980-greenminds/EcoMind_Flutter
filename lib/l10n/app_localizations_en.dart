@@ -1338,4 +1338,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get minigameSessionExpired => 'Your session expired. Sign in again.';
+
+  @override
+  String minigameConfirmedReward(int count) {
+    return '+$count ecoPoints';
+  }
 }

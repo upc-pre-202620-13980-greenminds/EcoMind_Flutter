@@ -2430,6 +2430,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session expired. Sign in again.'**
   String get minigameSessionExpired;
+
+  /// No description provided for @minigameConfirmedReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} ecoPoints'**
+  String minigameConfirmedReward(int count);
 }
 
 class _AppLocalizationsDelegate

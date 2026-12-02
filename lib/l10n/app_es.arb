@@ -439,5 +439,7 @@
   "minigameActiveAttempt": "Ya tienes una partida activa. Abre ese reto para jugarla o cancelarla.",
   "minigameFinishError": "No se pudo confirmar el resultado de la partida.",
   "minigameCancelError": "No se pudo cancelar la partida.",
-  "minigameSessionExpired": "Tu sesión venció. Vuelve a iniciar sesión."
+  "minigameSessionExpired": "Tu sesión venció. Vuelve a iniciar sesión.",
+  "minigameConfirmedReward": "+{count} ecopuntos",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}}
 }

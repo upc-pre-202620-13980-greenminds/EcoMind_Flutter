@@ -618,5 +618,7 @@
   "minigameActiveAttempt": "You already have an active round. Open that challenge to play or cancel it.",
   "minigameFinishError": "Couldn’t confirm the round result.",
   "minigameCancelError": "Couldn’t cancel the round.",
-  "minigameSessionExpired": "Your session expired. Sign in again."
+  "minigameSessionExpired": "Your session expired. Sign in again.",
+  "minigameConfirmedReward": "+{count} ecoPoints",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}}
 }
