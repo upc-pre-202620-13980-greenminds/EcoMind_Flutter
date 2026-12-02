@@ -21,7 +21,8 @@ class AppPreferencesViewModel extends ChangeNotifier {
   AppPreferencesState _state = AppPreferencesState();
   AppPreferencesState get state => _state;
   Future<void> _pendingSave = Future<void>.value();
-  int _saveRevision = 0;
+  int _languageRevision = 0;
+  int _themeRevision = 0;
 
   // Called once in main(), before the first screen
   Future<void> load() async {
@@ -43,18 +44,29 @@ class AppPreferencesViewModel extends ChangeNotifier {
 
   // The change is shown at once; then it is stored for the next start
   Future<void> selectLanguage(AppLanguage language) {
-    _state = _state.copyWith(language: language);
-    return _save(() => setLanguage.execute(language));
+    final revision = ++_languageRevision;
+    _state = _state.copyWith(language: language, languageSaveFailed: false);
+    return _save(() => setLanguage.execute(language), () {
+      if (revision == _languageRevision) {
+        _state = _state.copyWith(languageSaveFailed: true);
+        notifyListeners();
+      }
+    });
   }
 
   Future<void> selectTheme(AppTheme theme) {
-    _state = _state.copyWith(theme: theme);
-    return _save(() => setTheme.execute(theme));
+    final revision = ++_themeRevision;
+    _state = _state.copyWith(theme: theme, themeSaveFailed: false);
+    return _save(() => setTheme.execute(theme), () {
+      if (revision == _themeRevision) {
+        _state = _state.copyWith(themeSaveFailed: true);
+        notifyListeners();
+      }
+    });
   }
 
-  Future<void> _save(Future<void> Function() write) {
-    final revision = ++_saveRevision;
-    final saving = _saveAfter(_pendingSave, write, revision);
+  Future<void> _save(Future<void> Function() write, VoidCallback onFailure) {
+    final saving = _saveAfter(_pendingSave, write, onFailure);
     _pendingSave = saving;
     notifyListeners();
     return saving;
@@ -63,16 +75,14 @@ class AppPreferencesViewModel extends ChangeNotifier {
   Future<void> _saveAfter(
     Future<void> previous,
     Future<void> Function() write,
-    int revision,
+    VoidCallback onFailure,
   ) async {
     // A slow write from an earlier selection must finish before the next one.
     await previous;
     try {
       await write();
     } catch (_) {
-      if (revision != _saveRevision) return;
-      _state = _state.copyWith(saveFailed: true);
-      notifyListeners();
+      onFailure();
     }
   }
 }

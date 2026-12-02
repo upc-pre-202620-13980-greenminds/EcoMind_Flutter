@@ -24,9 +24,7 @@ class ShowNewNotificationsUseCase {
   }) async {
     final session = await sessionRepository.getSession();
     if (session == null ||
-        (expectedSession != null &&
-            (session.accountId != expectedSession.accountId ||
-                session.accessToken != expectedSession.accessToken))) {
+        (expectedSession != null && !expectedSession.matches(session))) {
       return;
     }
     var newest = 0;
@@ -34,21 +32,31 @@ class ShowNewNotificationsUseCase {
       if (notification.id > newest) newest = notification.id;
     }
     final lastShown = await shownRepository.getLastShownId(session.accountId);
-    final current = await sessionRepository.getSession();
-    if (current?.accountId != session.accountId ||
-        current?.accessToken != session.accessToken) {
-      return;
-    }
-
-    // An empty inbox also establishes a baseline so the first new alert can arrive.
+    var checkpoint = lastShown;
     if (lastShown != null) {
-      for (final notification in notifications) {
-        if (!notification.isRead && notification.id > lastShown) {
-          await pushNotifier.show(notification, languageTag);
-        }
+      final pending =
+          notifications
+              .where((item) => !item.isRead && item.id > lastShown)
+              .toList()
+            ..sort((first, second) => first.id.compareTo(second.id));
+      for (final notification in pending) {
+        if (!session.matches(await sessionRepository.getSession())) return;
+        final handled = await pushNotifier.show(
+          notification,
+          languageTag,
+          session,
+        );
+        if (!handled) return;
+        await shownRepository.saveLastShownId(
+          session.accountId,
+          notification.id,
+        );
+        checkpoint = notification.id;
       }
     }
-    if (lastShown == null || newest > lastShown) {
+    // An empty first inbox establishes a baseline for the next alert.
+    if ((checkpoint == null || newest > checkpoint) &&
+        session.matches(await sessionRepository.getSession())) {
       await shownRepository.saveLastShownId(session.accountId, newest);
     }
   }

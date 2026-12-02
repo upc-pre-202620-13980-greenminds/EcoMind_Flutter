@@ -42,8 +42,13 @@ class ThemePage extends StatelessWidget {
                 ],
               ),
             ),
-            if (state.saveFailed)
+            if (state.themeSaveFailed) ...[
               SettingsErrorText(text: l10n.settingsSaveFailed),
+              TextButton(
+                onPressed: () => viewModel.selectTheme(state.theme),
+                child: Text(l10n.profileTryAgain),
+              ),
+            ],
           ],
         );
       },

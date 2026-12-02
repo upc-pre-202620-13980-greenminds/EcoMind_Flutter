@@ -527,7 +527,10 @@ void setupDependencies() {
 
   // Alerts of the phone (flutter_local_notifications)
   getIt.registerLazySingleton<PushNotifier>(
-    () => LocalPushNotifier(plugin: FlutterLocalNotificationsPlugin()),
+    () => LocalPushNotifier(
+      plugin: FlutterLocalNotificationsPlugin(),
+      sessions: getIt<SessionRepository>(),
+    ),
   );
 
   getIt.registerLazySingleton<ShownNotificationDao>(

@@ -19,6 +19,30 @@ void main() {
   }
 
   group('AppPreferencesViewModel', () {
+    test('reports an unsaved theme when language succeeds', () async {
+      final blocked = Completer<void>();
+      final repo = _AppPreferencesRepositoryFake()
+        ..beforeSaveTheme = (_) => blocked.future;
+      final vm = buildViewModel(repo);
+      final theme = vm.selectTheme(AppTheme.dark);
+      final language = vm.selectLanguage(AppLanguage.spanish);
+      await Future<void>.delayed(Duration.zero);
+      blocked.completeError(Exception('storage unavailable'));
+      await Future.wait([theme, language]);
+      expect(repo.stored.language, AppLanguage.spanish);
+      expect(repo.stored.theme, AppTheme.system);
+      expect(vm.state.theme, AppTheme.dark);
+      expect(
+        vm.state.themeSaveFailed,
+        isTrue,
+        reason: 'The theme was never saved',
+      );
+      expect(vm.state.languageSaveFailed, isFalse);
+      repo.beforeSaveTheme = null;
+      await vm.selectTheme(AppTheme.dark);
+      expect(vm.state.themeSaveFailed, isFalse);
+      expect(repo.stored.theme, AppTheme.dark);
+    });
     test('follows the phone when nothing was chosen', () async {
       final viewModel = buildViewModel(_AppPreferencesRepositoryFake());
 
@@ -50,7 +74,7 @@ void main() {
 
       expect(fake.stored.language, AppLanguage.english);
       expect(viewModel.state.locale, const Locale('en', 'US'));
-      expect(viewModel.state.saveFailed, isFalse);
+      expect(viewModel.state.languageSaveFailed, isFalse);
     });
 
     test('keeps the theme on screen when it cannot be stored', () async {
@@ -60,7 +84,7 @@ void main() {
       await viewModel.selectTheme(AppTheme.light);
 
       expect(viewModel.state.themeMode, ThemeMode.light);
-      expect(viewModel.state.saveFailed, isTrue);
+      expect(viewModel.state.themeSaveFailed, isTrue);
     });
 
     test(
@@ -82,7 +106,7 @@ void main() {
         expect(viewModel.state.themeMode, ThemeMode.light);
         olderWrite.completeError(Exception('earlier write failed'));
         await older;
-        expect(viewModel.state.saveFailed, isFalse);
+        expect(viewModel.state.themeSaveFailed, isFalse);
         await newer;
         expect(writes, [AppTheme.dark, AppTheme.light]);
         expect(fake.stored.theme, AppTheme.light);
