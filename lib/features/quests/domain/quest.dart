@@ -11,6 +11,7 @@ class Quest {
     this.imageUrl,
     this.ecopoints = 0,
     this.gems = 0,
+    this.minigameId,
   });
 
   final int id;
@@ -24,6 +25,7 @@ class Quest {
   final String? imageUrl;
   final int ecopoints;
   final int gems;
+  final int? minigameId;
 
   bool get isDaily => type == 'DAILY_QUEST';
 
@@ -77,4 +79,10 @@ class QuestActivity {
 typedef QuestDetails = ({
   QuestAssignment? assignment,
   List<QuestActivity> activities,
+});
+
+typedef QuestActivitySubmission = ({
+  QuestAssignment assignment,
+  bool isComplete,
+  String? response,
 });

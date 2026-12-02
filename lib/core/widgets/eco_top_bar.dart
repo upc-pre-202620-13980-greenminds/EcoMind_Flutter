@@ -8,7 +8,7 @@ class EcoTopBar extends StatelessWidget {
     this.onNotificationsTap,
     required this.onSettingsTap,
     this.gemBalance,
-    this.ecopoints,
+    this.streak,
     this.unreadNotifications = 0,
   });
   // Null inside the inbox: the bell is shown but does not open anything
@@ -16,7 +16,7 @@ class EcoTopBar extends StatelessWidget {
   final VoidCallback onSettingsTap;
   // Null while the profile is not loaded: the counters are hidden
   final int? gemBalance;
-  final int? ecopoints;
+  final int? streak;
   // 0 hides the badge of the bell
   final int unreadNotifications;
 
@@ -39,7 +39,7 @@ class EcoTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final gems = gemBalance;
-    final points = ecopoints;
+    final streakDays = streak;
 
     return Column(
       children: [
@@ -58,22 +58,26 @@ class EcoTopBar extends StatelessWidget {
                 const Spacer(),
                 if (gems != null)
                   _BalanceCounter(
-                    asset: 'assets/images/ic_gem.png',
-                    iconWidth: 22,
-                    iconHeight: 22,
+                    icon: Image.asset(
+                      'assets/images/ic_gem.png',
+                      width: 22,
+                      height: 22,
+                    ),
                     value: gems,
                     color: Theme.of(context).colorScheme.tertiary,
                     description: l10n.topBarGems(gems),
                   ),
                 const SizedBox(width: 6),
-                if (points != null)
+                if (streakDays != null)
                   _BalanceCounter(
-                    asset: 'assets/images/ic_ecopoints.png',
-                    iconWidth: 30,
-                    iconHeight: 26,
-                    value: points,
+                    icon: Image.asset(
+                      'assets/images/ic_ecopoints.png',
+                      width: 30,
+                      height: 26,
+                    ),
+                    value: streakDays,
                     color: Theme.of(context).colorScheme.primary,
-                    description: l10n.topBarEcopoints(points),
+                    description: l10n.topBarStreak(streakDays),
                   ),
                 if (onNotificationsTap != null)
                   IconButton(
@@ -121,16 +125,12 @@ class EcoTopBar extends StatelessWidget {
 
 class _BalanceCounter extends StatelessWidget {
   const new({
-    required this.asset,
-    required this.iconWidth,
-    required this.iconHeight,
+    required this.icon,
     required this.value,
     required this.color,
     required this.description,
   });
-  final String asset;
-  final double iconWidth;
-  final double iconHeight;
+  final Widget icon;
   final int value;
   final Color color;
   final String description;
@@ -144,7 +144,7 @@ class _BalanceCounter extends StatelessWidget {
       child: Row(
         spacing: 2,
         children: [
-          Image.asset(asset, width: iconWidth, height: iconHeight),
+          icon,
           Text(
             value.toString(),
             maxLines: 1,

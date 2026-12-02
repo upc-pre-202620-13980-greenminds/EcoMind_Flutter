@@ -1,60 +1,72 @@
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_builder_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_detail_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plans_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_widgets.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_progress_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestProgressPage extends StatefulWidget {
-  const new({super.key, required this.repository, this.isActive = true});
+  const new({
+    super.key,
+    required this.viewModel,
+    this.isActive = true,
+    this.onRewardsChanged,
+  });
 
-  final QuestRepository repository;
+  final QuestProgressViewModel viewModel;
   final bool isActive;
+  final Future<void> Function()? onRewardsChanged;
 
   @override
   State<QuestProgressPage> createState() => _QuestProgressPageState();
 }
 
 class _QuestProgressPageState extends State<QuestProgressPage> {
-  late Future<List<QuestProgressEntry>> _progress = widget.repository
-      .getProgress();
-  late Future<FamilyPlanOverview> _plans = widget.repository.familyPlans
-      .loadOverview();
+  late final viewModel = widget.viewModel;
+  @override
+  void initState() {
+    super.initState();
+    viewModel.addListener(_changed);
+    viewModel.load();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    viewModel.removeListener(_changed);
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(QuestProgressPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!oldWidget.isActive && widget.isActive) {
-      _progress = widget.repository.getProgress();
-      _plans = widget.repository.familyPlans.loadOverview();
-    }
+    if (!oldWidget.isActive && widget.isActive) viewModel.load();
   }
 
   Future<void> _refresh({bool force = false}) async {
-    if (force) widget.repository.invalidateCatalog();
-    setState(() {
-      _progress = widget.repository.getProgress();
-      _plans = widget.repository.familyPlans.loadOverview(refresh: force);
-    });
-    await Future.wait<Object>([_progress, _plans])
-        .then<void>((_) {}, onError: (Object _) {});
+    await Future.wait([
+      viewModel.load(force: force),
+      if (widget.onRewardsChanged != null) widget.onRewardsChanged!(),
+    ]);
   }
 
   Future<void> _openPlans({int? planId, bool create = false}) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => create
-            ? FamilyPlanBuilderPage(repository: widget.repository)
+            ? FamilyPlanBuilderPage(repository: viewModel.feature!)
             : planId != null
             ? FamilyPlanDetailPage(
-                repository: widget.repository,
+                repository: viewModel.feature!,
                 planId: planId,
               )
-            : FamilyPlansPage(repository: widget.repository),
+            : FamilyPlansPage(repository: viewModel.feature!),
       ),
     );
     if (mounted) await _refresh();
@@ -70,9 +82,10 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => QuestDetailsPage(
-          quest: quest,
-          repository: widget.repository,
-          assignmentId: entry.assignment.id,
+          viewModel: viewModel.feature!.details(
+            quest,
+            assignmentId: entry.assignment.id,
+          ),
         ),
       ),
     );
@@ -98,35 +111,16 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return FutureBuilder(
-      future: _progress,
-      builder: (context, snapshot) {
-        if (!snapshot.hasData &&
-            snapshot.connectionState == ConnectionState.waiting) {
+    return Builder(
+      builder: (context) {
+        final snapshot = viewModel.state;
+        if (!snapshot.hasData && snapshot.isLoading) {
           return Center(
             child: CircularProgressIndicator(semanticsLabel: l10n.loading),
           );
         }
-        final entries = snapshot.data ?? const <QuestProgressEntry>[];
-        final pending =
-            entries.where((entry) => entry.assignment.isPending).toList()
-              ..sort((a, b) => b.assignment.id.compareTo(a.assignment.id));
-        final completed = <int, List<QuestProgressEntry>>{};
-        for (final entry in entries) {
-          if (entry.assignment.status == 'COMPLETED') {
-            completed
-                .putIfAbsent(entry.assignment.questId, () => [])
-                .add(entry);
-          }
-        }
-        final history = completed.values.toList();
-        for (final attempts in history) {
-          attempts.sort(_compareCompletions);
-        }
-        history.sort(
-          (a, b) => _compareCompletions(a.first, b.first, latestFirst: true),
-        );
-
+        final overview = snapshot.data;
+        final history = overview?.history ?? const <List<QuestProgressEntry>>[];
         List<Widget> pendingRows(Iterable<QuestProgressEntry> items) => [
           for (final entry in items)
             _ProgressRow(
@@ -140,15 +134,14 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
             _ProgressRow(
               key: ValueKey(attempts.first.assignment.id),
               entry: attempts.first,
-              otherCompletions: attempts.skip(1).toList()
-                ..sort((a, b) => _compareCompletions(a, b, latestFirst: true)),
+              otherCompletions: attempts.skip(1).toList(),
               onOpen: attempts.first.quest == null
                   ? null
                   : () => _openQuest(attempts.first),
             ),
         ];
 
-        final active = pending.where((entry) => entry.quest?.type != 'FAMILY');
+        final active = overview?.active ?? const <QuestProgressEntry>[];
         final loaded = snapshot.hasData;
 
         return RefreshIndicator(
@@ -186,63 +179,64 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
                 ),
               ),
               const SizedBox(height: 24),
-              FutureBuilder<FamilyPlanOverview>(
-                future: _plans,
-                builder: (context, plans) => _ProgressCard(
-                  title: l10n.progressFamily,
-                  empty: plans.hasData && plans.data!.active == null
-                      ? (plans.data!.membership == null
-                            ? l10n.familyPlanNoFamily
-                            : l10n.progressEmptyFamily)
-                      : null,
-                  rows: [
-                    if (plans.connectionState == ConnectionState.waiting &&
-                        !plans.hasData)
-                      const Center(child: CircularProgressIndicator()),
-                    if (plans.hasError)
-                      Text(familyPlanError(plans.error!, l10n)),
-                    if (plans.data?.active case final plan?)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(l10n.familyPlanTitle(plan.id)),
-                        subtitle: FamilyPlanProgress(progress: plan.progress),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _openPlans(planId: plan.id),
-                      ),
-                  ],
-                  action: Column(
-                    children: [
-                      if (plans.data?.active case final active?)
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: SizedBox(
-                            width: 180,
-                            child: FamilyPlanButton(
-                              text: l10n.familyPlanView,
-                              compact: true,
-                              onPressed: () => _openPlans(planId: active.id),
-                            ),
-                          ),
-                        )
-                      else if (plans.data?.membership?.isParent == true)
-                        Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 220),
-                            child: FamilyPlanButton(
-                              text: plans.data?.draft != null
-                                  ? l10n.familyPlanContinue
-                                  : l10n.progressCreateFamilyPlan,
-                              onPressed: () => _openPlans(create: true),
-                            ),
-                          ),
+              Builder(
+                builder: (context) {
+                  final plans = viewModel.plans;
+                  return _ProgressCard(
+                    title: l10n.progressFamily,
+                    empty: plans.hasData && plans.data!.active == null
+                        ? (plans.data!.membership == null
+                              ? l10n.familyPlanNoFamily
+                              : l10n.progressEmptyFamily)
+                        : null,
+                    rows: [
+                      if (plans.isLoading && !plans.hasData)
+                        const Center(child: CircularProgressIndicator()),
+                      if (plans.hasError)
+                        Text(familyPlanError(plans.error!, l10n)),
+                      if (plans.data?.active case final plan?)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l10n.familyPlanTitle(plan.id)),
+                          subtitle: FamilyPlanProgress(progress: plan.progress),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _openPlans(planId: plan.id),
                         ),
-                      TextButton(
-                        onPressed: () => _openPlans(),
-                        child: Text(l10n.familyPlanList),
-                      ),
                     ],
-                  ),
-                ),
+                    action: Column(
+                      children: [
+                        if (plans.data?.active case final active?)
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: SizedBox(
+                              width: 180,
+                              child: FamilyPlanButton(
+                                text: l10n.familyPlanView,
+                                compact: true,
+                                onPressed: () => _openPlans(planId: active.id),
+                              ),
+                            ),
+                          )
+                        else if (plans.data?.membership?.isParent == true)
+                          Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 220),
+                              child: FamilyPlanButton(
+                                text: plans.data?.draft != null
+                                    ? l10n.familyPlanContinue
+                                    : l10n.progressCreateFamilyPlan,
+                                onPressed: () => _openPlans(create: true),
+                              ),
+                            ),
+                          ),
+                        TextButton(
+                          onPressed: () => _openPlans(),
+                          child: Text(l10n.familyPlanList),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 24),
               _ProgressCard(
@@ -266,22 +260,6 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
       },
     );
   }
-}
-
-int _compareCompletions(
-  QuestProgressEntry a,
-  QuestProgressEntry b, {
-  bool latestFirst = false,
-}) {
-  final aDate = a.assignment.endDate;
-  final bDate = b.assignment.endDate;
-  if (aDate == null && bDate != null) return 1;
-  if (bDate == null && aDate != null) return -1;
-  final byDate = aDate?.compareTo(bDate!) ?? 0;
-  final order = byDate == 0
-      ? a.assignment.id.compareTo(b.assignment.id)
-      : byDate;
-  return latestFirst ? -order : order;
 }
 
 class _ProgressCard extends StatelessWidget {

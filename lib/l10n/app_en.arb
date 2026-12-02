@@ -120,8 +120,8 @@
       }
     }
   },
-  "topBarEcopoints": "{count} ecopoints",
-  "@topBarEcopoints": {
+  "topBarStreak": "Streak: {count} days",
+  "@topBarStreak": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -577,4 +577,48 @@
   "familyPlanYes": "Yes",
   "familyPlanView": "View family plan",
   "familyPlanContinue": "Continue plan",
-"familyPlanStarted":"Family quest started!"}
+"familyPlanStarted":"Family quest started!",
+  "minigameTitle": "Collect waste",
+  "minigamePlay": "Start Minigame",
+  "minigameReplay": "Play again",
+  "minigameInstructions": "Tap the waste as it appears. Target score: {minScore}.",
+  "@minigameInstructions": {
+    "placeholders": {
+      "minScore": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameUnavailable": "This minigame is currently unavailable.",
+  "minigameTime": "{seconds} s remaining",
+  "@minigameTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameScore": "Game score: {score}",
+  "@minigameScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "minigameBottle": "Collect bottle",
+  "minigameCan": "Collect can",
+  "minigamePaper": "Collect newspaper",
+  "minigameResult": "Round result",
+  "minigameZeroReward": "Try other minigames to keep earning ecopoints.",
+  "minigameUnsuccessful": "You missed the target score. No reward was awarded for this round.",
+  "minigameRewardPending": "Your score was recorded. The ecopoints are awaiting confirmation.",
+  "minigameCheckReward": "Check reward again",
+  "minigameStartError": "Couldn’t start the round.",
+  "minigameActiveAttempt": "You already have an active round. Open that challenge to play or cancel it.",
+  "minigameFinishError": "Couldn’t confirm the round result.",
+  "minigameCancelError": "Couldn’t cancel the round.",
+  "minigameSessionExpired": "Your session expired. Sign in again.",
+  "minigameConfirmedReward": "+{count} ecoPoints",
+  "@minigameConfirmedReward": {"placeholders": {"count": {"type": "int"}}}
+}

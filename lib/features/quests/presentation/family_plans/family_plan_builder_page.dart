@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_started_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_widgets.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_selection_list.dart';
@@ -21,7 +21,7 @@ class FamilyPlanBuilderPage extends StatefulWidget {
     this.planId,
     this.initialDetails,
   });
-  final QuestRepository repository;
+  final QuestFeatureViewModel repository;
   final int? planId;
   final FamilyPlanDetails? initialDetails;
   @override
@@ -258,7 +258,7 @@ class _FamilyPlanBuilderPageState extends State<FamilyPlanBuilderPage> {
     context,
     MaterialPageRoute<void>(
       builder: (_) =>
-          QuestDetailsPage(quest: quest, repository: widget.repository),
+          QuestDetailsPage(viewModel: widget.repository.details(quest)),
     ),
   );
 

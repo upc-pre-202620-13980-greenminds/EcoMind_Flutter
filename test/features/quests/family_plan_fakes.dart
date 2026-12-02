@@ -175,6 +175,7 @@ class FakeFamilyPlans extends FamilyPlanRepository {
     int planId,
     int itemId, {
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async {
     final d = await details(planId);
     final item = plan!.items.singleWhere((i) => i.id == itemId);

@@ -675,11 +675,11 @@ abstract class AppLocalizations {
   /// **'{count} gems'**
   String topBarGems(int count);
 
-  /// No description provided for @topBarEcopoints.
+  /// No description provided for @topBarStreak.
   ///
   /// In en, this message translates to:
-  /// **'{count} ecopoints'**
-  String topBarEcopoints(int count);
+  /// **'Streak: {count} days'**
+  String topBarStreak(int count);
 
   /// No description provided for @profileTitle.
   ///
@@ -2310,6 +2310,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Family quest started!'**
   String get familyPlanStarted;
+
+  /// No description provided for @minigameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect waste'**
+  String get minigameTitle;
+
+  /// No description provided for @minigamePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Minigame'**
+  String get minigamePlay;
+
+  /// No description provided for @minigameReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get minigameReplay;
+
+  /// No description provided for @minigameInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the waste as it appears. Target score: {minScore}.'**
+  String minigameInstructions(int minScore);
+
+  /// No description provided for @minigameUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This minigame is currently unavailable.'**
+  String get minigameUnavailable;
+
+  /// No description provided for @minigameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s remaining'**
+  String minigameTime(int seconds);
+
+  /// No description provided for @minigameScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Game score: {score}'**
+  String minigameScore(int score);
+
+  /// No description provided for @minigameBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect bottle'**
+  String get minigameBottle;
+
+  /// No description provided for @minigameCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect can'**
+  String get minigameCan;
+
+  /// No description provided for @minigamePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect newspaper'**
+  String get minigamePaper;
+
+  /// No description provided for @minigameResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Round result'**
+  String get minigameResult;
+
+  /// No description provided for @minigameZeroReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other minigames to keep earning ecopoints.'**
+  String get minigameZeroReward;
+
+  /// No description provided for @minigameUnsuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the target score. No reward was awarded for this round.'**
+  String get minigameUnsuccessful;
+
+  /// No description provided for @minigameRewardPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score was recorded. The ecopoints are awaiting confirmation.'**
+  String get minigameRewardPending;
+
+  /// No description provided for @minigameCheckReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Check reward again'**
+  String get minigameCheckReward;
+
+  /// No description provided for @minigameStartError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start the round.'**
+  String get minigameStartError;
+
+  /// No description provided for @minigameActiveAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an active round. Open that challenge to play or cancel it.'**
+  String get minigameActiveAttempt;
+
+  /// No description provided for @minigameFinishError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm the round result.'**
+  String get minigameFinishError;
+
+  /// No description provided for @minigameCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t cancel the round.'**
+  String get minigameCancelError;
+
+  /// No description provided for @minigameSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again.'**
+  String get minigameSessionExpired;
+
+  /// No description provided for @minigameConfirmedReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} ecoPoints'**
+  String minigameConfirmedReward(int count);
 }
 
 class _AppLocalizationsDelegate

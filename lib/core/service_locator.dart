@@ -1,3 +1,4 @@
+import 'package:ecomind_parents/core/quests_dependencies.dart';
 import 'package:ecomind_parents/core/app_database.dart';
 import 'package:ecomind_parents/features/learning/domain/learning_repository.dart';
 import 'package:ecomind_parents/features/learning/infrastructure/learning_repository_impl.dart';
@@ -94,6 +95,8 @@ void setupDependencies() {
   getIt.registerLazySingleton<SessionRepository>(
     () => SessionRepositoryImpl(dao: getIt<SessionDao>()),
   );
+
+  registerQuestsDependencies(getIt);
 
   getIt.registerLazySingleton<LearningApi>(() => LearningApi());
   getIt.registerLazySingleton<LearningCacheDao>(

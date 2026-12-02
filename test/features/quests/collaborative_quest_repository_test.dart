@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:ecomind_parents/core/api_exception.dart';
+import 'package:ecomind_parents/features/quests/domain/quest_exception.dart';
 import 'package:ecomind_parents/features/iam/domain/session.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/collaborative_quest_repository.dart';
@@ -152,7 +152,11 @@ void main() {
           await expectLater(
             repository.accept(21),
             throwsA(
-              isA<ApiException>().having((e) => e.statusCode, 'status', 409),
+              isA<QuestException>().having(
+                (e) => e.error,
+                'error',
+                QuestError.conflict,
+              ),
             ),
           );
         },
@@ -175,7 +179,11 @@ void main() {
         await expectLater(
           expired.invitations(),
           throwsA(
-            isA<ApiException>().having((e) => e.statusCode, 'status', 401),
+            isA<QuestException>().having(
+              (e) => e.error,
+              'error',
+              QuestError.sessionExpired,
+            ),
           ),
         );
       },

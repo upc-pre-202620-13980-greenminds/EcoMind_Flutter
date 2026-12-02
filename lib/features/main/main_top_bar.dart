@@ -43,7 +43,7 @@ class MainTopBar extends StatelessWidget {
         final profile = profileViewModel.state.profile;
         return EcoTopBar(
           gemBalance: profile?.gemBalance,
-          ecopoints: profile?.ecopoints,
+          streak: profile?.streak,
           // Only the unread notifications that pass the preferences of the parent
           unreadNotifications: notificationsViewModel.state.unreadCount,
           onNotificationsTap: isInsideInbox

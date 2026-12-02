@@ -1,5 +1,5 @@
 import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
-import 'package:ecomind_parents/features/quests/infrastructure/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_builder_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_detail_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_widgets.dart';
@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 
 class FamilyPlansPage extends StatefulWidget {
   const FamilyPlansPage({super.key, required this.repository});
-  final QuestRepository repository;
+  final QuestFeatureViewModel repository;
   @override
   State<FamilyPlansPage> createState() => _FamilyPlansPageState();
 }
