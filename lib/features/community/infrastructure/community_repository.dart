@@ -8,6 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import '../domain/community.dart';
+import '../domain/community_achievement.dart';
+import '../domain/community_post.dart';
 import '../domain/community_directory_repository.dart';
 import '../domain/community_icon.dart';
 import '../domain/new_topic_community.dart';
@@ -21,7 +23,10 @@ class CommunityRepository implements CommunityDirectoryRepository {
 
   Future<CommunityDirectory> getDirectory(String locality) async {
     final (communities, memberships) = await (
-      _request('/Communities', query: {'type': 'local', 'locality': locality}),
+      _request(
+        '/Communities',
+        query: {'type': 'local', if (locality.isNotEmpty) 'locality': locality},
+      ),
       _request('/Memberships'),
     ).wait;
 
@@ -155,6 +160,39 @@ class CommunityRepository implements CommunityDirectoryRepository {
       progress: (json['progress'] as num?)?.toInt() ?? 0,
       target: (json['target'] as num?)?.toInt() ?? 0,
     );
+  }
+
+  Future<List<CommunityAchievement>> getAchievements(int communityId) async {
+    final data = await _request(
+      '/Achievements',
+      query: {'community_id': '$communityId'},
+    );
+    return (data as List).map((item) {
+      final json = item as Map<String, dynamic>;
+      return CommunityAchievement(
+        id: (json['id'] as num).toInt(),
+        title: json['title'] as String,
+        description: json['description'] as String?,
+      );
+    }).toList();
+  }
+
+  Future<List<CommunityPost>> getPosts(int communityId) async {
+    final data = await _request(
+      '/Posts',
+      query: {'community_id': '$communityId'},
+    );
+    return (data as List).map((item) {
+      final json = item as Map<String, dynamic>;
+      return CommunityPost(
+        id: (json['id'] as num).toInt(),
+        content: json['content'] as String? ?? '',
+        likes: (json['likes'] as num?)?.toInt() ?? 0,
+        authorId: (json['author_id'] as num?)?.toInt(),
+        imageUrl: json['image_url'] as String?,
+        createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      );
+    }).toList();
   }
 
   Future<dynamic> _request(

@@ -1009,6 +1009,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'Más de 60 min';
+
+  @override
+  String get communityLocal => 'Comunidad local';
+
+  @override
+  String get communityMore => 'Más comunidades';
+
+  @override
+  String get communityAwards => 'Premios';
+
+  @override
+  String get communityEvents => 'Eventos';
+
+  @override
+  String get communityNews => 'Noticias';
+
+  @override
+  String get communitySearch => 'Buscar';
+
+  @override
+  String get communityCreate => '+ Crear';
+
+  @override
+  String get communityMyEvents => 'Mis eventos';
+
+  @override
+  String get communityNoEvents => 'No hay eventos para mostrar.';
+
+  @override
+  String get communityNoGoal => 'No hay una meta comunitaria activa.';
+
+  @override
+  String get communityNoAwards => 'No hay logros comunitarios para mostrar.';
+
+  @override
+  String get communityNoNews => 'No hay noticias para mostrar.';
+
+  @override
+  String get communityGoalHint =>
+      'Cuando exista una meta comunitaria, aparecerá aquí.';
+
+  @override
+  String communityGoalProgress(int progress, int target) {
+    return 'Progreso: $progress / $target';
+  }
+
+  @override
+  String get communityOptions => 'Opciones de comunidad';
+
+  @override
+  String get communityViewLocal => 'Ver comunidades locales';
+
+  @override
+  String get communityViewTopics => 'Ver comunidades temáticas';
+
+  @override
+  String get communityFiltersPending =>
+      'Los filtros de eventos aún no están disponibles.';
+
+  @override
+  String get communitySystemAuthor => 'Comunidad';
+
+  @override
+  String get communityMemberAuthor => 'Miembro de la comunidad';
+
+  @override
+  String communityReactions(int count) {
+    return '$count reacciones';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

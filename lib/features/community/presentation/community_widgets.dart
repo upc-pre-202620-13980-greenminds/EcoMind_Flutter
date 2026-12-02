@@ -1,5 +1,10 @@
 import 'package:ecomind_parents/core/api_exception.dart';
 import 'package:flutter/material.dart';
+import 'package:ecomind_parents/l10n/app_localizations.dart';
+
+const communityPrimary = Color(0xFF69A44E);
+const communityDarkGreen = Color(0xFF4D7C38);
+const communityGoalGreen = Color(0xFF27894A);
 
 Color communityGreen(BuildContext context) {
   final theme = Theme.of(context);
@@ -49,7 +54,7 @@ class CommunityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Material(
-      color: colors.surfaceContainerLow,
+      color: colors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: colors.outlineVariant),
@@ -76,50 +81,61 @@ class CommunitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CommunityCard(
+    final l10n = AppLocalizations.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(100),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x26000000),
+            blurRadius: 7,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(3),
         child: Row(
           children: [
-            Expanded(
-              child: TextButton(
-                style: isMore
-                    ? null
-                    : TextButton.styleFrom(
-                        backgroundColor: Theme.of(context)
-                            .colorScheme
-                            .primaryContainer,
-                      ),
-                onPressed: onLocal,
-                child: const Text(
-                  'Comunidad local',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-            Expanded(
-              child: TextButton(
-                style: !isMore
-                    ? null
-                    : TextButton.styleFrom(
-                        backgroundColor: Theme.of(context)
-                            .colorScheme
-                            .primaryContainer,
-                      ),
-                onPressed: moreEnabled
-                    ? onMore ?? () => communityComingSoon(context)
-                    : null,
-                child: const Text(
-                  'Más comunidades',
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            _segment(context, l10n.communityLocal, !isMore, onLocal),
+            _segment(
+              context,
+              l10n.communityMore,
+              isMore,
+              moreEnabled ? onMore ?? () => communityComingSoon(context) : null,
             ),
           ],
         ),
       ),
     );
   }
+
+  Widget _segment(
+    BuildContext context,
+    String label,
+    bool selected,
+    VoidCallback? onTap,
+  ) => Expanded(
+    child: TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        backgroundColor: selected ? communityPrimary : Colors.transparent,
+        foregroundColor: selected ? Colors.white : communityDarkGreen,
+        disabledForegroundColor: const Color(0xFFAAAAAA),
+        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: const StadiumBorder(),
+        textStyle: const TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      child: Text(label, textAlign: TextAlign.center),
+    ),
+  );
 }
 
 class CommunitySearch extends StatelessWidget {

@@ -29,9 +29,28 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   Community? _selected;
   late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
 
-  late Future<CommunityDirectory> _directory = widget.repository.getDirectory(
-    _locality,
-  );
+  late Future<CommunityDirectory> _directory = _loadInitialDirectory();
+
+  Future<CommunityDirectory> _loadInitialDirectory() async {
+    final directory = await widget.repository.getDirectory('');
+    final joined = directory.communities
+        .where(
+          (item) => !item.isTopic && directory.membershipIds.contains(item.id),
+        )
+        .firstOrNull;
+    if (mounted && joined != null) {
+      setState(() {
+        _selected = joined;
+        _locality = joined.locality;
+      });
+    }
+    return (
+      communities: directory.communities
+          .where((item) => item.locality == _locality)
+          .toList(),
+      membershipIds: directory.membershipIds,
+    );
+  }
 
   @override
   void dispose() {

@@ -998,4 +998,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'More than 60 min';
+
+  @override
+  String get communityLocal => 'Local Community';
+
+  @override
+  String get communityMore => 'More Communities';
+
+  @override
+  String get communityAwards => 'Awards';
+
+  @override
+  String get communityEvents => 'Events';
+
+  @override
+  String get communityNews => 'News';
+
+  @override
+  String get communitySearch => 'Search';
+
+  @override
+  String get communityCreate => '+ Create';
+
+  @override
+  String get communityMyEvents => 'My Events';
+
+  @override
+  String get communityNoEvents => 'No events to show.';
+
+  @override
+  String get communityNoGoal => 'No active community goal.';
+
+  @override
+  String get communityNoAwards => 'No community awards to show.';
+
+  @override
+  String get communityNoNews => 'No news to show.';
+
+  @override
+  String get communityGoalHint =>
+      'When a community goal is available, it will appear here.';
+
+  @override
+  String communityGoalProgress(int progress, int target) {
+    return 'Progress: $progress / $target';
+  }
+
+  @override
+  String get communityOptions => 'Community options';
+
+  @override
+  String get communityViewLocal => 'View local communities';
+
+  @override
+  String get communityViewTopics => 'View topic communities';
+
+  @override
+  String get communityFiltersPending => 'Event filters are not available yet.';
+
+  @override
+  String get communitySystemAuthor => 'Community';
+
+  @override
+  String get communityMemberAuthor => 'Community member';
+
+  @override
+  String communityReactions(int count) {
+    return '$count reactions';
+  }
 }

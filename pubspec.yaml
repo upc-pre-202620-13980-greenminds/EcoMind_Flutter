@@ -33,6 +33,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/images/world_peeking.png
     - assets/quests/
   fonts:
     - family: Poppins

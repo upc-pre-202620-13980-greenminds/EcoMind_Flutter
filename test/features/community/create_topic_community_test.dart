@@ -6,6 +6,9 @@ import 'package:ecomind_parents/features/community/application/can_create_topic_
 import 'package:ecomind_parents/features/community/application/create_topic_community_use_case.dart';
 import 'package:ecomind_parents/features/community/application/upload_community_icon_use_case.dart';
 import 'package:ecomind_parents/features/community/domain/community.dart';
+import 'package:ecomind_parents/features/community/domain/community_achievement.dart';
+import 'package:ecomind_parents/features/community/domain/community_post.dart';
+import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:ecomind_parents/features/community/domain/community_directory_repository.dart';
 import 'package:ecomind_parents/features/community/domain/community_icon.dart';
 import 'package:ecomind_parents/features/community/domain/new_topic_community.dart';
@@ -33,12 +36,32 @@ void main() {
   });
   tearDown(() => viewModel.dispose());
 
+  testWidgets('opens the existing local membership on entry', (tester) async {
+    final home = _HomeDirectory(hasLocalCommunity: true);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+        home: Scaffold(body: CommunityHomePage(repository: home)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Cusco Green Community'), findsOneWidget);
+    expect(find.text('Cusco'), findsOneWidget);
+    expect(find.text('Eventos'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('requires a membership to access the topic directory', (
     tester,
   ) async {
     final home = _HomeDirectory(hasMembership: false);
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
         home: Scaffold(body: CommunityHomePage(repository: home)),
       ),
     );
@@ -55,6 +78,9 @@ void main() {
     final home = _HomeDirectory();
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
         home: Scaffold(body: CommunityHomePage(repository: home)),
       ),
     );
@@ -79,6 +105,15 @@ void main() {
     );
     expect(home.creations, 1);
     expect(home.joins, 0);
+    await tester.tap(find.text('Premios'));
+    await tester.pumpAndSettle();
+    expect(find.text('Comunidad creada'), findsOneWidget);
+    await tester.tap(find.text('Noticias'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bienvenidos a la comunidad'), findsOneWidget);
+    await tester.tap(find.text('Eventos'));
+    await tester.pumpAndSettle();
+    expect(find.text('No hay eventos para mostrar.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -266,17 +301,27 @@ class _Sessions implements SessionRepository {
 }
 
 class _HomeDirectory extends CommunityRepository {
-  _HomeDirectory({this.hasMembership = true})
+  _HomeDirectory({this.hasMembership = true, this.hasLocalCommunity = false})
     : super(sessionRepository: _Sessions());
 
   final bool hasMembership;
+  final bool hasLocalCommunity;
   int topicLoads = 0;
   int creations = 0;
   int joins = 0;
 
   @override
   Future<CommunityDirectory> getDirectory(String locality) async => (
-    communities: <Community>[],
+    communities: hasLocalCommunity
+        ? [
+            const Community(
+              id: 1,
+              name: 'Cusco Green Community',
+              description: '',
+              locality: 'Cusco',
+            ),
+          ]
+        : <Community>[],
     membershipIds: hasMembership ? {1} : <int>{},
   );
 
@@ -305,4 +350,14 @@ class _HomeDirectory extends CommunityRepository {
 
   @override
   Future<CommunityGoal?> getGoal(int communityId) async => null;
+
+  @override
+  Future<List<CommunityAchievement>> getAchievements(int communityId) async => [
+    const CommunityAchievement(id: 1, title: 'Comunidad creada'),
+  ];
+
+  @override
+  Future<List<CommunityPost>> getPosts(int communityId) async => [
+    const CommunityPost(id: 1, content: 'Bienvenidos a la comunidad', likes: 0),
+  ];
 }
