@@ -82,6 +82,8 @@ import 'package:ecomind_parents/features/users/domain/friend_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/friend_repository_impl.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/friend_api.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
 import 'package:ecomind_parents/features/users/application/update_profile_name_use_case.dart';
 import 'package:ecomind_parents/features/users/domain/user_profile_repository.dart';
 import 'package:ecomind_parents/features/users/infrastructure/remote/user_api.dart';
@@ -373,6 +375,21 @@ void setupDependencies() {
   // A new one each time the Friends tab is opened; the tab disposes it
   getIt.registerFactory<FriendsViewModel>(
     () => FriendsViewModel(getFriends: getIt<GetFriendsUseCase>()),
+  );
+
+  // The friends screens dispose their ViewModel when they close
+  getIt.registerFactory<FindFriendsViewModel>(
+    () => FindFriendsViewModel(
+      searchUsers: getIt<SearchUsersUseCase>(),
+      sendFriendRequest: getIt<SendFriendRequestUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<FriendRequestsViewModel>(
+    () => FriendRequestsViewModel(
+      getFriendRequests: getIt<GetFriendRequestsUseCase>(),
+      respondFriendRequest: getIt<RespondFriendRequestUseCase>(),
+    ),
   );
 
   getIt.registerLazySingleton<WeeklyQuestsLocalDataSource>(

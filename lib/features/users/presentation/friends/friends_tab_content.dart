@@ -2,8 +2,13 @@ import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/core/widgets/empty_state_message.dart';
 import 'package:ecomind_parents/core/widgets/person_row.dart';
 import 'package:ecomind_parents/core/widgets/tab_error.dart';
-import 'package:ecomind_parents/features/iam/domain/social_role.dart';
+import 'package:ecomind_parents/core/widgets/text_link.dart';
 import 'package:ecomind_parents/features/users/domain/friend.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_page.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/find_friends/find_friends_view_model.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_messages.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_page.dart';
+import 'package:ecomind_parents/features/users/presentation/friends/friend_requests/friend_requests_view_model.dart';
 import 'package:ecomind_parents/features/users/presentation/friends/friends_view_model.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +37,40 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
     super.dispose();
   }
 
+  // Also used from the search, to answer the request of a user
+  static Future<void> openRequests(BuildContext context) {
+    return Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            FriendRequestsPage(viewModel: getIt<FriendRequestsViewModel>()),
+      ),
+    );
+  }
+
+  Future<void> openFindFriends() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FindFriendsPage(
+          viewModel: getIt<FindFriendsViewModel>(),
+          onOpenRequests: openRequests,
+        ),
+      ),
+    );
+    // A request sent or answered there changes the list or the counter
+    if (mounted) {
+      viewModel.loadFriends();
+    }
+  }
+
+  Future<void> openFriendRequests() async {
+    await openRequests(context);
+    if (mounted) {
+      viewModel.loadFriends();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -51,37 +90,60 @@ class _FriendsTabContentState extends State<FriendsTabContent> {
             child: CircularProgressIndicator(semanticsLabel: l10n.loading),
           );
         }
-        return _FriendsList(friends: overview.friends);
+        return _FriendsContent(
+          overview: overview,
+          onFindFriends: openFindFriends,
+          onOpenRequests: openFriendRequests,
+        );
       },
     );
   }
 }
 
-class _FriendsList extends StatelessWidget {
-  const new({required this.friends});
-  final List<Friend> friends;
+class _FriendsContent extends StatelessWidget {
+  const new({
+    required this.overview,
+    required this.onFindFriends,
+    required this.onOpenRequests,
+  });
+  final FriendsOverview overview;
+  final VoidCallback onFindFriends;
+  final VoidCallback onOpenRequests;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
+    final friends = overview.friends;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.friendsCount(friends.length),
-            style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
-              fontSize: 16,
-              color: colorScheme.primary,
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.friendsCount(friends.length),
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: colorScheme.primary,
+                  ),
+                ),
+              ),
             ),
-          ),
+            TextLink(text: l10n.findFriendsTitle, onPressed: onFindFriends),
+          ],
         ),
         const SizedBox(height: 4),
+        _FriendRequestsRow(
+          pendingRequests: overview.pendingRequests,
+          onPressed: onOpenRequests,
+        ),
+        const SizedBox(height: 8),
         if (friends.isEmpty)
           EmptyStateMessage(
             title: l10n.friendsEmptyTitle,
@@ -91,12 +153,69 @@ class _FriendsList extends StatelessWidget {
           for (final friend in friends)
             PersonRow(
               name: friend.name,
-              subtitle: friend.socialRole == SocialRole.parent
-                  ? l10n.roleParent
-                  : l10n.roleStudent,
+              subtitle: friend.socialRole.text(l10n),
               avatarImageReference: friend.avatarImageReference,
             ),
       ],
+    );
+  }
+}
+
+// Card that opens the friend requests and shows how many wait for an answer
+class _FriendRequestsRow extends StatelessWidget {
+  const new({required this.pendingRequests, required this.onPressed});
+  final int pendingRequests;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+      side: BorderSide(color: colorScheme.outlineVariant),
+    );
+
+    return Semantics(
+      button: true,
+      label: l10n.friendRequestsRowDescription(pendingRequests),
+      excludeSemantics: true,
+      child: Material(
+        color: colorScheme.surfaceContainerLow,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onPressed,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.friendRequestsTitle,
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 14,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '$pendingRequests',
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 14,
+                      color: colorScheme.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

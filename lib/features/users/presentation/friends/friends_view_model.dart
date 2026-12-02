@@ -30,4 +30,20 @@ class FriendsViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  // The load can end after the tab was left
+  bool _disposed = false;
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) {
+      super.notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 }

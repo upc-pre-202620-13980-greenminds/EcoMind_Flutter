@@ -1888,4 +1888,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friendsEmptyMessage => 'Find a friend or send an invitation.';
+
+  @override
+  String get findFriendsTitle => 'Find friends';
+
+  @override
+  String get findFriendsSearchLabel => 'Search by name';
+
+  @override
+  String get findFriendsSearchHint => 'Enter a name';
+
+  @override
+  String get findFriendsFriends => 'Friends';
+
+  @override
+  String get findFriendsSent => 'Sent';
+
+  @override
+  String get findFriendsReply => 'Reply';
+
+  @override
+  String get findFriendsAdd => 'Add';
+
+  @override
+  String findFriendsReplyDescription(String name) {
+    return 'Reply to the request of $name';
+  }
+
+  @override
+  String findFriendsAddDescription(String name) {
+    return 'Send a friend request to $name';
+  }
+
+  @override
+  String get findFriendsEmptyTitle => 'No users found';
+
+  @override
+  String get findFriendsEmptyMessage => 'Try another name.';
+
+  @override
+  String get friendRequestsTitle => 'Friend requests';
+
+  @override
+  String friendRequestsRowDescription(int count) {
+    return 'Friend requests, $count pending';
+  }
+
+  @override
+  String friendRequestsReceived(int count) {
+    return 'Received · $count';
+  }
+
+  @override
+  String friendRequestsSent(int count) {
+    return 'Sent · $count';
+  }
+
+  @override
+  String get friendRequestsReceivedEmpty => 'No new requests.';
+
+  @override
+  String get friendRequestsSentEmpty => 'No pending invitations.';
+
+  @override
+  String get friendRequestsAccept => 'Accept';
+
+  @override
+  String get friendRequestsDecline => 'Decline';
+
+  @override
+  String friendRequestsAcceptDescription(String name) {
+    return 'Accept the request of $name';
+  }
+
+  @override
+  String friendRequestsDeclineDescription(String name) {
+    return 'Decline the request of $name';
+  }
+
+  @override
+  String get friendRequestsStatusPending => 'Pending';
+
+  @override
+  String get friendRequestsStatusDeclined => 'Declined';
+
+  @override
+  String get friendRequestsDeclinedNotice => 'This request was declined.';
+
+  @override
+  String get friendRequestsRetryNotice =>
+      'A new invitation is available after 7 days.';
+
+  @override
+  String get friendErrorAlreadyExists =>
+      'There is already a friend request between you and this user.';
+
+  @override
+  String get friendErrorAlreadyAnswered => 'This request was already answered.';
+
+  @override
+  String get friendErrorFailed => 'Couldn’t complete the request. Try again.';
+
+  @override
+  String get friendErrorUnansweredRecently =>
+      'Your last request was not answered. You can send a new one 7 days after it expired.';
+
+  @override
+  String get friendErrorExpired =>
+      'This request expired because it was not answered within 48 hours.';
+
+  @override
+  String get friendErrorCodeInvalid =>
+      'The code has 8 letters or numbers, without 0, O, 1 and I.';
+
+  @override
+  String get friendErrorCodeNotFound => 'Nobody has this invitation code.';
+
+  @override
+  String get friendErrorOwnCode => 'This is your own invitation code.';
+
+  @override
+  String get friendErrorForbidden =>
+      'Only the two friends can remove this friendship.';
+
+  @override
+  String get friendErrorWaitingPeriod =>
+      'This request cannot be removed until its 7-day waiting period ends.';
 }

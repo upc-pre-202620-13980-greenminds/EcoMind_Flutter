@@ -3306,6 +3306,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find a friend or send an invitation.'**
   String get friendsEmptyMessage;
+
+  /// No description provided for @findFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends'**
+  String get findFriendsTitle;
+
+  /// No description provided for @findFriendsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get findFriendsSearchLabel;
+
+  /// No description provided for @findFriendsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get findFriendsSearchHint;
+
+  /// No description provided for @findFriendsFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get findFriendsFriends;
+
+  /// No description provided for @findFriendsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get findFriendsSent;
+
+  /// No description provided for @findFriendsReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get findFriendsReply;
+
+  /// No description provided for @findFriendsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get findFriendsAdd;
+
+  /// No description provided for @findFriendsReplyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to the request of {name}'**
+  String findFriendsReplyDescription(String name);
+
+  /// No description provided for @findFriendsAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a friend request to {name}'**
+  String findFriendsAddDescription(String name);
+
+  /// No description provided for @findFriendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get findFriendsEmptyTitle;
+
+  /// No description provided for @findFriendsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name.'**
+  String get findFriendsEmptyMessage;
+
+  /// No description provided for @friendRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get friendRequestsTitle;
+
+  /// No description provided for @friendRequestsRowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests, {count} pending'**
+  String friendRequestsRowDescription(int count);
+
+  /// No description provided for @friendRequestsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received · {count}'**
+  String friendRequestsReceived(int count);
+
+  /// No description provided for @friendRequestsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent · {count}'**
+  String friendRequestsSent(int count);
+
+  /// No description provided for @friendRequestsReceivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests.'**
+  String get friendRequestsReceivedEmpty;
+
+  /// No description provided for @friendRequestsSentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending invitations.'**
+  String get friendRequestsSentEmpty;
+
+  /// No description provided for @friendRequestsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendRequestsAccept;
+
+  /// No description provided for @friendRequestsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendRequestsDecline;
+
+  /// No description provided for @friendRequestsAcceptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the request of {name}'**
+  String friendRequestsAcceptDescription(String name);
+
+  /// No description provided for @friendRequestsDeclineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the request of {name}'**
+  String friendRequestsDeclineDescription(String name);
+
+  /// No description provided for @friendRequestsStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get friendRequestsStatusPending;
+
+  /// No description provided for @friendRequestsStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get friendRequestsStatusDeclined;
+
+  /// No description provided for @friendRequestsDeclinedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was declined.'**
+  String get friendRequestsDeclinedNotice;
+
+  /// No description provided for @friendRequestsRetryNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'A new invitation is available after 7 days.'**
+  String get friendRequestsRetryNotice;
+
+  /// No description provided for @friendErrorAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a friend request between you and this user.'**
+  String get friendErrorAlreadyExists;
+
+  /// No description provided for @friendErrorAlreadyAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered.'**
+  String get friendErrorAlreadyAnswered;
+
+  /// No description provided for @friendErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t complete the request. Try again.'**
+  String get friendErrorFailed;
+
+  /// No description provided for @friendErrorUnansweredRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last request was not answered. You can send a new one 7 days after it expired.'**
+  String get friendErrorUnansweredRecently;
+
+  /// No description provided for @friendErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request expired because it was not answered within 48 hours.'**
+  String get friendErrorExpired;
+
+  /// No description provided for @friendErrorCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has 8 letters or numbers, without 0, O, 1 and I.'**
+  String get friendErrorCodeInvalid;
+
+  /// No description provided for @friendErrorCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this invitation code.'**
+  String get friendErrorCodeNotFound;
+
+  /// No description provided for @friendErrorOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invitation code.'**
+  String get friendErrorOwnCode;
+
+  /// No description provided for @friendErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the two friends can remove this friendship.'**
+  String get friendErrorForbidden;
+
+  /// No description provided for @friendErrorWaitingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'This request cannot be removed until its 7-day waiting period ends.'**
+  String get friendErrorWaitingPeriod;
 }
 
 class _AppLocalizationsDelegate

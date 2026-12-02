@@ -868,5 +868,89 @@
     }
   },
   "friendsEmptyTitle": "No friends yet",
-  "friendsEmptyMessage": "Find a friend or send an invitation."
+  "friendsEmptyMessage": "Find a friend or send an invitation.",
+  "findFriendsTitle": "Find friends",
+  "findFriendsSearchLabel": "Search by name",
+  "findFriendsSearchHint": "Enter a name",
+  "findFriendsFriends": "Friends",
+  "findFriendsSent": "Sent",
+  "findFriendsReply": "Reply",
+  "findFriendsAdd": "Add",
+  "findFriendsReplyDescription": "Reply to the request of {name}",
+  "@findFriendsReplyDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsAddDescription": "Send a friend request to {name}",
+  "@findFriendsAddDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findFriendsEmptyTitle": "No users found",
+  "findFriendsEmptyMessage": "Try another name.",
+  "friendRequestsTitle": "Friend requests",
+  "friendRequestsRowDescription": "Friend requests, {count} pending",
+  "@friendRequestsRowDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceived": "Received · {count}",
+  "@friendRequestsReceived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsSent": "Sent · {count}",
+  "@friendRequestsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendRequestsReceivedEmpty": "No new requests.",
+  "friendRequestsSentEmpty": "No pending invitations.",
+  "friendRequestsAccept": "Accept",
+  "friendRequestsDecline": "Decline",
+  "friendRequestsAcceptDescription": "Accept the request of {name}",
+  "@friendRequestsAcceptDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsDeclineDescription": "Decline the request of {name}",
+  "@friendRequestsDeclineDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestsStatusPending": "Pending",
+  "friendRequestsStatusDeclined": "Declined",
+  "friendRequestsDeclinedNotice": "This request was declined.",
+  "friendRequestsRetryNotice": "A new invitation is available after 7 days.",
+  "friendErrorAlreadyExists": "There is already a friend request between you and this user.",
+  "friendErrorAlreadyAnswered": "This request was already answered.",
+  "friendErrorFailed": "Couldn’t complete the request. Try again.",
+  "friendErrorUnansweredRecently": "Your last request was not answered. You can send a new one 7 days after it expired.",
+  "friendErrorExpired": "This request expired because it was not answered within 48 hours.",
+  "friendErrorCodeInvalid": "The code has 8 letters or numbers, without 0, O, 1 and I.",
+  "friendErrorCodeNotFound": "Nobody has this invitation code.",
+  "friendErrorOwnCode": "This is your own invitation code.",
+  "friendErrorForbidden": "Only the two friends can remove this friendship.",
+  "friendErrorWaitingPeriod": "This request cannot be removed until its 7-day waiting period ends."
 }
