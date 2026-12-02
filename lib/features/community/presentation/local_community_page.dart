@@ -8,6 +8,7 @@ import '../infrastructure/community_repository.dart';
 import 'community_feed_cards.dart';
 import 'community_goal_card.dart';
 import 'community_widgets.dart';
+import 'post_reactions_dialog.dart';
 
 enum _CommunitySection { awards, events, news }
 
@@ -49,6 +50,23 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
       .canCreateTopicCommunity();
   Future<List<CommunityAchievement>>? _awards;
   Future<List<CommunityPost>>? _news;
+  final _reactionCounts = <int, int>{};
+
+  Future<void> _openReactions(int postId) async {
+    final communityId = widget.community.id;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => PostReactionsDialog(
+        postId: postId,
+        repository: widget.repository,
+        showPicker: true,
+        onTotalChanged: (total) {
+          if (!mounted || widget.community.id != communityId) return;
+          setState(() => _reactionCounts[postId] = total);
+        },
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -79,6 +97,7 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
           _awards = widget.repository.getAchievements(widget.community.id);
           request = _awards!;
         case _CommunitySection.news:
+          _reactionCounts.clear();
           _news = widget.repository.getPosts(widget.community.id);
           request = _news!;
       }
@@ -247,7 +266,12 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
               _CommunitySection.news => _buildList<CommunityPost>(
                 future: _news!,
                 emptyText: l10n.communityNoNews,
-                card: (post) => CommunityNewsCard(post: post),
+                card: (post) => CommunityNewsCard(
+                  post: post,
+                  reactionCount: _reactionCounts[post.id],
+                  onChooseReaction: () => _openReactions(post.id),
+                  onShowReactions: () => _openReactions(post.id),
+                ),
               ),
             },
           ),

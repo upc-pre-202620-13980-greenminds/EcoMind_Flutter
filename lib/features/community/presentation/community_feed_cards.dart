@@ -85,9 +85,18 @@ class CommunityAwardCard extends StatelessWidget {
 }
 
 class CommunityNewsCard extends StatelessWidget {
-  const CommunityNewsCard({super.key, required this.post});
+  const CommunityNewsCard({
+    super.key,
+    required this.post,
+    required this.onChooseReaction,
+    required this.onShowReactions,
+    this.reactionCount,
+  });
 
   final CommunityPost post;
+  final VoidCallback onChooseReaction;
+  final VoidCallback onShowReactions;
+  final int? reactionCount;
 
   @override
   Widget build(BuildContext context) {
@@ -175,19 +184,27 @@ class CommunityNewsCard extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.add_reaction_outlined,
-                        size: 23,
+                      IconButton(
+                        tooltip: l10n.communityChooseReaction,
+                        onPressed: onChooseReaction,
+                        icon: const Icon(Icons.add_reaction_outlined, size: 23),
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
-                      const SizedBox(width: 14),
                       Flexible(
-                        child: Text(
-                          l10n.communityReactions(post.likes),
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 13,
-                            color: secondary,
+                        child: TextButton(
+                          onPressed: onShowReactions,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            foregroundColor: secondary,
+                            textStyle: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 13,
+                            ),
+                          ),
+                          child: Text(
+                            l10n.communityReactions(
+                              reactionCount ?? post.likes,
+                            ),
                           ),
                         ),
                       ),

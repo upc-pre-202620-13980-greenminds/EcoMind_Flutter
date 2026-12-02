@@ -10,6 +10,7 @@ import 'package:http_parser/http_parser.dart';
 import '../domain/community.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
+import '../domain/post_reactions.dart';
 import '../domain/community_directory_repository.dart';
 import '../domain/community_icon.dart';
 import '../domain/new_topic_community.dart';
@@ -244,14 +245,68 @@ class CommunityRepository implements CommunityDirectoryRepository {
     return posts;
   }
 
+  Future<PostReactions> getPostReactions(int postId) async {
+    final session = await _requireSession();
+    final data = await _request(
+      '/Posts/$postId/Reactions',
+      requestSession: session,
+    ) as List;
+    await _checkReactionSession(session);
+    final counts = <PostReactionType, int>{};
+    PostReactionType? ownReaction;
+    for (final item in data) {
+      final json = item as Map<String, dynamic>;
+      final type = PostReactionType.fromValue(json['reaction_type'] as String);
+      counts[type] = (counts[type] ?? 0) + 1;
+      if ((json['user_id'] as num).toInt() == session.accountId) {
+        ownReaction = type;
+      }
+    }
+    return PostReactions(counts: counts, ownReaction: ownReaction);
+  }
+
+  Future<void> setPostReaction(int postId, PostReactionType type) async {
+    final session = await _requireSession();
+    await _request(
+      '/Post-Reactions',
+      post: true,
+      body: {'post_id': postId, 'reaction_type': type.value},
+      requestSession: session,
+    );
+    await _checkReactionSession(session);
+  }
+
+  Future<void> removePostReaction(int postId) async {
+    final session = await _requireSession();
+    await _request(
+      '/Posts/$postId/Reactions',
+      delete: true,
+      requestSession: session,
+    );
+    await _checkReactionSession(session);
+  }
+
+  Future<void> _checkReactionSession(Session expected) async {
+    final current = await _requireSession();
+    if (current.accountId != expected.accountId ||
+        current.accessToken != expected.accessToken) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'UNAUTHORIZED',
+        message: '',
+      );
+    }
+  }
+
   Future<dynamic> _request(
     String path, {
     Map<String, String>? query,
     bool post = false,
     bool delete = false,
     Map<String, dynamic>? body,
+    Session? requestSession,
   }) async {
-    final session = await _requireSession();
+    final session = requestSession ?? await _requireSession();
 
     final uri = ApiConfig.uri('/api/v1/Community$path', query);
     final headers = {

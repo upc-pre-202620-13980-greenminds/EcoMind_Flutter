@@ -1361,6 +1361,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communitySystemAuthor => 'EcoMind';
 
   @override
+  String get communityChooseReaction => 'Choose your reaction';
+
+  @override
+  String get communityReactionsTitle => 'Reactions';
+
+  @override
+  String get communityYourReaction => 'Yours';
+
+  @override
+  String get communityRemoveReaction => 'Remove my reaction';
+
+  @override
+  String get communityReactionsRetry => 'Retry';
+
+  @override
+  String get communityReactionsClose => 'Close';
+
+  @override
+  String get communityReactionsError =>
+      'Could not synchronize reactions. Reload to check their current state.';
+
+  @override
+  String get communityReactionLike => 'Like';
+
+  @override
+  String get communityReactionLove => 'Love';
+
+  @override
+  String get communityReactionFunny => 'Funny';
+
+  @override
+  String get communityReactionSurprise => 'Surprise';
+
+  @override
+  String get communityReactionSad => 'Sad';
+
+  @override
+  String get communityReactionAngry => 'Angry';
+
+  @override
   String get communityMemberAuthor => 'Community member';
 
   @override

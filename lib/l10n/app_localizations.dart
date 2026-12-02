@@ -2389,6 +2389,84 @@ abstract class AppLocalizations {
   /// **'EcoMind'**
   String get communitySystemAuthor;
 
+  /// No description provided for @communityChooseReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your reaction'**
+  String get communityChooseReaction;
+
+  /// No description provided for @communityReactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get communityReactionsTitle;
+
+  /// No description provided for @communityYourReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get communityYourReaction;
+
+  /// No description provided for @communityRemoveReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my reaction'**
+  String get communityRemoveReaction;
+
+  /// No description provided for @communityReactionsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get communityReactionsRetry;
+
+  /// No description provided for @communityReactionsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get communityReactionsClose;
+
+  /// No description provided for @communityReactionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not synchronize reactions. Reload to check their current state.'**
+  String get communityReactionsError;
+
+  /// No description provided for @communityReactionLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityReactionLike;
+
+  /// No description provided for @communityReactionLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get communityReactionLove;
+
+  /// No description provided for @communityReactionFunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Funny'**
+  String get communityReactionFunny;
+
+  /// No description provided for @communityReactionSurprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get communityReactionSurprise;
+
+  /// No description provided for @communityReactionSad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get communityReactionSad;
+
+  /// No description provided for @communityReactionAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get communityReactionAngry;
+
   /// No description provided for @communityMemberAuthor.
   ///
   /// In en, this message translates to:
