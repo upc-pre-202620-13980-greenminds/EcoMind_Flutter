@@ -675,12 +675,6 @@ abstract class AppLocalizations {
   /// **'{count} gems'**
   String topBarGems(int count);
 
-  /// No description provided for @topBarStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Streak: {count} days'**
-  String topBarStreak(int count);
-
   /// No description provided for @profileTitle.
   ///
   /// In en, this message translates to:
@@ -1812,6 +1806,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than 60 min'**
   String get questsFilterOver60;
+
+  /// No description provided for @communityFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Community'**
+  String get communityFormTitle;
+
+  /// No description provided for @communityFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Community name'**
+  String get communityFormName;
+
+  /// No description provided for @communityFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get communityFormDescription;
+
+  /// No description provided for @communityFormTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get communityFormTopic;
+
+  /// No description provided for @communityFormLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get communityFormLimit;
+
+  /// No description provided for @communityFormIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get communityFormIcon;
+
+  /// No description provided for @communityFormIconHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. JPG or PNG, up to 5 MiB.'**
+  String get communityFormIconHint;
+
+  /// No description provided for @communityFormChooseIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose icon'**
+  String get communityFormChooseIcon;
+
+  /// No description provided for @communityFormRemoveIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove icon'**
+  String get communityFormRemoveIcon;
+
+  /// No description provided for @communityFormImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be displayed.'**
+  String get communityFormImageError;
+
+  /// No description provided for @communityFormParentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only users with the parent role can create communities.'**
+  String get communityFormParentOnly;
+
+  /// No description provided for @communityFormSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get communityFormSaving;
+
+  /// No description provided for @communityFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get communityFormCancel;
+
+  /// No description provided for @communityDirectoryLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality: {locality}'**
+  String communityDirectoryLocality(String locality);
+
+  /// No description provided for @communityChangeLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get communityChangeLocality;
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get communityJoin;
+
+  /// No description provided for @communityEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get communityEnter;
+
+  /// No description provided for @communityDirectoryCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get communityDirectoryCommunities;
+
+  /// No description provided for @communityDirectoryDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get communityDirectoryDiscover;
+
+  /// No description provided for @communityDirectoryLocalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found. Try another search or change the locality.'**
+  String get communityDirectoryLocalEmpty;
+
+  /// No description provided for @communityDirectoryTopicEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities found in this view.'**
+  String get communityDirectoryTopicEmpty;
+
+  /// No description provided for @communityLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Community'**
+  String get communityLocal;
+
+  /// No description provided for @communityMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More Communities'**
+  String get communityMore;
+
+  /// No description provided for @communityAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Awards'**
+  String get communityAwards;
+
+  /// No description provided for @communityEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get communityEvents;
+
+  /// No description provided for @communityNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get communityNews;
+
+  /// No description provided for @communitySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get communitySearch;
+
+  /// No description provided for @communityCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Create'**
+  String get communityCreate;
+
+  /// No description provided for @communityMyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'My Events'**
+  String get communityMyEvents;
+
+  /// No description provided for @communityNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events to show.'**
+  String get communityNoEvents;
+
+  /// No description provided for @communityNoGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No active community goal.'**
+  String get communityNoGoal;
+
+  /// No description provided for @communityNoAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'No community awards to show.'**
+  String get communityNoAwards;
+
+  /// No description provided for @communityNoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'No news to show.'**
+  String get communityNoNews;
+
+  /// No description provided for @communityGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a community goal is available, it will appear here.'**
+  String get communityGoalHint;
+
+  /// No description provided for @communityGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress: {progress} / {target}'**
+  String communityGoalProgress(int progress, int target);
+
+  /// No description provided for @communityOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Community options'**
+  String get communityOptions;
+
+  /// No description provided for @communityViewLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'View local communities'**
+  String get communityViewLocal;
+
+  /// No description provided for @communityViewTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'View topic communities'**
+  String get communityViewTopics;
+
+  /// No description provided for @communityFiltersPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Event filters are not available yet.'**
+  String get communityFiltersPending;
+
+  /// No description provided for @communitySystemAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get communitySystemAuthor;
+
+  /// No description provided for @communityMemberAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Community member'**
+  String get communityMemberAuthor;
+
+  /// No description provided for @communityReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reactions'**
+  String communityReactions(int count);
+
+  /// No description provided for @topBarStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak: {count} days'**
+  String topBarStreak(int count);
 
   /// No description provided for @partyInvitations.
   ///

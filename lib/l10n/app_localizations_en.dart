@@ -321,11 +321,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String topBarStreak(int count) {
-    return 'Streak: $count days';
-  }
-
-  @override
   String get profileTitle => 'Your profile';
 
   @override
@@ -998,6 +993,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsFilterOver60 => 'More than 60 min';
+
+  @override
+  String get communityFormTitle => 'New Community';
+
+  @override
+  String get communityFormName => 'Community name';
+
+  @override
+  String get communityFormDescription => 'Description';
+
+  @override
+  String get communityFormTopic => 'Topic';
+
+  @override
+  String get communityFormLimit => 'Limit';
+
+  @override
+  String get communityFormIcon => 'Icon';
+
+  @override
+  String get communityFormIconHint => 'Optional. JPG or PNG, up to 5 MiB.';
+
+  @override
+  String get communityFormChooseIcon => 'Choose icon';
+
+  @override
+  String get communityFormRemoveIcon => 'Remove icon';
+
+  @override
+  String get communityFormImageError => 'The image could not be displayed.';
+
+  @override
+  String get communityFormParentOnly =>
+      'Only users with the parent role can create communities.';
+
+  @override
+  String get communityFormSaving => 'Creating…';
+
+  @override
+  String get communityFormCancel => 'Cancel';
+
+  @override
+  String communityDirectoryLocality(String locality) {
+    return 'Locality: $locality';
+  }
+
+  @override
+  String get communityChangeLocality => 'Change';
+
+  @override
+  String get communityJoin => 'Join';
+
+  @override
+  String get communityEnter => 'Enter';
+
+  @override
+  String get communityDirectoryCommunities => 'Communities';
+
+  @override
+  String get communityDirectoryDiscover => 'Discover';
+
+  @override
+  String get communityDirectoryLocalEmpty =>
+      'No communities found. Try another search or change the locality.';
+
+  @override
+  String get communityDirectoryTopicEmpty =>
+      'No communities found in this view.';
+
+  @override
+  String get communityLocal => 'Local Community';
+
+  @override
+  String get communityMore => 'More Communities';
+
+  @override
+  String get communityAwards => 'Awards';
+
+  @override
+  String get communityEvents => 'Events';
+
+  @override
+  String get communityNews => 'News';
+
+  @override
+  String get communitySearch => 'Search';
+
+  @override
+  String get communityCreate => '+ Create';
+
+  @override
+  String get communityMyEvents => 'My Events';
+
+  @override
+  String get communityNoEvents => 'No events to show.';
+
+  @override
+  String get communityNoGoal => 'No active community goal.';
+
+  @override
+  String get communityNoAwards => 'No community awards to show.';
+
+  @override
+  String get communityNoNews => 'No news to show.';
+
+  @override
+  String get communityGoalHint =>
+      'When a community goal is available, it will appear here.';
+
+  @override
+  String communityGoalProgress(int progress, int target) {
+    return 'Progress: $progress / $target';
+  }
+
+  @override
+  String get communityOptions => 'Community options';
+
+  @override
+  String get communityViewLocal => 'View local communities';
+
+  @override
+  String get communityViewTopics => 'View topic communities';
+
+  @override
+  String get communityFiltersPending => 'Event filters are not available yet.';
+
+  @override
+  String get communitySystemAuthor => 'Community';
+
+  @override
+  String get communityMemberAuthor => 'Community member';
+
+  @override
+  String communityReactions(int count) {
+    return '$count reactions';
+  }
+
+  @override
+  String topBarStreak(int count) {
+    return 'Streak: $count days';
+  }
 
   @override
   String get partyInvitations => 'Quest invitations';

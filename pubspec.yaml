@@ -19,6 +19,8 @@ dependencies:
   path: ^1.9.1
   app_links: ^7.2.2
   webview_flutter: ^4.14.1
+  image_picker: ^1.2.4
+  http_parser: ^4.1.2
 
 dev_dependencies:
   integration_test:
@@ -32,6 +34,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/images/world_peeking.png
     - assets/quests/
   fonts:
     - family: Poppins

@@ -120,14 +120,6 @@
       }
     }
   },
-  "topBarStreak": "Streak: {count} days",
-  "@topBarStreak": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "profileTitle": "Your profile",
   "profileEdit": "Edit",
   "roleParent": "Parent",
@@ -463,7 +455,60 @@
   "questsFilterUpTo15": "Up to 15 min",
   "questsFilterOver60": "More than 60 min",
   "@questsFilterAgeRange": {"placeholders":{"range":{"type":"String"}}},
-"partyInvitations": "Quest invitations",
+  "communityFormTitle": "New Community",
+  "communityFormName": "Community name",
+  "communityFormDescription": "Description",
+  "communityFormTopic": "Topic",
+  "communityFormLimit": "Limit",
+  "communityFormIcon": "Icon",
+  "communityFormIconHint": "Optional. JPG or PNG, up to 5 MiB.",
+  "communityFormChooseIcon": "Choose icon",
+  "communityFormRemoveIcon": "Remove icon",
+  "communityFormImageError": "The image could not be displayed.",
+  "communityFormParentOnly": "Only users with the parent role can create communities.",
+  "communityFormSaving": "Creating…",
+  "communityFormCancel": "Cancel",
+  "communityDirectoryLocality": "Locality: {locality}",
+  "@communityDirectoryLocality": {"placeholders":{"locality":{"type":"String"}}},
+  "communityChangeLocality": "Change",
+  "communityJoin": "Join",
+  "communityEnter": "Enter",
+  "communityDirectoryCommunities": "Communities",
+  "communityDirectoryDiscover": "Discover",
+  "communityDirectoryLocalEmpty": "No communities found. Try another search or change the locality.",
+  "communityDirectoryTopicEmpty": "No communities found in this view.",
+  "communityLocal": "Local Community",
+  "communityMore": "More Communities",
+  "communityAwards": "Awards",
+  "communityEvents": "Events",
+  "communityNews": "News",
+  "communitySearch": "Search",
+  "communityCreate": "+ Create",
+  "communityMyEvents": "My Events",
+  "communityNoEvents": "No events to show.",
+  "communityNoGoal": "No active community goal.",
+  "communityNoAwards": "No community awards to show.",
+  "communityNoNews": "No news to show.",
+  "communityGoalHint": "When a community goal is available, it will appear here.",
+  "communityGoalProgress": "Progress: {progress} / {target}",
+  "@communityGoalProgress": {"placeholders":{"progress":{"type":"int"},"target":{"type":"int"}}},
+  "communityOptions": "Community options",
+  "communityViewLocal": "View local communities",
+  "communityViewTopics": "View topic communities",
+  "communityFiltersPending": "Event filters are not available yet.",
+  "communitySystemAuthor": "Community",
+  "communityMemberAuthor": "Community member",
+  "communityReactions": "{count} reactions",
+  "@communityReactions": {"placeholders":{"count":{"type":"int"}}},
+  "topBarStreak": "Streak: {count} days",
+  "@topBarStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partyInvitations": "Quest invitations",
   "partyEmptyInvitations": "You have no pending invitations.",
   "partyParticipants": "Participants",
   "partyInviteFriends": "Invite friends",
@@ -502,8 +547,8 @@
       }
     }
   },
-"questsSessionExpired":"Your session has expired. Sign in again.",
-"familyPlansTitle": "Family plans",
+  "questsSessionExpired":"Your session has expired. Sign in again.",
+  "familyPlansTitle": "Family plans",
   "familyPlanTitle": "Family plan #{id}",
   "familyPlanCreate": "Create plan",
   "familyPlanLoad": "Load",
@@ -562,7 +607,7 @@
     "placeholders": { "completed": {"type": "int"}, "total": {"type": "int"}
     }
   },
-"familyPlanViewQuest": "View Quest",
+  "familyPlanViewQuest": "View Quest",
   "familyPlanQuestCount": "{count} planned quests",
   "familyPlanStart": "Start",
   "familyPlanLoadTitle": "Saved family plans",
@@ -573,11 +618,11 @@
       }
     }
   },
-"familyPlanNo": "No",
+  "familyPlanNo": "No",
   "familyPlanYes": "Yes",
   "familyPlanView": "View family plan",
   "familyPlanContinue": "Continue plan",
-"familyPlanStarted":"Family quest started!",
+  "familyPlanStarted":"Family quest started!",
   "minigameTitle": "Collect waste",
   "minigamePlay": "Start Minigame",
   "minigameReplay": "Play again",
