@@ -212,6 +212,7 @@ class ViewModelQuests implements QuestRepository {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) async => (
     assignment: started ? assignment : null,
     activities: [

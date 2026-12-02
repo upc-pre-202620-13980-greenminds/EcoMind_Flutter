@@ -1,3 +1,5 @@
+import 'quest_feature_view_model.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -19,7 +21,8 @@ class QuestSearchState {
 }
 
 class QuestSearchViewModel extends ChangeNotifier {
-  QuestSearchViewModel({required this.searchQuests});
+  QuestSearchViewModel({required this.searchQuests, this.feature});
+  final QuestFeatureViewModel? feature;
   final SearchQuestsUseCase searchQuests;
   QuestSearchState _state = const QuestSearchState();
   QuestSearchState get state => _state;

@@ -1,8 +1,8 @@
-import 'package:ecomind_parents/core/widgets/coming_soon_page.dart';
-import 'package:ecomind_parents/core/widgets/primary_button.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/core/service_locator.dart';
-import 'package:ecomind_parents/features/quests/presentation/quest_details_view_model.dart';
+import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_builder_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_detail_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plans_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/family_plans/family_plan_widgets.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_progress_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
@@ -43,22 +43,36 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
     if (!oldWidget.isActive && widget.isActive) viewModel.load();
   }
 
-  Future<void> _refresh() => viewModel.load();
-
-  void _showComingSoon() {
-    Navigator.of(context)
-        .push<void>(MaterialPageRoute(builder: (_) => const ComingSoonPage()));
+  Future<void> _refresh({bool force = false}) => viewModel.load(force: force);
+  Future<void> _openPlans({int? planId, bool create = false}) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => create
+            ? FamilyPlanBuilderPage(repository: viewModel.feature!)
+            : planId != null
+            ? FamilyPlanDetailPage(
+                repository: viewModel.feature!,
+                planId: planId,
+              )
+            : FamilyPlansPage(repository: viewModel.feature!),
+      ),
+    );
+    if (mounted) await _refresh();
   }
 
   Future<void> _openQuest(QuestProgressEntry entry) async {
     final quest = entry.quest;
     if (quest == null) return;
+    if (quest.type == 'FAMILY') {
+      await _openPlans();
+      return;
+    }
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => QuestDetailsPage(
-          viewModel: getIt<QuestDetailsViewModel>(
-            param1: quest,
-            param2: entry.assignment.id,
+          viewModel: viewModel.feature!.details(
+            quest,
+            assignmentId: entry.assignment.id,
           ),
         ),
       ),
@@ -116,11 +130,10 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
         ];
 
         final active = overview?.active ?? const <QuestProgressEntry>[];
-        final family = overview?.family ?? const <QuestProgressEntry>[];
         final loaded = snapshot.hasData;
 
         return RefreshIndicator(
-          onRefresh: _refresh,
+          onRefresh: () => _refresh(force: true),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
@@ -154,19 +167,64 @@ class _QuestProgressPageState extends State<QuestProgressPage> {
                 ),
               ),
               const SizedBox(height: 24),
-              _ProgressCard(
-                title: l10n.progressFamily,
-                empty: loaded ? l10n.progressEmptyFamily : null,
-                rows: pendingRows(family.take(2)),
-                action: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 220),
-                    child: PrimaryButton(
-                      text: l10n.progressCreateFamilyPlan,
-                      onPressed: _showComingSoon,
+              Builder(
+                builder: (context) {
+                  final plans = viewModel.plans;
+                  return _ProgressCard(
+                    title: l10n.progressFamily,
+                    empty: plans.hasData && plans.data!.active == null
+                        ? (plans.data!.membership == null
+                              ? l10n.familyPlanNoFamily
+                              : l10n.progressEmptyFamily)
+                        : null,
+                    rows: [
+                      if (plans.isLoading && !plans.hasData)
+                        const Center(child: CircularProgressIndicator()),
+                      if (plans.hasError)
+                        Text(familyPlanError(plans.error!, l10n)),
+                      if (plans.data?.active case final plan?)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l10n.familyPlanTitle(plan.id)),
+                          subtitle: FamilyPlanProgress(progress: plan.progress),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _openPlans(planId: plan.id),
+                        ),
+                    ],
+                    action: Column(
+                      children: [
+                        if (plans.data?.active case final active?)
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: SizedBox(
+                              width: 180,
+                              child: FamilyPlanButton(
+                                text: l10n.familyPlanView,
+                                compact: true,
+                                onPressed: () => _openPlans(planId: active.id),
+                              ),
+                            ),
+                          )
+                        else if (plans.data?.membership?.isParent == true)
+                          Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 220),
+                              child: FamilyPlanButton(
+                                text: plans.data?.draft != null
+                                    ? l10n.familyPlanContinue
+                                    : l10n.progressCreateFamilyPlan,
+                                onPressed: () => _openPlans(create: true),
+                              ),
+                            ),
+                          ),
+                        TextButton(
+                          onPressed: () => _openPlans(),
+                          child: Text(l10n.familyPlanList),
+                        ),
+                      ],
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
               const SizedBox(height: 24),
               _ProgressCard(

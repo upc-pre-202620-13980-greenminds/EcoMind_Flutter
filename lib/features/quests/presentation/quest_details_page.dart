@@ -1,18 +1,19 @@
 import 'package:ecomind_parents/core/widgets/pill_button.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
-import 'package:ecomind_parents/core/service_locator.dart';
+import 'package:ecomind_parents/features/quests/domain/family_plan.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_state.dart';
+import 'package:ecomind_parents/core/service_locator.dart';
 import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/minigames/collect_waste_page.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_party_panel.dart';
+import 'package:ecomind_parents/features/quests/presentation/quest_failure.dart';
 import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestDetailsPage extends StatefulWidget {
   const new({super.key, required this.viewModel});
-
   final QuestDetailsViewModel viewModel;
-
   @override
   State<QuestDetailsPage> createState() => _QuestDetailsPageState();
 }
@@ -21,8 +22,10 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
   late final viewModel = widget.viewModel;
   QuestStage get _stage => viewModel.state.stage;
   QuestDetails? get _details => viewModel.state.details;
+  FamilyPlanExecution? get _familyExecution => viewModel.familyExecution;
   bool get _busy => viewModel.state.isBusy;
   bool get _error => viewModel.state.error != null;
+  Object? get _failure => viewModel.failure;
   bool get _finishAttempted => viewModel.state.finishAttempted;
   ({int activityId, bool checked})? get _pendingCheck =>
       viewModel.state.pendingCheck;
@@ -34,6 +37,8 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
   Future<void> _retry() => viewModel.retry();
   Future<void> _submit(int id, Map<String, Object> value) =>
       viewModel.submit(id, value);
+  bool _partyBusy = false;
+  int _partyRefreshVersion = 0;
   @override
   void initState() {
     super.initState();
@@ -65,11 +70,14 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     }
     final showActivities = _stage == QuestStage.activities;
     final loadingActivities = showActivities && _details == null;
-    final canGoBack = !_busy || !showActivities || loadingActivities;
+    final canGoBack =
+        !_partyBusy && (!_busy || !showActivities || loadingActivities);
     return PopScope(
       canPop:
           canGoBack &&
-          (!showActivities || viewModel.initialAssignmentId != null),
+          (!showActivities ||
+              viewModel.initialAssignmentId != null ||
+              viewModel.familyPlanId != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop &&
             canGoBack &&
@@ -99,41 +107,53 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                     children: [
                       Expanded(
                         child: Text(
-                          l10n.errorUnknown,
+                          questFailureText(_failure!, l10n),
                           style: TextStyle(color: colors.error),
                         ),
                       ),
-                      TextButton(
-                        onPressed: !showActivities && _details == null
-                            ? _start
-                            : _retry,
-                        child: Text(l10n.questsRetry),
-                      ),
+                      if (viewModel.quest.type != 'COLLABORATIVE')
+                        TextButton(
+                          onPressed:
+                              !showActivities &&
+                                  _details == null &&
+                                  viewModel.familyPlanId == null
+                              ? _start
+                              : _retry,
+                          child: Text(l10n.questsRetry),
+                        ),
                     ],
                   ),
                 Expanded(
-                  child: RefreshIndicator(
-                    notificationPredicate: (notification) =>
-                        (showActivities || _details != null) &&
-                        defaultScrollNotificationPredicate(notification),
-                    onRefresh: viewModel.refresh,
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        _QuestHeading(quest: viewModel.quest),
-                        if (showActivities) ...[
-                          if (loadingActivities && _busy)
-                            Center(
-                              child: CircularProgressIndicator(
-                                semanticsLabel: l10n.loading,
+                  child: viewModel.quest.type == 'COLLABORATIVE'
+                      ? QuestPartyPanel(
+                          layoutBuilder: (content, actions) => Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: _scrollContent(
+                                  context,
+                                  partyContent: content,
+                                ),
                               ),
-                            ),
-                          ..._activityContent(context),
-                        ] else
-                          ..._detailContent(context),
-                      ],
-                    ),
-                  ),
+                              actions,
+                            ],
+                          ),
+                          key: const ValueKey('quest-party'),
+                          questId: viewModel.quest.id,
+                          repository: viewModel.feature!.collaborative,
+                          details: _details,
+                          onReload: viewModel.reloadParty,
+                          onStart: _start,
+                          showActions: !showActivities,
+                          enabled: !_busy && !_error,
+                          refreshVersion: _partyRefreshVersion,
+                          loadingDetails: _busy,
+                          suppressError: _error,
+                          onBusyChanged: (busy) {
+                            if (mounted) setState(() => _partyBusy = busy);
+                          },
+                        )
+                      : _scrollContent(context),
                 ),
                 ..._actions(context),
               ],
@@ -144,14 +164,46 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     );
   }
 
+  Widget _scrollContent(BuildContext context, {Widget? partyContent}) {
+    final showActivities = _stage == QuestStage.activities;
+    return RefreshIndicator(
+      notificationPredicate: (notification) =>
+          (viewModel.quest.type == 'COLLABORATIVE' ||
+              showActivities ||
+              _details != null) &&
+          defaultScrollNotificationPredicate(notification),
+      onRefresh: () async {
+        if (_partyBusy) return;
+        await viewModel.refresh(force: true);
+        if (mounted) setState(() => _partyRefreshVersion++);
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          _QuestHeading(quest: viewModel.quest),
+          if (showActivities) ...[
+            if (_details == null && _busy)
+              Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: AppLocalizations.of(context).loading,
+                ),
+              ),
+            ..._activityContent(context),
+          ] else
+            ..._detailContent(context),
+          ?partyContent,
+          const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _detailContent(BuildContext context) {
     final quest = viewModel.quest;
     final l10n = AppLocalizations.of(context);
     final image = quest.imageUrl?.trim();
     return [
       Text(quest.description, style: Theme.of(context).textTheme.bodyLarge),
-      if (quest.type == 'MINIGAME' && quest.minigameId == null)
-        Text(l10n.minigameUnavailable),
       if (quest.type != 'MINIGAME' &&
           (_details != null &&
               (!_supportsActivities ||
@@ -179,7 +231,9 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     final details = _details;
     if (details == null) return [];
     final l10n = AppLocalizations.of(context);
-    final active = details.assignment?.isPending ?? false;
+    final active = viewModel.quest.type == 'FAMILY'
+        ? _familyExecution?.canCheck == true
+        : details.assignment?.isPending ?? false;
     final pendingCheck = _pendingCheck;
     final progress = (details.assignment?.progress ?? 0).clamp(0.0, 100.0);
     return [
@@ -195,7 +249,11 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
                 ? pendingCheck.checked
                 : activity.isComplete,
             onChanged:
-                !active || _busy || _error || activity.assignmentId == null
+                !active ||
+                    _busy ||
+                    _partyBusy ||
+                    _error ||
+                    activity.assignmentId == null
                 ? null
                 : (value) => _submit(activity.assignmentId!, {
                     'checked': value == true,
@@ -254,9 +312,20 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
       ];
     }
     final assignment = details?.assignment;
+    if (viewModel.familyPlanId != null) {
+      return [
+        _QuestButton(
+          label: l10n.familyPlanReturn,
+          enabled: !_busy && !_error,
+          green: true,
+          onPressed: _back,
+        ),
+      ];
+    }
     final completed = assignment?.status == 'COMPLETED';
     final active = assignment?.isPending == true;
     if (_stage == QuestStage.detail) {
+      if (viewModel.quest.type == 'COLLABORATIVE') return [];
       if (!active && !viewModel.quest.canStart) return [];
       return [
         if (!_busy &&
@@ -297,11 +366,10 @@ class _QuestDetailsPageState extends State<QuestDetailsPage> {
     return [
       _QuestButton(
         label: l10n.questsFinish,
-        enabled: !_busy && !_error && (incomplete || canFinish),
+        enabled: !_busy && !_partyBusy && !_error && (incomplete || canFinish),
         green: true,
         onPressed: () async {
-          final leave = await viewModel.finish();
-          if (leave && mounted) _back();
+          if (await viewModel.finish() && mounted) _back();
         },
       ),
     ];

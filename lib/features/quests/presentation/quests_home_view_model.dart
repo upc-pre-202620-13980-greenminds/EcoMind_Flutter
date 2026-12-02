@@ -1,3 +1,5 @@
+import 'quest_feature_view_model.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../application/get_pending_quests_use_case.dart';
@@ -15,7 +17,12 @@ class QuestsHomeState {
 }
 
 class QuestsHomeViewModel extends ChangeNotifier {
-  QuestsHomeViewModel({required this.getPending, required this.getCatalog});
+  QuestsHomeViewModel({
+    required this.getPending,
+    required this.getCatalog,
+    this.feature,
+  });
+  final QuestFeatureViewModel? feature;
   final GetPendingQuestsUseCase getPending;
   final GetQuestCatalogUseCase getCatalog;
   QuestsHomeState _state = const QuestsHomeState();

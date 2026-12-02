@@ -1,7 +1,5 @@
 import 'package:ecomind_parents/features/main/secondary_scaffold.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_filters.dart';
-import 'package:ecomind_parents/core/service_locator.dart';
-import 'package:ecomind_parents/features/quests/presentation/quest_details_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_search_view_model.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_details_page.dart';
 import 'package:ecomind_parents/features/quests/presentation/quest_filter_panel.dart';
@@ -142,8 +140,8 @@ class _QuestSearchPageState extends State<QuestSearchPage> {
                                   Navigator.of(context).push<void>(
                                     MaterialPageRoute(
                                       builder: (_) => QuestDetailsPage(
-                                        viewModel: getIt<QuestDetailsViewModel>(
-                                          param1: quest,
+                                        viewModel: viewModel.feature!.details(
+                                          quest,
                                         ),
                                       ),
                                     ),

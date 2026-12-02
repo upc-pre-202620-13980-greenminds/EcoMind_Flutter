@@ -1,7 +1,14 @@
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ecomind_parents/features/iam/domain/session_repository.dart';
 import 'package:ecomind_parents/features/quests/domain/quest.dart';
 import 'package:ecomind_parents/features/quests/domain/quest_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/family_plan_repository.dart';
+import 'package:ecomind_parents/features/quests/domain/collaborative_quest_repository.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/family_plan_repository_impl.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/collaborative_quest_repository_impl.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/family_plan_api.dart';
+import 'package:ecomind_parents/features/quests/infrastructure/remote/collaborative_quest_api.dart';
 import 'package:ecomind_parents/features/quests/domain/minigame_repository.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/quest_repository_impl.dart';
 import 'package:ecomind_parents/features/quests/infrastructure/minigame_repository_impl.dart';
@@ -44,6 +51,27 @@ void registerQuestsDependencies(GetIt locator) {
     () => QuestRepositoryImpl(
       api: locator<QuestApi>(),
       sessionRepository: locator<SessionRepository>(),
+      familyPlans: () => locator<FamilyPlanRepository>(),
+      collaborative: locator<CollaborativeQuestRepository>(),
+    ),
+  );
+  locator.registerLazySingleton<FamilyPlanApi>(
+    () => FamilyPlanApi(client: locator<QuestsHttpClient>()),
+  );
+  locator.registerLazySingleton<CollaborativeQuestApi>(
+    () => CollaborativeQuestApi(client: locator<QuestsHttpClient>()),
+  );
+  locator.registerLazySingleton<FamilyPlanRepository>(
+    () => FamilyPlanRepositoryImpl(
+      sessions: locator<SessionRepository>(),
+      quests: locator<QuestRepository>(),
+      api: locator<FamilyPlanApi>(),
+    ),
+  );
+  locator.registerLazySingleton<CollaborativeQuestRepository>(
+    () => CollaborativeQuestRepositoryImpl(
+      sessionRepository: locator<SessionRepository>(),
+      api: locator<CollaborativeQuestApi>(),
     ),
   );
   locator.registerLazySingleton<MinigameRepository>(
@@ -106,23 +134,33 @@ void registerQuestUseCases(GetIt locator) {
 }
 
 void registerQuestViewModels(GetIt locator) {
+  locator.registerFactory<QuestFeatureViewModel>(
+    () => QuestFeatureViewModel(repository: locator<QuestRepository>()),
+  );
   locator.registerFactory<QuestsHomeViewModel>(
     () => QuestsHomeViewModel(
+      feature: locator<QuestFeatureViewModel>(),
       getPending: locator<GetPendingQuestsUseCase>(),
       getCatalog: locator<GetQuestCatalogUseCase>(),
     ),
   );
   locator.registerFactory<QuestProgressViewModel>(
-    () =>
-        QuestProgressViewModel(getProgress: locator<GetQuestProgressUseCase>()),
+    () => QuestProgressViewModel(
+      getProgress: locator<GetQuestProgressUseCase>(),
+      feature: locator<QuestFeatureViewModel>(),
+    ),
   );
   locator.registerFactory<QuestSearchViewModel>(
-    () => QuestSearchViewModel(searchQuests: locator<SearchQuestsUseCase>()),
+    () => QuestSearchViewModel(
+      searchQuests: locator<SearchQuestsUseCase>(),
+      feature: locator<QuestFeatureViewModel>(),
+    ),
   );
   locator.registerFactoryParam<QuestDetailsViewModel, Quest, int?>(
     (quest, assignmentId) => QuestDetailsViewModel(
       quest: quest,
       initialAssignmentId: assignmentId,
+      feature: locator<QuestFeatureViewModel>(),
       getDetails: locator<GetQuestDetailsUseCase>(),
       startQuest: locator<StartQuestUseCase>(),
       submitActivity: locator<SubmitQuestActivityUseCase>(),

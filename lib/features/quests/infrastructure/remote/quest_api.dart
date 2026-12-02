@@ -1,8 +1,44 @@
+import 'package:ecomind_parents/core/async_cache.dart';
+
 import 'quests_http_client.dart';
 
 class QuestApi {
   QuestApi({required this.client});
   final QuestsHttpClient client;
+  final _metadata = AsyncCache(), _state = AsyncCache();
+  void invalidateCatalog() => _metadata.clear();
+  void invalidateProgress() => _state.clear();
+  Future<dynamic> request(
+    String token,
+    String path, {
+    required int accountId,
+    Map<String, String>? query,
+    Map<String, Object>? body,
+    bool allowNotFound = false,
+  }) async {
+    Future<dynamic> send() => client.request(
+      token,
+      path,
+      query: query,
+      body: body,
+      allowNotFound: allowNotFound,
+    );
+    if (body != null) {
+      invalidateProgress();
+      try {
+        return await send();
+      } finally {
+        invalidateProgress();
+      }
+    }
+    final key = (accountId, path, query.toString(), allowNotFound);
+    if (path == '/quests' ||
+        (path.startsWith('/quests/') && path != '/quests/search') ||
+        path.startsWith('/activities/quest/')) {
+      return _metadata.read(key, send, lifetime: const Duration(minutes: 2));
+    }
+    return _state.read(key, send);
+  }
 
   Future<List<dynamic>> catalog(String token) async =>
       await client.request(token, '/quests') as List;

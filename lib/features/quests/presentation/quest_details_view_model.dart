@@ -1,3 +1,7 @@
+import '../domain/family_plan.dart';
+import 'quest_feature_view_model.dart';
+import 'quest_failure.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -15,16 +19,26 @@ class QuestDetailsViewModel extends ChangeNotifier {
   QuestDetailsViewModel({
     required this.quest,
     this.initialAssignmentId,
+    this.familyPlanId,
+    this.familyPlanItemId,
+    this.feature,
     required this.getDetails,
     required this.startQuest,
     required this.submitActivity,
     required this.completeQuest,
   }) {
     _assignmentId = initialAssignmentId;
-    _stage = initialAssignmentId == null || quest.type == 'MINIGAME'
+    _stage =
+        (initialAssignmentId == null && familyPlanId == null) ||
+            quest.type == 'MINIGAME'
         ? QuestStage.detail
         : QuestStage.activities;
   }
+  final QuestFeatureViewModel? feature;
+  final int? familyPlanId, familyPlanItemId;
+  FamilyPlanExecution? _familyExecution;
+  FamilyPlanExecution? get familyExecution => _familyExecution;
+  Object? get failure => _failure;
   final Quest quest;
   final int? initialAssignmentId;
   final GetQuestDetailsUseCase getDetails;
@@ -38,7 +52,7 @@ class QuestDetailsViewModel extends ChangeNotifier {
       _error = false,
       _finishAttempted = false,
       _disposed = false;
-  QuestError? _failure;
+  Object? _failure;
   ({int activityId, bool checked})? _pendingCheck;
   final _drafts = <int, String>{};
   Timer? _autosave;
@@ -47,7 +61,9 @@ class QuestDetailsViewModel extends ChangeNotifier {
     stage: _stage,
     details: _details,
     isBusy: _busy,
-    error: _error ? _failure ?? QuestError.unknown : null,
+    error: _error
+        ? (_failure == null ? QuestError.unknown : questErrorFor(_failure!))
+        : null,
     finishAttempted: _finishAttempted,
     pendingCheck: _pendingCheck,
   );
@@ -58,12 +74,22 @@ class QuestDetailsViewModel extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    if (initialAssignmentId != null && quest.type != 'MINIGAME') {
+    if (quest.type != 'MINIGAME' &&
+        (initialAssignmentId != null ||
+            familyPlanId != null ||
+            quest.type == 'COLLABORATIVE')) {
       await _run(_load);
     }
   }
 
-  Future<void> refresh() => _run(_load);
+  Future<void> refresh({bool force = false}) =>
+      _run(() => _load(refresh: force));
+  Future<void> reloadParty() async {
+    _assignmentId = null;
+    await _load();
+    _assignmentId = _details?.assignment?.id;
+  }
+
   Future<void> start() => _start();
   Future<void> retry() => _retry();
   void showSavedActivities() => _update(() => _stage = QuestStage.activities);
@@ -100,7 +126,9 @@ class QuestDetailsViewModel extends ChangeNotifier {
   }
 
   bool backToDetails() {
-    if (_stage != QuestStage.activities || initialAssignmentId != null) {
+    if (familyPlanId != null ||
+        _stage != QuestStage.activities ||
+        initialAssignmentId != null) {
       return false;
     }
     _autosave?.cancel();
@@ -115,13 +143,43 @@ class QuestDetailsViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  Future<void> _load({QuestAssignment? knownAssignment}) async {
+  Future<void> _load({
+    QuestAssignment? knownAssignment,
+    bool refresh = false,
+  }) async {
+    if (familyPlanId != null) {
+      final execution = await feature!.familyPlans.loadExecution(
+        familyPlanId!,
+        familyPlanItemId!,
+        refresh: refresh,
+      );
+      if (execution.quest.id != quest.id) {
+        throw StateError('Family plan quest mismatch');
+      }
+      if (isActive) {
+        _update(() {
+          _familyExecution = execution;
+          _details = execution.activities;
+          _assignmentId = execution.activities.assignment?.id;
+        });
+      }
+      return;
+    }
     final details = await getDetails.execute(
       quest,
       assignmentId: _assignmentId,
       knownAssignment: knownAssignment,
     );
-    if (isActive) _update(() => _details = details);
+    if (isActive) {
+      _update(() {
+        _details = details;
+        if (quest.type == 'COLLABORATIVE' &&
+            details.assignment?.isPending != true) {
+          _assignmentId = null;
+          _stage = QuestStage.detail;
+        }
+      });
+    }
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -129,14 +187,16 @@ class QuestDetailsViewModel extends ChangeNotifier {
     _update(() {
       _busy = true;
       _error = false;
+      _failure = null;
     });
     try {
       await action();
     } catch (error) {
+      reportQuestFailure('load or execute quest ${quest.id}', error);
       if (isActive) {
         _update(() {
           _error = true;
-          _failure = questErrorFor(error);
+          _failure = error;
         });
       }
     } finally {
@@ -209,6 +269,22 @@ class QuestDetailsViewModel extends ChangeNotifier {
           );
         }
         try {
+          if (familyPlanId != null) {
+            final execution = await feature!.familyPlans.check(
+              familyPlanId!,
+              familyPlanItemId!,
+              activityId,
+              value['checked'] == true,
+              knownExecution: _familyExecution,
+            );
+            if (isActive) {
+              _update(() {
+                _familyExecution = execution;
+                _details = execution.activities;
+              });
+            }
+            return;
+          }
           final saved = await submitActivity.execute(activityId, value);
           if (!isActive) return;
           _update(() {

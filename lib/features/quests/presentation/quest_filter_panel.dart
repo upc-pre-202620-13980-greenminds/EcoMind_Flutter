@@ -3,10 +3,16 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class QuestFilterPanel extends StatefulWidget {
-  const new({super.key, required this.initial, required this.onApply});
+  const new({
+    super.key,
+    required this.initial,
+    required this.onApply,
+    this.familyOnly = false,
+  });
 
   final QuestFilters initial;
   final ValueChanged<QuestFilters> onApply;
+  final bool familyOnly;
 
   @override
   State<QuestFilterPanel> createState() => _QuestFilterPanelState();
@@ -32,17 +38,18 @@ class _QuestFilterPanelState extends State<QuestFilterPanel> {
                 'WATER': l10n.questsWater,
                 'RECYCLE': l10n.questsRecycle,
               }, _categories),
-              _section(
-                l10n.questsFilterType,
-                {
-                  'COLLABORATIVE': l10n.questsCollaborative,
-                  'MINIGAME': l10n.questsFilterMinigame,
-                  'ACTIVITIES': l10n.questsFilterActivities,
-                  'DAILY_QUEST': l10n.questsDaily,
-                },
-                _types,
-                initiallyExpanded: true,
-              ),
+              if (!widget.familyOnly)
+                _section(
+                  l10n.questsFilterType,
+                  {
+                    'COLLABORATIVE': l10n.questsCollaborative,
+                    'MINIGAME': l10n.questsFilterMinigame,
+                    'ACTIVITIES': l10n.questsFilterActivities,
+                    'DAILY_QUEST': l10n.questsDaily,
+                  },
+                  _types,
+                  initiallyExpanded: true,
+                ),
               _section(l10n.questsFilterAge, <QuestRange, String>{
                 (min: 6, max: 9): l10n.questsFilterAgeRange('6–9'),
                 (min: 10, max: 13): l10n.questsFilterAgeRange('10–13'),

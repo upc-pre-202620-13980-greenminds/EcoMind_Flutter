@@ -8,9 +8,11 @@ class GetQuestDetailsUseCase {
     Quest quest, {
     int? assignmentId,
     QuestAssignment? knownAssignment,
+    int? expectedSessionId,
   }) => repository.getDetails(
     quest,
     assignmentId: assignmentId,
     knownAssignment: knownAssignment,
+    expectedSessionId: expectedSessionId,
   );
 }

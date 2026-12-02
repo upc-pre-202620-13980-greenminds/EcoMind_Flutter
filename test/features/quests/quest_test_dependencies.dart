@@ -1,3 +1,8 @@
+import 'package:ecomind_parents/features/quests/presentation/quest_feature_view_model.dart';
+import 'package:ecomind_parents/features/quests/presentation/collaborative_quest_view_model.dart';
+import 'package:ecomind_parents/features/quests/application/collaborative_quest_use_cases.dart';
+import 'package:ecomind_parents/features/quests/domain/collaborative_quest_repository.dart';
+
 import 'dart:math';
 
 import 'package:ecomind_parents/core/quests_dependencies.dart';
@@ -29,6 +34,7 @@ QuestDetailsViewModel detailsModel(
 }) => QuestDetailsViewModel(
   quest: quest,
   initialAssignmentId: assignmentId,
+  feature: featureModel(repository),
   getDetails: GetQuestDetailsUseCase(repository: repository),
   startQuest: StartQuestUseCase(repository: repository),
   submitActivity: SubmitQuestActivityUseCase(repository: repository),
@@ -36,11 +42,13 @@ QuestDetailsViewModel detailsModel(
 );
 QuestsHomeViewModel homeModel(QuestRepository repository) =>
     QuestsHomeViewModel(
+      feature: featureModel(repository),
       getPending: GetPendingQuestsUseCase(repository: repository),
       getCatalog: GetQuestCatalogUseCase(repository: repository),
     );
 QuestProgressViewModel progressModel(QuestRepository repository) =>
     QuestProgressViewModel(
+      feature: featureModel(repository),
       getProgress: GetQuestProgressUseCase(repository: repository),
     );
 CollectWasteViewModel wasteModel({
@@ -76,3 +84,11 @@ void registerQuestNavigation(
   registerQuestUseCases(getIt);
   registerQuestViewModels(getIt);
 }
+
+QuestFeatureViewModel featureModel(QuestRepository repository) =>
+    QuestFeatureViewModel(repository: repository);
+CollaborativeQuestViewModel partyModel(
+  CollaborativeQuestRepository repository,
+) => CollaborativeQuestViewModel(
+  useCases: CollaborativeQuestUseCases(repository: repository),
+);

@@ -83,11 +83,15 @@ class _LearningPageState extends State<LearningPage> {
           loading = false;
         });
     } catch (e) {
-      if (mounted && id == requestId)
+      if (mounted && id == requestId) {
         setState(() {
           loading = false;
           error = learningError(e);
         });
+        if (materials.isNotEmpty)
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(error!)));
+      }
     }
   }
 
@@ -182,7 +186,15 @@ class _LearningPageState extends State<LearningPage> {
                     tooltip: 'Filtros',
                     onPressed: _filters,
                   ),
-                  suffixIcon: const Icon(Icons.search),
+                  suffixIcon: loading && materials.isNotEmpty
+                      ? const Padding(
+                          padding: EdgeInsets.all(14),
+                          child: SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      : const Icon(Icons.search),
                   filled: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(28),
@@ -192,9 +204,9 @@ class _LearningPageState extends State<LearningPage> {
               ),
             ),
           Expanded(
-            child: loading
+            child: loading && materials.isEmpty
                 ? const Center(child: CircularProgressIndicator())
-                : error != null
+                : error != null && materials.isEmpty
                 ? _message(error!, retry: _load)
                 : materials.isEmpty
                 ? _message(

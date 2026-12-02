@@ -35,7 +35,7 @@ class WeeklyReportCard extends StatelessWidget {
         final List<Widget> lines;
         if (!state.hasFamily) {
           lines = [Text(l10n.weeklyReportNoFamily, style: bodyStyle)];
-        } else if (state.isLoading) {
+        } else if (state.isLoading && report == null) {
           lines = [
             Align(
               alignment: Alignment.centerLeft,

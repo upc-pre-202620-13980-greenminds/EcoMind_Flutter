@@ -17,6 +17,7 @@ class WeeklyReportViewModel extends ChangeNotifier {
   Family? _family;
 
   Future<void> loadReport(Family? family) async {
+    final sameFamily = _family?.id == family?.id;
     _family = family;
     if (family == null) {
       _state = WeeklyReportState();
@@ -25,7 +26,10 @@ class WeeklyReportViewModel extends ChangeNotifier {
     }
 
     // A new initial state, so the report of another family is never shown
-    _state = WeeklyReportState().copyWith(hasFamily: true, isLoading: true);
+    _state = (sameFamily ? _state : WeeklyReportState()).copyWith(
+      hasFamily: true,
+      isLoading: true,
+    );
     notifyListeners();
 
     WeeklyReportState result;
