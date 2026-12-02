@@ -36,6 +36,92 @@ void main() {
   });
   tearDown(() => viewModel.dispose());
 
+  test(
+    'leaves using the authenticated membership endpoint and accepts 204',
+    () async {
+      final remote = CommunityRepository(sessionRepository: _Sessions());
+      await http.runWithClient(
+        () => remote.leave(7),
+        () => MockClient((request) async {
+          expect(request.method, 'DELETE');
+          expect(
+            request.url.path,
+            '/api/v1/Community/Communities/7/Memberships',
+          );
+          expect(request.headers['Authorization'], 'Bearer test-token');
+          expect(request.body, isEmpty);
+          return http.Response('', 204);
+        }),
+      );
+    },
+  );
+
+  testWidgets('local membership stays open until leaving succeeds', (
+    tester,
+  ) async {
+    final home = _HomeDirectory(hasLocalCommunity: true);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+        home: Scaffold(body: CommunityHomePage(repository: home)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Comunidad local'));
+    await tester.pumpAndSettle();
+    expect(find.text('Eventos'), findsOneWidget);
+    expect(find.byTooltip('Volver a comunidades'), findsNothing);
+    await tester.tap(find.text('Más comunidades'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Comunidad local'));
+    await tester.pumpAndSettle();
+    expect(find.text('Eventos'), findsOneWidget);
+    await tester.tap(find.byTooltip('Opciones de comunidad'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver comunidades locales'), findsNothing);
+    await tester.tap(find.text('Abandonar comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(home.leaves, 0);
+    expect(find.text('Eventos'), findsOneWidget);
+    home.failLeave = true;
+    await tester.tap(find.byTooltip('Opciones de comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Abandonar comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Abandonar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Eventos'), findsOneWidget);
+    home.failLeave = false;
+    await tester.tap(find.byTooltip('Opciones de comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Abandonar comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Abandonar'));
+    await tester.pumpAndSettle();
+    expect(home.leaves, 2);
+    expect(find.text('Eventos'), findsNothing);
+    expect(find.text('Unirme'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('loads the creator name using the creator account id', () async {
+    final remote = CommunityRepository(sessionRepository: _Sessions());
+    await http.runWithClient(
+      () async {
+        expect(await remote.getCommunityCreatorName(24), 'Ana Gómez');
+      },
+      () => MockClient((request) async {
+        expect(request.url.path, '/api/v1/user/24');
+        expect(request.headers['Authorization'], 'Bearer test-token');
+        return http.Response.bytes(utf8.encode('{"name":"Ana Gómez"}'), 200);
+      }),
+    );
+  });
+
   testWidgets('opens the existing local membership on entry', (tester) async {
     final home = _HomeDirectory(hasLocalCommunity: true);
     await tester.pumpWidget(
@@ -120,6 +206,21 @@ void main() {
     await tester.tap(find.text('Eventos'));
     await tester.pumpAndSettle();
     expect(find.text('No hay eventos para mostrar.'), findsOneWidget);
+    await tester.tap(find.byTooltip('Volver a comunidades'));
+    await tester.pumpAndSettle();
+    expect(find.text('Eventos'), findsNothing);
+    expect(find.text('Entrar'), findsOneWidget);
+    await tester.tap(find.text('Entrar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Opciones de comunidad'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver comunidades temáticas'), findsNothing);
+    await tester.tap(find.text('Abandonar comunidad'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Abandonar'));
+    await tester.pumpAndSettle();
+    expect(home.leaves, 1);
+    expect(find.text('Eventos'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -315,6 +416,10 @@ class _HomeDirectory extends CommunityRepository {
   int topicLoads = 0;
   int creations = 0;
   int joins = 0;
+  int leaves = 0;
+  bool failLeave = false;
+  bool leftLocal = false;
+  bool leftTopic = false;
 
   @override
   Future<CommunityDirectory> getDirectory(String locality) async => (
@@ -328,13 +433,19 @@ class _HomeDirectory extends CommunityRepository {
             ),
           ]
         : <Community>[],
-    membershipIds: hasMembership ? {1} : <int>{},
+    membershipIds: hasMembership && !leftLocal ? {1} : <int>{},
   );
 
   @override
   Future<CommunityDirectory> getTopicDirectory() async {
     topicLoads++;
-    return (communities: <Community>[], membershipIds: {1});
+    return (
+      communities: creations > 0 ? [_community] : <Community>[],
+      membershipIds: {
+        if (hasMembership && !leftLocal) 1,
+        if (creations > 0 && !leftTopic) 7,
+      },
+    );
   }
 
   @override
@@ -349,6 +460,14 @@ class _HomeDirectory extends CommunityRepository {
   @override
   Future<void> join(int communityId) async {
     joins++;
+  }
+
+  @override
+  Future<void> leave(int communityId) async {
+    leaves++;
+    if (failLeave) throw StateError('Leave failed');
+    if (communityId == 1) leftLocal = true;
+    if (communityId == 7) leftTopic = true;
   }
 
   @override

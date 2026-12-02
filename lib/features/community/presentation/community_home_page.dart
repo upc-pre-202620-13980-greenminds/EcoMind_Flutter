@@ -8,6 +8,8 @@ import '../domain/community.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
 import 'community_directory_card.dart';
+import 'community_join_dialog.dart';
+import 'community_leave_dialog.dart';
 import 'local_community_page.dart';
 import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
@@ -29,6 +31,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   bool _more = false;
   bool _membersOnly = true;
   Community? _selected;
+  Community? _localCommunity;
+  bool _leaving = false;
   bool _isCreating = false;
   CreateCommunityViewModel? _createViewModel;
   late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
@@ -45,6 +49,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     if (mounted && joined != null) {
       setState(() {
         _selected = joined;
+        _localCommunity = joined;
         _locality = joined.locality;
       });
     }
@@ -79,19 +84,20 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   void _showDirectory(bool more) {
-    if (_joining) return;
+    if (_joining || _leaving) return;
     setState(() {
       _more = more;
-      _selected = null;
+      _selected = more ? null : _localCommunity;
       _query = '';
       _search.clear();
       if (more) _permission = widget.repository.canCreateTopicCommunity();
     });
+    if (!more && _localCommunity != null) return;
     _reload();
   }
 
   void _createCommunity() {
-    if (_isCreating) return;
+    if (_isCreating || _joining || _leaving) return;
     _createViewModel?.dispose();
     _createViewModel = CreateCommunityViewModel(
       checkPermission: CanCreateTopicCommunityUseCase(
@@ -128,6 +134,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _changeLocality() async {
+    if (_joining || _leaving) return;
     var value = _locality;
 
     final result = await showDialog<String>(
@@ -175,34 +182,29 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   Future<void> _open(Community community, bool isMember) async {
-    if (_joining) return;
+    if (_joining || _leaving) return;
 
     if (isMember) {
-      setState(() => _selected = community);
+      setState(() {
+        _selected = community;
+        if (!community.isTopic) {
+          _localCommunity = community;
+          _locality = community.locality;
+        }
+      });
       return;
     }
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(community.name),
-        content: SingleChildScrollView(
-          child: Text(
-            '${community.description}\n\n'
-            '${community.isTopic ? 'Tópico: ${community.topic ?? ''}' : 'Localidad: ${community.locality}'}\n\n'
-            '${community.isTopic ? 'Límite de miembros: ${community.memberLimit ?? 'Sin límite'}' : 'Solo puedes pertenecer a una comunidad local.'}',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Unirme'),
-          ),
-        ],
+      barrierColor: Colors.black.withValues(alpha: 0.8),
+      builder: (dialogContext) => CommunityJoinDialog(
+        community: community,
+        loadCreatorName: community.isTopic && community.createdBy != null
+            ? () => widget.repository.getCommunityCreatorName(
+                community.createdBy!,
+              )
+            : null,
       ),
     );
 
@@ -218,7 +220,13 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
       await _reload();
       if (!mounted) return;
 
-      setState(() => _selected = community);
+      setState(() {
+        _selected = community;
+        if (!community.isTopic) {
+          _localCommunity = community;
+          _locality = community.locality;
+        }
+      });
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -229,8 +237,43 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   }
 
   void _backToDirectory() {
-    setState(() => _selected = null);
+    if (_leaving || _selected?.isTopic != true) return;
+    setState(() {
+      _selected = null;
+      _more = true;
+    });
     _reload();
+  }
+
+  Future<void> _leaveCommunity() async {
+    final community = _selected;
+    if (community == null || _leaving) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.8),
+      builder: (dialogContext) => CommunityLeaveDialog(community: community),
+    );
+    if (!mounted || confirmed != true) return;
+    setState(() => _leaving = true);
+    try {
+      await widget.repository.leave(community.id);
+      if (!mounted) return;
+      setState(() {
+        if (_localCommunity?.id == community.id) _localCommunity = null;
+        _selected = null;
+        _more = community.isTopic;
+        _query = '';
+        _search.clear();
+      });
+      await _reload();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(communityError(error))));
+      }
+    } finally {
+      if (mounted) setState(() => _leaving = false);
+    }
   }
 
   @override
@@ -238,12 +281,13 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
     final selected = _selected;
 
     return PopScope(
-      canPop: selected == null && !_isCreating,
+      canPop:
+          !_leaving && !_isCreating && (selected == null || !selected.isTopic),
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
         if (_isCreating) {
           _closeCreation();
-        } else if (_selected != null) {
+        } else if (_selected?.isTopic == true) {
           _backToDirectory();
         }
       },
@@ -255,13 +299,18 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
               onCreated: _onCommunityCreated,
             )
           : selected != null
-          ? LocalCommunityPage(
-              key: ValueKey(selected.id),
-              community: selected,
-              repository: widget.repository,
-              onBack: _backToDirectory,
-              onLocal: () => _showDirectory(false),
-              onMore: () => _showDirectory(true),
+          ? IgnorePointer(
+              ignoring: _leaving,
+              child: LocalCommunityPage(
+                key: ValueKey(selected.id),
+                community: selected,
+                repository: widget.repository,
+                onBack: _backToDirectory,
+                onLocal: () => _showDirectory(false),
+                onMore: () => _showDirectory(true),
+                onLeave: _leaveCommunity,
+                isLeaving: _leaving,
+              ),
             )
           : _buildDirectory(),
     );
@@ -439,7 +488,8 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
             ),
             const SizedBox(height: 8),
           ],
-          if (_joining) const LinearProgressIndicator(color: communityPrimary),
+          if (_joining || _leaving)
+            const LinearProgressIndicator(color: communityPrimary),
           FutureBuilder<CommunityDirectory>(
             key: ValueKey((_more, _locality)),
             future: _directory,
@@ -498,7 +548,7 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                         isMember: directory.membershipIds.contains(
                           community.id,
                         ),
-                        enabled: !_joining,
+                        enabled: !_joining && !_leaving,
                         onOpen: () => _open(
                           community,
                           directory.membershipIds.contains(community.id),

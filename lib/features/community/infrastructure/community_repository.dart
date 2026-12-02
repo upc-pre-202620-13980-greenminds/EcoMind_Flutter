@@ -78,6 +78,22 @@ class CommunityRepository implements CommunityDirectoryRepository {
     return (json['socialRole'] as String?)?.toUpperCase() == 'PARENT';
   }
 
+  Future<String?> getCommunityCreatorName(int accountId) async {
+    final session = await _requireSession();
+    final response = await http
+        .get(
+          ApiConfig.uri('/api/v1/user/$accountId'),
+          headers: {
+            'Authorization': 'Bearer ${session.accessToken}',
+            'Accept': 'application/json',
+          },
+        )
+        .timeout(ApiConfig.timeout);
+    final json = _decode(response) as Map<String, dynamic>;
+    final name = (json['name'] as String?)?.trim();
+    return name == null || name.isEmpty ? null : name;
+  }
+
   @override
   Future<Community> createTopicCommunity(NewTopicCommunity community) async {
     final json = await _request(
@@ -133,6 +149,10 @@ class CommunityRepository implements CommunityDirectoryRepository {
 
   Future<void> join(int communityId) async {
     await _request('/Communities/$communityId/Memberships', post: true);
+  }
+
+  Future<void> leave(int communityId) async {
+    await _request('/Communities/$communityId/Memberships', delete: true);
   }
 
   Future<List<CommunityEvent>> getEvents(int communityId) async {
@@ -207,6 +227,7 @@ class CommunityRepository implements CommunityDirectoryRepository {
     String path, {
     Map<String, String>? query,
     bool post = false,
+    bool delete = false,
     Map<String, dynamic>? body,
   }) async {
     final session = await _requireSession();
@@ -219,7 +240,9 @@ class CommunityRepository implements CommunityDirectoryRepository {
     };
 
     final response =
-        await (post
+        await (delete
+                ? http.delete(uri, headers: headers)
+                : post
                 ? http.post(
                     uri,
                     headers: headers,

@@ -2191,6 +2191,36 @@ abstract class AppLocalizations {
   /// **'Join'**
   String get communityJoin;
 
+  /// No description provided for @communityNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available.'**
+  String get communityNoDescription;
+
+  /// No description provided for @communityJoinLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get communityJoinLocality;
+
+  /// No description provided for @communityJoinCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by'**
+  String get communityJoinCreator;
+
+  /// No description provided for @communityCreatorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get communityCreatorUnavailable;
+
+  /// No description provided for @communityCreatorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry creator lookup'**
+  String get communityCreatorRetry;
+
   /// No description provided for @communityEnter.
   ///
   /// In en, this message translates to:
@@ -2316,6 +2346,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View local communities'**
   String get communityViewLocal;
+
+  /// No description provided for @communityLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave community'**
+  String get communityLeaveTitle;
+
+  /// No description provided for @communityLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get communityLeaveConfirm;
+
+  /// No description provided for @communityLeaveConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.'**
+  String communityLeaveConfirmation(String name);
+
+  /// No description provided for @communityBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to communities'**
+  String get communityBackToList;
 
   /// No description provided for @communityViewTopics.
   ///

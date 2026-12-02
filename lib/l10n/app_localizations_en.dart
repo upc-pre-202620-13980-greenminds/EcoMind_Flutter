@@ -1255,6 +1255,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityJoin => 'Join';
 
   @override
+  String get communityNoDescription => 'No description available.';
+
+  @override
+  String get communityJoinLocality => 'Locality';
+
+  @override
+  String get communityJoinCreator => 'Created by';
+
+  @override
+  String get communityCreatorUnavailable => 'Not available';
+
+  @override
+  String get communityCreatorRetry => 'Retry creator lookup';
+
+  @override
   String get communityEnter => 'Enter';
 
   @override
@@ -1321,6 +1336,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityViewLocal => 'View local communities';
+
+  @override
+  String get communityLeaveTitle => 'Leave community';
+
+  @override
+  String get communityLeaveConfirm => 'Leave';
+
+  @override
+  String communityLeaveConfirmation(String name) {
+    return 'Leave $name? Your participation in community goals and event registrations, including family registrations you made, will be cancelled. Events you created and their chats will be deleted.';
+  }
+
+  @override
+  String get communityBackToList => 'Back to communities';
 
   @override
   String get communityViewTopics => 'View topic communities';

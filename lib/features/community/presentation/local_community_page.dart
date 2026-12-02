@@ -19,6 +19,8 @@ class LocalCommunityPage extends StatefulWidget {
     required this.onBack,
     this.onLocal,
     this.onMore,
+    this.onLeave,
+    this.isLeaving = false,
   });
 
   final Community community;
@@ -26,6 +28,8 @@ class LocalCommunityPage extends StatefulWidget {
   final VoidCallback onBack;
   final VoidCallback? onLocal;
   final VoidCallback? onMore;
+  final VoidCallback? onLeave;
+  final bool isLeaving;
 
   @override
   State<LocalCommunityPage> createState() => _LocalCommunityPageState();
@@ -107,6 +111,8 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(top: 12, bottom: 24),
         children: [
+          if (widget.isLeaving)
+            const LinearProgressIndicator(color: communityPrimary),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Column(
@@ -121,6 +127,21 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (widget.community.isTopic)
+                      SizedBox(
+                        width: 28,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          alignment: Alignment.centerLeft,
+                          tooltip: l10n.communityBackToList,
+                          onPressed: widget.isLeaving ? null : widget.onBack,
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: communityPrimary,
+                            size: 22,
+                          ),
+                        ),
+                      ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,15 +176,13 @@ class _LocalCommunityPageState extends State<LocalCommunityPage> {
                         padding: EdgeInsets.zero,
                         icon: const Icon(Icons.more_vert),
                         tooltip: l10n.communityOptions,
-                        onSelected: (_) => widget.onBack(),
+                        onSelected: (_) => widget.onLeave?.call(),
                         itemBuilder: (_) => [
                           PopupMenuItem(
-                            value: 'directory',
-                            child: Text(
-                              widget.community.isTopic
-                                  ? l10n.communityViewTopics
-                                  : l10n.communityViewLocal,
-                            ),
+                            value: 'leave',
+                            enabled:
+                                !widget.isLeaving && widget.onLeave != null,
+                            child: Text(l10n.communityLeaveTitle),
                           ),
                         ],
                       ),
