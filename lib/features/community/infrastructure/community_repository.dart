@@ -10,6 +10,7 @@ import 'package:http_parser/http_parser.dart';
 import '../domain/community.dart';
 import '../domain/community_achievement.dart';
 import '../domain/community_post.dart';
+import '../domain/post_reactions.dart';
 import '../domain/community_directory_repository.dart';
 import '../domain/community_icon.dart';
 import '../domain/new_topic_community.dart';
@@ -22,17 +23,17 @@ class CommunityRepository implements CommunityDirectoryRepository {
   final SessionRepository _sessions;
 
   Future<CommunityDirectory> getDirectory(String locality) async {
-    final (communities, memberships) = await (
+    final results = await Future.wait<Object?>([
       _request(
         '/Communities',
         query: {'type': 'local', if (locality.isNotEmpty) 'locality': locality},
       ),
       _request('/Memberships'),
-    ).wait;
+    ], eagerError: true);
 
     return (
-      communities: _parseCommunities(communities),
-      membershipIds: _membershipIds(memberships),
+      communities: _parseCommunities(results[0]),
+      membershipIds: _membershipIds(results[1]),
     );
   }
 
@@ -55,13 +56,13 @@ class CommunityRepository implements CommunityDirectoryRepository {
 
   @override
   Future<CommunityDirectory> getTopicDirectory() async {
-    final (communities, memberships) = await (
+    final results = await Future.wait<Object?>([
       _request('/Communities', query: {'type': 'topic'}),
       _request('/Memberships'),
-    ).wait;
+    ], eagerError: true);
     return (
-      communities: _parseCommunities(communities),
-      membershipIds: _membershipIds(memberships),
+      communities: _parseCommunities(results[0]),
+      membershipIds: _membershipIds(results[1]),
     );
   }
 
@@ -210,17 +211,91 @@ class CommunityRepository implements CommunityDirectoryRepository {
       '/Posts',
       query: {'community_id': '$communityId'},
     );
-    return (data as List).map((item) {
-      final json = item as Map<String, dynamic>;
+    final items = (data as List).cast<Map<String, dynamic>>();
+    final authorIds = items
+        .map((json) => (json['author_id'] as num?)?.toInt())
+        .whereType<int>()
+        .toSet();
+    final authors = <int, String?>{};
+    await Future.wait(
+      authorIds.map((id) async {
+        try {
+          authors[id] = await getCommunityCreatorName(id);
+        } catch (_) {
+          authors[id] = null;
+        }
+      }),
+    );
+    final posts = items.map((json) {
       return CommunityPost(
         id: (json['id'] as num).toInt(),
         content: json['content'] as String? ?? '',
         likes: (json['likes'] as num?)?.toInt() ?? 0,
         authorId: (json['author_id'] as num?)?.toInt(),
+        authorName: authors[(json['author_id'] as num?)?.toInt()],
         imageUrl: json['image_url'] as String?,
         createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
       );
     }).toList();
+    posts.sort((a, b) {
+      final byDate = (b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .compareTo(a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0));
+      return byDate != 0 ? byDate : b.id.compareTo(a.id);
+    });
+    return posts;
+  }
+
+  Future<PostReactions> getPostReactions(int postId) async {
+    final session = await _requireSession();
+    final data = await _request(
+      '/Posts/$postId/Reactions',
+      requestSession: session,
+    ) as List;
+    await _checkReactionSession(session);
+    final counts = <PostReactionType, int>{};
+    PostReactionType? ownReaction;
+    for (final item in data) {
+      final json = item as Map<String, dynamic>;
+      final type = PostReactionType.fromValue(json['reaction_type'] as String);
+      counts[type] = (counts[type] ?? 0) + 1;
+      if ((json['user_id'] as num).toInt() == session.accountId) {
+        ownReaction = type;
+      }
+    }
+    return PostReactions(counts: counts, ownReaction: ownReaction);
+  }
+
+  Future<void> setPostReaction(int postId, PostReactionType type) async {
+    final session = await _requireSession();
+    await _request(
+      '/Post-Reactions',
+      post: true,
+      body: {'post_id': postId, 'reaction_type': type.value},
+      requestSession: session,
+    );
+    await _checkReactionSession(session);
+  }
+
+  Future<void> removePostReaction(int postId) async {
+    final session = await _requireSession();
+    await _request(
+      '/Posts/$postId/Reactions',
+      delete: true,
+      requestSession: session,
+    );
+    await _checkReactionSession(session);
+  }
+
+  Future<void> _checkReactionSession(Session expected) async {
+    final current = await _requireSession();
+    if (current.accountId != expected.accountId ||
+        current.accessToken != expected.accessToken) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'UNAUTHORIZED',
+        message: '',
+      );
+    }
   }
 
   Future<dynamic> _request(
@@ -229,8 +304,9 @@ class CommunityRepository implements CommunityDirectoryRepository {
     bool post = false,
     bool delete = false,
     Map<String, dynamic>? body,
+    Session? requestSession,
   }) async {
-    final session = await _requireSession();
+    final session = requestSession ?? await _requireSession();
 
     final uri = ApiConfig.uri('/api/v1/Community$path', query);
     final headers = {

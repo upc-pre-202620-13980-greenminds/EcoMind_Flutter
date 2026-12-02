@@ -2185,6 +2185,66 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get communityChangeLocality;
 
+  /// No description provided for @communityDetectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect location'**
+  String get communityDetectLocation;
+
+  /// No description provided for @communityLocationPrecisionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No location was received with approximate access. Enable precise location in app settings and try again, or enter your locality manually.'**
+  String get communityLocationPrecisionRequired;
+
+  /// No description provided for @communityDetectingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting locality...'**
+  String get communityDetectingLocation;
+
+  /// No description provided for @communityLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied. Try again or enter your locality manually.'**
+  String get communityLocationPermissionDenied;
+
+  /// No description provided for @communityLocationPermissionPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable location permission in app settings, then try again. You can also enter your locality manually.'**
+  String get communityLocationPermissionPermanent;
+
+  /// No description provided for @communityLocationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services, then try again, or enter your locality manually.'**
+  String get communityLocationDisabled;
+
+  /// No description provided for @communityLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not obtain your location. Try again or enter your locality manually.'**
+  String get communityLocationUnavailable;
+
+  /// No description provided for @communityGeocodingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not identify your locality. Try again or enter it manually.'**
+  String get communityGeocodingUnavailable;
+
+  /// No description provided for @communityLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get communityLocationSettings;
+
+  /// No description provided for @communityLocationSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open settings. Open your device settings manually.'**
+  String get communityLocationSettingsError;
+
   /// No description provided for @communityJoin.
   ///
   /// In en, this message translates to:
@@ -2386,8 +2446,86 @@ abstract class AppLocalizations {
   /// No description provided for @communitySystemAuthor.
   ///
   /// In en, this message translates to:
-  /// **'Community'**
+  /// **'EcoMind'**
   String get communitySystemAuthor;
+
+  /// No description provided for @communityChooseReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your reaction'**
+  String get communityChooseReaction;
+
+  /// No description provided for @communityReactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get communityReactionsTitle;
+
+  /// No description provided for @communityYourReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get communityYourReaction;
+
+  /// No description provided for @communityRemoveReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my reaction'**
+  String get communityRemoveReaction;
+
+  /// No description provided for @communityReactionsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get communityReactionsRetry;
+
+  /// No description provided for @communityReactionsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get communityReactionsClose;
+
+  /// No description provided for @communityReactionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not synchronize reactions. Reload to check their current state.'**
+  String get communityReactionsError;
+
+  /// No description provided for @communityReactionLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityReactionLike;
+
+  /// No description provided for @communityReactionLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get communityReactionLove;
+
+  /// No description provided for @communityReactionFunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Funny'**
+  String get communityReactionFunny;
+
+  /// No description provided for @communityReactionSurprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get communityReactionSurprise;
+
+  /// No description provided for @communityReactionSad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get communityReactionSad;
+
+  /// No description provided for @communityReactionAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get communityReactionAngry;
 
   /// No description provided for @communityMemberAuthor.
   ///

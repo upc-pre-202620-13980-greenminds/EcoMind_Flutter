@@ -1265,6 +1265,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get communityChangeLocality => 'Cambiar';
 
   @override
+  String get communityDetectLocation => 'Detectar ubicación';
+
+  @override
+  String get communityLocationPrecisionRequired =>
+      'No se recibió una ubicación con el acceso aproximado. Activa la ubicación precisa en los ajustes de la app y reintenta, o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityDetectingLocation => 'Detectando localidad...';
+
+  @override
+  String get communityLocationPermissionDenied =>
+      'No se concedió el permiso de ubicación. Reintenta o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityLocationPermissionPermanent =>
+      'Activa el permiso de ubicación en los ajustes de la app y reintenta. También puedes ingresar tu localidad manualmente.';
+
+  @override
+  String get communityLocationDisabled =>
+      'Activa la ubicación del dispositivo y reintenta, o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityLocationUnavailable =>
+      'No se pudo obtener tu ubicación. Reintenta o ingresa tu localidad manualmente.';
+
+  @override
+  String get communityGeocodingUnavailable =>
+      'No se pudo identificar tu localidad. Reintenta o ingrésala manualmente.';
+
+  @override
+  String get communityLocationSettings => 'Abrir ajustes';
+
+  @override
+  String get communityLocationSettingsError =>
+      'No se pudieron abrir los ajustes. Ábrelos manualmente desde tu dispositivo.';
+
+  @override
   String get communityJoin => 'Unirme';
 
   @override
@@ -1372,7 +1409,47 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los filtros de eventos aún no están disponibles.';
 
   @override
-  String get communitySystemAuthor => 'Comunidad';
+  String get communitySystemAuthor => 'EcoMind';
+
+  @override
+  String get communityChooseReaction => 'Elige tu reacción';
+
+  @override
+  String get communityReactionsTitle => 'Reacciones';
+
+  @override
+  String get communityYourReaction => 'Tu reacción';
+
+  @override
+  String get communityRemoveReaction => 'Quitar mi reacción';
+
+  @override
+  String get communityReactionsRetry => 'Reintentar';
+
+  @override
+  String get communityReactionsClose => 'Cerrar';
+
+  @override
+  String get communityReactionsError =>
+      'No se pudieron sincronizar las reacciones. Recarga para comprobar su estado actual.';
+
+  @override
+  String get communityReactionLike => 'Me gusta';
+
+  @override
+  String get communityReactionLove => 'Me encanta';
+
+  @override
+  String get communityReactionFunny => 'Me divierte';
+
+  @override
+  String get communityReactionSurprise => 'Me sorprende';
+
+  @override
+  String get communityReactionSad => 'Me entristece';
+
+  @override
+  String get communityReactionAngry => 'Me enoja';
 
   @override
   String get communityMemberAuthor => 'Miembro de la comunidad';

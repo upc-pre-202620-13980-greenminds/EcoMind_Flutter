@@ -4,7 +4,10 @@ import 'package:ecomind_parents/l10n/app_localizations.dart';
 import '../application/can_create_topic_community_use_case.dart';
 import '../application/create_topic_community_use_case.dart';
 import '../application/upload_community_icon_use_case.dart';
+import '../application/get_current_locality_use_case.dart';
 import '../domain/community.dart';
+import '../domain/community_location_repository.dart';
+import '../infrastructure/device_community_location_repository.dart';
 import '../infrastructure/community_repository.dart';
 import 'community_widgets.dart';
 import 'community_directory_card.dart';
@@ -15,9 +18,14 @@ import 'create_community/create_community_page.dart';
 import 'create_community/create_community_view_model.dart';
 
 class CommunityHomePage extends StatefulWidget {
-  const CommunityHomePage({super.key, required this.repository});
+  const CommunityHomePage({
+    super.key,
+    required this.repository,
+    this.locationRepository = const DeviceCommunityLocationRepository(),
+  });
 
   final CommunityRepository repository;
+  final CommunityLocationRepository locationRepository;
 
   @override
   State<CommunityHomePage> createState() => _CommunityHomePageState();
@@ -34,6 +42,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   Community? _localCommunity;
   bool _leaving = false;
   bool _isCreating = false;
+  bool _detectingLocality = false;
+  LocalityFailure? _localityFailure;
+  int _localityRequest = 0;
   CreateCommunityViewModel? _createViewModel;
   late Future<bool> _permission = widget.repository.canCreateTopicCommunity();
 
@@ -86,6 +97,9 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
   void _showDirectory(bool more) {
     if (_joining || _leaving) return;
     setState(() {
+      _localityRequest++;
+      _detectingLocality = false;
+      _localityFailure = null;
       _more = more;
       _selected = more ? null : _localCommunity;
       _query = '';
@@ -135,6 +149,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
   Future<void> _changeLocality() async {
     if (_joining || _leaving) return;
+    setState(() {
+      _localityRequest++;
+      _detectingLocality = false;
+      _localityFailure = null;
+    });
     var value = _locality;
 
     final result = await showDialog<String>(
@@ -173,12 +192,80 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
       ),
     );
 
-    if (!mounted || result == null || result == _locality) return;
+    if (!mounted || result == null) return;
 
     _locality = result;
     _query = '';
     _search.clear();
     await _reload();
+  }
+
+  Future<void> _detectLocality() async {
+    if (_detectingLocality || _joining || _leaving || _more) return;
+    final request = ++_localityRequest;
+    setState(() {
+      _detectingLocality = true;
+      _localityFailure = null;
+    });
+    try {
+      final locality = await GetCurrentLocalityUseCase(
+        widget.locationRepository,
+      )();
+      if (!mounted ||
+          request != _localityRequest ||
+          _more ||
+          _selected != null) {
+        return;
+      }
+      setState(() {
+        _locality = locality;
+        _query = '';
+        _search.clear();
+      });
+      await _reload();
+    } catch (error) {
+      if (!mounted || request != _localityRequest) return;
+      setState(() {
+        _localityFailure = error is LocalityException
+            ? error.reason
+            : LocalityFailure.locationUnavailable;
+      });
+    } finally {
+      if (mounted && request == _localityRequest) {
+        setState(() => _detectingLocality = false);
+      }
+    }
+  }
+
+  String _localityError(AppLocalizations l10n) => switch (_localityFailure) {
+    LocalityFailure.permissionDenied => l10n.communityLocationPermissionDenied,
+    LocalityFailure.permissionDeniedForever =>
+      l10n.communityLocationPermissionPermanent,
+    LocalityFailure.precisionInsufficient =>
+      l10n.communityLocationPrecisionRequired,
+    LocalityFailure.locationDisabled => l10n.communityLocationDisabled,
+    LocalityFailure.geocodingUnavailable => l10n.communityGeocodingUnavailable,
+    _ => l10n.communityLocationUnavailable,
+  };
+
+  Future<void> _openLocationSettings() async {
+    try {
+      if (_localityFailure == LocalityFailure.permissionDeniedForever ||
+          _localityFailure == LocalityFailure.precisionInsufficient) {
+        await widget.locationRepository.openAppSettings();
+      } else {
+        await widget.locationRepository.openLocationSettings();
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).communityLocationSettingsError,
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _open(Community community, bool isMember) async {
@@ -483,6 +570,42 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
                     ),
                     child: Text(l10n.communityChangeLocality),
                   ),
+                  TextButton.icon(
+                    onPressed: _detectingLocality || _joining || _leaving
+                        ? null
+                        : _detectLocality,
+                    style: TextButton.styleFrom(
+                      foregroundColor: communityPrimary,
+                    ),
+                    icon: _detectingLocality
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.my_location, size: 18),
+                    label: Text(
+                      _detectingLocality
+                          ? l10n.communityDetectingLocation
+                          : l10n.communityDetectLocation,
+                    ),
+                  ),
+                  if (_localityFailure != null) ...[
+                    Text(
+                      _localityError(l10n),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                    if (_localityFailure ==
+                            LocalityFailure.precisionInsufficient ||
+                        _localityFailure ==
+                            LocalityFailure.permissionDeniedForever ||
+                        _localityFailure == LocalityFailure.locationDisabled)
+                      TextButton(
+                        onPressed: _openLocationSettings,
+                        child: Text(l10n.communityLocationSettings),
+                      ),
+                  ],
                 ],
               ),
             ),
